@@ -38,7 +38,7 @@ export interface Application {
 }
 
 export interface AppLink {
-  /** Stable row id from the API (absent in the bundled snapshot). */
+  /** Stable row id from the API (the bundled snapshot carries prod ids). */
   id?: number;
   source_id: string;
   target_id: string;
@@ -50,7 +50,7 @@ export type ResourceKind = 'tutorial' | 'video';
 
 /** A learning resource attached to an application (Foundry tutorial or video). */
 export interface AppResource {
-  /** Stable row id from the API (absent in the bundled snapshot). */
+  /** Stable row id from the API (the bundled snapshot carries prod ids). */
   id?: number;
   app_id: string;
   kind: ResourceKind;
@@ -61,7 +61,7 @@ export interface AppResource {
 
 /** A self-learning "practice project" attached to an application. */
 export interface AppProject {
-  /** Stable row id from the API (absent in the bundled snapshot). */
+  /** Stable row id from the API (the bundled snapshot carries prod ids). */
   id?: number;
   app_id: string;
   kind: string;
@@ -70,6 +70,10 @@ export interface AppProject {
   instructions: string;
   dataset_url: string | null;
   sort: number;
+  /** Multi-project: shared label of an ordered series; null = solo project. */
+  track: string | null;
+  /** 1-based position within the track (0 when solo). */
+  track_step: number;
 }
 
 export interface GraphPayload {

@@ -11,6 +11,7 @@ import type {
 } from '../types';
 import { STATUS_LABELS, TIER_LABELS } from '../data';
 import { useData } from '../DataContext';
+import CountTag from './CountTag';
 import EditAppDialog from './EditAppDialog';
 import CategoryDialog from './CategoryDialog';
 import LinkDialog from './LinkDialog';
@@ -164,6 +165,8 @@ export default function AdminView({
     instructions: '',
     dataset_url: null,
     sort: 0,
+    track: null,
+    track_step: 0,
   });
 
   const appRows = useMemo(() => {
@@ -326,9 +329,30 @@ export default function AdminView({
       <div className="admin-view-bar">
         <div>
           <h2>Manage database</h2>
-          <p className="admin-view-sub">
-            {apps.length} applications · {categories.length} categories · {links.length} links
-          </p>
+          {/* The search only applies to the open section. */}
+          <div className="tag-row admin-view-sub">
+            <CountTag
+              noun="application"
+              filtered={section === 'apps' ? appRows.length : undefined}
+              total={apps.length}
+            />
+            <CountTag noun="category" plural="categories" total={categories.length} />
+            <CountTag
+              noun="link"
+              filtered={section === 'links' ? linkRows.length : undefined}
+              total={links.length}
+            />
+            <CountTag
+              noun="resource"
+              filtered={section === 'resources' ? resourceRows.length : undefined}
+              total={resources.length}
+            />
+            <CountTag
+              noun="project"
+              filtered={section === 'projects' ? projectRows.length : undefined}
+              total={projects.length}
+            />
+          </div>
         </div>
         <div className="admin-view-actions">
           <InputGroup

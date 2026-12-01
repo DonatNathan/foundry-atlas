@@ -74,9 +74,9 @@ export default function EmbedButton({
   };
 
   return (
-    <div className="top-action">
+    <>
       <Tooltip content="Embed this map elsewhere" placement="bottom">
-        <Button variant="minimal" icon="code-block" text="Embed" onClick={() => setOpen(true)} />
+        <Button variant="minimal" icon="code-block" aria-label="Embed" text="Embed" onClick={() => setOpen(true)} />
       </Tooltip>
 
       <Dialog
@@ -149,6 +149,6 @@ export default function EmbedButton({
           </div>
         </DialogBody>
       </Dialog>
-    </div>
+    </>
   );
 }

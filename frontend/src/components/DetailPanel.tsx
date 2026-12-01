@@ -37,6 +37,7 @@ function youtubeId(rawUrl: string): string | null {
   return null;
 }
 
+/** An application's details; callers provide the surrounding `.detail-panel`. */
 export default function DetailPanel({ app, filters, onSelect, onClose, onSuggest }: DetailPanelProps) {
   const { appById, categories, categoryById, colorOf, links, resourcesOf, projectsOf } = useData();
   const resources = resourcesOf(app.id);
@@ -94,7 +95,7 @@ export default function DetailPanel({ app, filters, onSelect, onClose, onSuggest
   };
 
   return (
-    <aside className="detail-panel bp6-dark">
+    <>
       <div className="detail-header" style={{ borderTop: `3px solid ${color}` }}>
         <div className="detail-title-row">
           <h2>{app.name}</h2>
@@ -107,7 +108,7 @@ export default function DetailPanel({ app, filters, onSelect, onClose, onSuggest
               loading={exporting}
               onClick={handleExport}
             />
-            <Button variant="minimal" icon="cross" aria-label="Close" onClick={onClose} />
+            <Button variant="minimal" icon="cross" aria-label="Clear selection" onClick={onClose} />
           </div>
         </div>
         <div className="detail-tags">
@@ -144,7 +145,12 @@ export default function DetailPanel({ app, filters, onSelect, onClose, onSuggest
           className="projects-cta"
           onClick={() => setProjectsOpen(true)}
         >
-          Practice projects{projects.length > 0 ? ` (${projects.length})` : ''}
+          Practice projects
+          {projects.length > 0 && (
+            <Tag round className="projects-cta-count">
+              {projects.length}
+            </Tag>
+          )}
         </Button>
 
         <h4>What is it?</h4>
@@ -279,6 +285,6 @@ export default function DetailPanel({ app, filters, onSelect, onClose, onSuggest
         projects={projects}
         onClose={() => setProjectsOpen(false)}
       />
-    </aside>
+    </>
   );
 }

@@ -29,9 +29,20 @@ body,
 }
 
 .app {
-  position: relative;
-  width: 100vw;
+  /* Contain our z-indexes so Blueprint's portaled overlays (z-index 20) stay on top. */
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
   height: 100vh;
+  height: 100dvh;
+}
+
+/* Everything below the header; views and floating panels position against it. */
+.app-body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
 }
 
 .graph-container {
@@ -64,9 +75,9 @@ h4 {
   position: absolute;
   z-index: 40;
   top: 16px;
+  bottom: 16px;
   left: 16px;
   width: 300px;
-  max-height: calc(100vh - 32px);
   display: flex;
   flex-direction: column;
   background: var(--panel);
@@ -76,31 +87,36 @@ h4 {
   backdrop-filter: blur(8px);
 }
 
+.sidebar.collapsed,
+.detail-panel.collapsed {
+  width: 48px;
+}
+
+/* Collapsed state: the whole strip is one button that reopens the panel. */
+.sidebar-rail.bp6-button {
+  flex: 1;
+  align-items: flex-start;
+  padding: 14px 0;
+}
+
 .sidebar-header {
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  padding: 14px 14px 10px;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  padding: 8px 8px 8px 14px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--panel-border);
 }
 
-.sidebar-header h1 {
+.sidebar-header .sidebar-title {
+  flex: 1;
   margin: 0;
-  font-size: 17px;
-  font-weight: 700;
-  letter-spacing: 0.01em;
-  background: linear-gradient(90deg, #4c90f0, #13c9ba);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.sidebar-header .subtitle {
-  margin: 2px 0 0;
-  font-size: 11px;
-  color: var(--text-muted);
 }
 
 .sidebar-body {
+  flex: 1;
+  min-height: 0;
   padding: 0 14px 14px;
   overflow-y: auto;
 }
@@ -168,8 +184,17 @@ h4 {
 
 .stats {
   margin: 14px 0 0;
-  font-size: 11px;
-  color: var(--text-faint);
+}
+
+/* Digits keep the same width, so the tag doesn't jitter while filtering. */
+.count-tag {
+  font-variant-numeric: tabular-nums;
+}
+
+.projects-cta-count.bp6-tag {
+  margin-left: 8px;
+  color: #fff;
+  background: rgba(17, 20, 24, 0.3);
 }
 
 /* learning path list */
@@ -230,7 +255,70 @@ h4 {
   box-shadow: var(--shadow);
   backdrop-filter: blur(8px);
   overflow: hidden;
+}
+
+/* Embeds only show the panel on selection, so it slides in there. */
+.embed-root .detail-panel {
   animation: slide-in 0.18s ease-out;
+}
+
+/* The header's own bottom border is enough here. */
+.detail-panel > .sidebar-header {
+  padding: 8px 14px 8px 8px;
+  margin-bottom: 0;
+}
+
+.detail-panel > .bp6-non-ideal-state {
+  flex: 1;
+  height: auto;
+  padding: 24px;
+}
+
+/* Undo the app's small-caps section heading style. */
+.detail-panel > .bp6-non-ideal-state h4 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--text);
+}
+
+/* Same edges as the panel; the collapsed strip is always there, so keep clear of it. */
+.app-body .table-view {
+  padding: 16px 80px 16px 16px;
+}
+
+/* The map is a container between the two panels: 16px margin, strip, 16px gap. */
+.app-body .graph-container {
+  inset: 16px 80px;
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+/* On phones an open filter panel overlays the map instead. */
+@media (min-width: 641px) {
+  .app-body:has(> .sidebar:not(.collapsed)) .graph-container {
+    left: 332px;
+  }
+}
+
+/* Wide screens: content sits beside the open panels instead of underneath. */
+@media (min-width: 1101px) {
+  .app-body:has(> .detail-panel:not(.collapsed)) .table-view {
+    padding-right: 412px;
+  }
+
+  .app-body:has(> .detail-panel:not(.collapsed)) .graph-container {
+    right: 412px;
+  }
+}
+
+/* Otherwise an open panel overlays everything, the filter panel included. */
+@media (max-width: 1100px) {
+  .app-body .detail-panel:not(.collapsed) {
+    z-index: 42;
+  }
 }
 
 @keyframes slide-in {
@@ -361,69 +449,60 @@ h4 {
   color: var(--text-muted);
 }
 
-/* ---------- view tabs ---------- */
+/* ---------- header ---------- */
 
-.top-bar {
-  position: absolute;
-  top: 16px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 41;
-  display: flex;
+/* Title | view tabs (always centered) | tools. */
+.app-header.bp6-navbar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  gap: 10px;
+  flex: none;
+  z-index: 50;
 }
 
-.top-actions {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+.app-header .bp6-navbar-group {
+  float: none;
 }
 
-.view-tabs {
-  display: flex;
-  gap: 2px;
-  padding: 3px;
-  background: var(--panel);
-  border: 1px solid var(--panel-border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  backdrop-filter: blur(8px);
+.app-header-tools.bp6-navbar-group {
+  justify-content: flex-end;
+  gap: 4px;
 }
 
-.view-tabs button {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 14px;
-  border: none;
-  border-radius: 4px;
-  background: transparent;
-  color: var(--text-muted);
-  font-size: 13px;
-  font-weight: 500;
-  cursor: pointer;
+.app-title.bp6-navbar-heading {
+  margin: 0;
+  font-weight: 700;
+  white-space: nowrap;
+  background: linear-gradient(90deg, #4c90f0, #13c9ba);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
-.view-tabs button:hover {
-  background: rgba(76, 144, 240, 0.12);
-  color: var(--text);
+/* Equal columns: every tab is as wide as the widest one. */
+.view-tabs.bp6-segmented-control {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
 }
 
-.view-tabs button.active {
-  background: var(--accent);
-  color: #fff;
-}
+/* Not enough room for labels: icon-only tools. */
+@media (max-width: 1100px) {
+  .app-header-tools .bp6-button-text {
+    display: none;
+  }
 
-/* Floating panel wrapper for the Share control, matching .view-tabs. */
-.top-action {
-  display: flex;
-  padding: 3px;
-  background: var(--panel);
-  border: 1px solid var(--panel-border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  backdrop-filter: blur(8px);
+  .app-header-tools .bp6-button > .bp6-icon {
+    margin: 0;
+  }
+
+  .app-header.bp6-navbar {
+    column-gap: 12px;
+  }
+
+  .view-tabs .bp6-button {
+    padding: 5px 4px;
+  }
 }
 
 /* ---------- table view ---------- */
@@ -434,12 +513,13 @@ h4 {
   inset: 0;
   display: flex;
   flex-direction: column;
-  padding: 70px 64px 24px;
+  padding: 24px 64px;
 }
 
 .table-toolbar {
   display: flex;
-  align-items: center;
+  /* Keeps the search at the top when the filters wrap. */
+  align-items: flex-start;
   gap: 12px;
   margin-bottom: 12px;
 }
@@ -449,8 +529,10 @@ h4 {
 }
 
 .table-count {
-  font-size: 12px;
-  color: var(--text-faint);
+  display: flex;
+  align-items: center;
+  flex: none;
+  height: 30px;
 }
 
 /* Inline filters (desktop). */
@@ -458,6 +540,7 @@ h4 {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: flex-end;
   gap: 14px;
   margin-left: auto;
 }
@@ -470,7 +553,7 @@ h4 {
   color: var(--text-muted);
 }
 
-.table-filter span {
+.table-filter > span {
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -486,7 +569,6 @@ h4 {
 
 .filter-dialog {
   width: 360px;
-  max-width: 92vw;
 }
 
 .filter-menu {
@@ -502,7 +584,7 @@ h4 {
   font-size: 12px;
 }
 
-.filter-field span {
+.filter-field > span {
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -597,10 +679,46 @@ h4 {
   color: var(--text);
 }
 
+/* Keep every dialog off the screen edges on small viewports. */
+.bp6-dialog-container > .bp6-dialog {
+  max-width: calc(100vw - 32px);
+}
+
+/* Dropdowns (SelectField): the list is as wide as its button when filling a form. */
+.select-field-popover .bp6-menu {
+  min-width: 100%;
+  outline: none;
+  max-height: min(300px, 45vh);
+  overflow-y: auto;
+}
+
+.bp6-popover-transition-container:has(> .select-field-popover.bp6-popover-match-target-width) {
+  min-width: min(180px, calc(100vw - 32px));
+}
+
+.select-field-popover.bp6-popover-match-target-width .bp6-menu {
+  max-width: none;
+}
+
+.select-field-button.bp6-button {
+  justify-content: space-between;
+}
+
+/* Same ring as Blueprint's focus style, kept while the list is open (focus is then
+   inside the list). */
+.select-field-button.bp6-button.is-open {
+  outline: rgba(138, 187, 255, 0.752) solid 2px;
+  outline-offset: 2px;
+}
+
+/* Inline toolbar filters: leave room so short values don't make tiny buttons. */
+.table-filter .select-field-button {
+  min-width: 80px;
+}
+
 /* edit dialog */
 .edit-dialog {
   width: 560px;
-  max-width: 92vw;
 }
 
 .edit-row {
@@ -610,6 +728,7 @@ h4 {
 
 .edit-row .edit-col {
   flex: 1;
+  min-width: 0;
 }
 
 /* ---------- admin view ---------- */
@@ -620,7 +739,7 @@ h4 {
   inset: 0;
   display: flex;
   flex-direction: column;
-  padding: 70px 64px 24px;
+  padding: 24px 64px;
 }
 
 .admin-view-bar {
@@ -638,9 +757,7 @@ h4 {
 }
 
 .admin-view-sub {
-  margin: 2px 0 0;
-  font-size: 12px;
-  color: var(--text-faint);
+  margin: 6px 0 0;
 }
 
 .admin-view-actions {
@@ -752,34 +869,6 @@ h4 {
   font-size: 12px;
 }
 
-/* admin unlock control */
-.admin-control {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 7px 14px;
-  border: 1px solid var(--panel-border);
-  border-radius: var(--radius);
-  background: var(--panel);
-  box-shadow: var(--shadow);
-  color: var(--text-muted);
-  font-size: 13px;
-  font-weight: 500;
-  cursor: pointer;
-  backdrop-filter: blur(8px);
-}
-
-.admin-control:hover {
-  color: var(--text);
-  border-color: var(--accent);
-}
-
-.admin-control.unlocked {
-  color: #fff;
-  background: #238551;
-  border-color: #238551;
-}
-
 .admin-hint {
   margin: 0 0 12px;
   font-size: 13px;
@@ -863,31 +952,47 @@ h4 {
 /* ---------- responsive (mobile) ---------- */
 
 @media (max-width: 640px) {
-  /* Drop the sidebar and detail panel below the tabs and span the full
-     screen width, with a small margin, so they're centered and don't
-     cover the Map/Table tabs. */
+  /* Panels span the full screen width, with a small margin. */
   .sidebar,
   .detail-panel {
-    top: 64px;
+    top: 12px;
     left: 12px;
     right: 12px;
     width: auto;
   }
 
   .sidebar {
-    max-height: calc(100vh - 76px);
+    bottom: 12px;
+  }
+
+  /* One Blueprint icon button (30px) plus the borders. */
+  .sidebar.collapsed {
+    right: auto;
+    width: 32px;
+  }
+
+  .detail-panel.collapsed {
+    left: auto;
+    width: 32px;
+  }
+
+  .app-body .table-view {
+    padding: 12px 56px 12px 12px;
+  }
+
+  .app-body .graph-container {
+    inset: 12px 56px;
   }
 
   .detail-panel {
     bottom: 12px;
-    /* Sit above the sidebar on small screens so a selected app is visible. */
-    z-index: 42;
   }
 
   /* Tighter table padding and a wrapping toolbar on small screens. */
   .table-view,
-  .admin-view {
-    padding: 70px 14px 14px;
+  .admin-view,
+  .projects-view {
+    padding: 14px;
   }
 
   .admin-view-bar {
@@ -916,40 +1021,36 @@ h4 {
     display: block;
   }
 
-  /* Keep the top bar within the viewport: stack the action buttons on their own
-     row below the view tabs, and collapse them to icon-only so nothing runs
-     off-screen. */
-  .top-bar {
-    flex-direction: column;
-    gap: 6px;
-    max-width: calc(100vw - 16px);
+  /* Two-row header: title and tools, then full-width tabs. */
+  .app-header.bp6-navbar {
+    grid-template-columns: auto 1fr;
+    height: auto;
+    padding: 0 12px;
   }
 
-  .top-actions {
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 6px;
+  .app-header-nav.bp6-navbar-group {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    height: 42px;
+    padding-bottom: 8px;
   }
 
-  .view-tabs button {
-    padding: 5px 11px;
+  .app-header-nav .view-tabs {
+    flex: 1;
   }
 
-  .top-action .bp6-button-text {
-    display: none;
+  .app-header .bp6-navbar-group {
+    min-width: 0;
   }
 
-  /* Drop the icon→text spacing Blueprint keeps on the (now hidden) label so
-     the icon sits centered without a phantom gap on its right. */
-  .top-action .bp6-button > .bp6-icon {
-    margin-right: 0;
+  .app-header-tools.bp6-navbar-group {
+    gap: 0;
   }
+}
 
-  .admin-control {
-    padding: 7px 11px;
-  }
-
-  .admin-control-label {
+/* Widths where four tabs don't fit with their icons. */
+@media (max-width: 360px), (min-width: 641px) and (max-width: 720px) {
+  .view-tabs .bp6-icon {
     display: none;
   }
 }
@@ -1284,6 +1385,121 @@ h4 {
   letter-spacing: 0.04em;
 }
 
+/* ---------- projects gallery page ---------- */
+
+.projects-view {
+  position: absolute;
+  z-index: 10;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 64px;
+  overflow-y: auto;
+  background: var(--bg);
+}
+
+.projects-view-head {
+  margin-bottom: 16px;
+}
+
+.projects-view-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.projects-view-head h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.projects-view-sub {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.projects-view-empty {
+  max-width: 460px;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 14px;
+  align-content: start;
+}
+
+.project-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  text-align: left;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.project-tile:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.project-tile-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--text-faint);
+}
+
+.project-tile h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.project-tile-context {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.project-tile-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.project-tile-app {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.project-tile-arrow {
+  color: var(--text-faint);
+}
+
 /* ---------- self-learning projects ---------- */
 
 .projects-cta {
@@ -1354,12 +1570,111 @@ h4 {
   color: var(--text-faint);
 }
 
-.project-detail .project-back {
-  margin: -4px 0 8px -6px;
+.project-detail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.project-detail-head .project-back {
+  margin: 0 0 0 -6px;
+}
+
+.project-detail-tags {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
 }
 
 .project-kind-tag {
+  margin: 0;
+  flex: none;
+}
+
+.project-track-banner {
   margin-bottom: 4px;
+}
+
+/* Multi-project (track) navigation */
+.project-card-track {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.track-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.track-step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin-bottom: 6px;
+  padding: 8px 10px;
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius);
+  background: rgba(47, 52, 60, 0.45);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.track-step:hover {
+  border-color: var(--accent);
+  background: rgba(76, 144, 240, 0.12);
+}
+
+.track-step.current {
+  border-color: var(--accent);
+  background: rgba(76, 144, 240, 0.14);
+  cursor: default;
+}
+
+.track-step-num {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.track-step-main {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  flex: 1;
+  min-width: 0;
+}
+
+.track-step-title {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.track-step-app {
+  font-size: 11px;
+  color: var(--text-faint);
+}
+
+.track-next {
+  margin-top: 6px;
 }
 
 .project-context {

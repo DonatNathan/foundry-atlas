@@ -6,11 +6,11 @@ import {
   DialogBody,
   DialogFooter,
   FormGroup,
-  HTMLSelect,
   InputGroup,
 } from '@blueprintjs/core';
 import type { Application, AppLink, Relationship } from '../types';
 import { RELATIONSHIP_VERBS } from '../data';
+import SelectField from './SelectField';
 
 interface LinkDialogProps {
   link: AppLink | null;
@@ -78,47 +78,30 @@ export default function LinkDialog({
     >
       <DialogBody>
         <FormGroup label="Source">
-          <HTMLSelect
-            fill
+          <SelectField
+            label="Source"
             value={draft.source_id}
-            onChange={(e) => set('source_id', e.currentTarget.value)}
-          >
-            <option value="">— select —</option>
-            {sortedApps.map((a) => (
-              <option key={a.id} value={a.id}>
-                {a.name}
-              </option>
-            ))}
-          </HTMLSelect>
+            options={sortedApps.map((a) => ({ value: a.id, label: a.name }))}
+            onChange={(v) => set('source_id', v)}
+          />
         </FormGroup>
 
         <FormGroup label="Relationship">
-          <HTMLSelect
-            fill
+          <SelectField
+            label="Relationship"
             value={draft.relationship}
-            onChange={(e) => set('relationship', e.currentTarget.value as Relationship)}
-          >
-            {RELATIONSHIPS.map((r) => (
-              <option key={r} value={r}>
-                {r}
-              </option>
-            ))}
-          </HTMLSelect>
+            options={RELATIONSHIPS.map((r) => ({ value: r, label: r }))}
+            onChange={(v) => set('relationship', v)}
+          />
         </FormGroup>
 
         <FormGroup label="Target">
-          <HTMLSelect
-            fill
+          <SelectField
+            label="Target"
             value={draft.target_id}
-            onChange={(e) => set('target_id', e.currentTarget.value)}
-          >
-            <option value="">— select —</option>
-            {sortedApps.map((a) => (
-              <option key={a.id} value={a.id}>
-                {a.name}
-              </option>
-            ))}
-          </HTMLSelect>
+            options={sortedApps.map((a) => ({ value: a.id, label: a.name }))}
+            onChange={(v) => set('target_id', v)}
+          />
         </FormGroup>
 
         {verb && (

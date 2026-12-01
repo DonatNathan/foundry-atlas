@@ -1,9 +1,18 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Button, Icon, Tooltip } from '@blueprintjs/core';
+import {
+  Alignment,
+  Button,
+  Navbar,
+  NavbarGroup,
+  NavbarHeading,
+  SegmentedControl,
+  Tooltip,
+} from '@blueprintjs/core';
 import GraphView from './components/GraphView';
-import DetailPanel from './components/DetailPanel';
+import ApplicationPanel from './components/ApplicationPanel';
 import Sidebar from './components/Sidebar';
 import TableView from './components/TableView';
+import ProjectsView from './components/ProjectsView';
 import AdminView from './components/AdminView';
 import AdminControls from './components/AdminControls';
 import ShareButton from './components/ShareButton';
@@ -13,6 +22,7 @@ import EmbedCard from './components/EmbedCard';
 import SuggestDialog from './components/SuggestDialog';
 import PathFinderDialog from './components/PathFinderDialog';
 import { DataProvider } from './DataProvider';
+import { NARROW_QUERY, useCollapsed } from './useCollapsed';
 import { buildShareQuery, parseEmbedMode, parseShareState } from './urlState';
 import {
   applications,
@@ -52,7 +62,7 @@ import type {
   Suggestion,
 } from './types';
 
-type View = 'map' | 'table' | 'admin';
+type View = 'map' | 'table' | 'projects' | 'admin';
 
 const TOKEN_KEY = 'foundry-admin-token';
 
@@ -67,6 +77,11 @@ export default function App() {
   const embedMode = useMemo(() => parseEmbedMode(window.location.search), []);
   const [view, setView] = useState<View>(initialState.view);
   const [selectedId, setSelectedId] = useState<string | null>(initialState.selectedId);
+  // A permalink to an app starts with its details open, even on small screens.
+  const [panelCollapsed, setPanelCollapsed] = useCollapsed(
+    NARROW_QUERY,
+    initialState.selectedId !== null
+  );
   // Seed from the bundled snapshot for instant render, then refresh from the API.
   const [apps, setApps] = useState<Application[]>(applications);
   const [categories, setCategories] = useState<Category[]>(seedCategories);
@@ -270,6 +285,12 @@ export default function App() {
     setSuggestions((prev) => prev.filter((x) => x.id !== s.id));
   };
 
+  // With nothing to show, get the panel out of the way where it covers the content.
+  const closeApp = () => {
+    setSelectedId(null);
+    if (window.matchMedia(NARROW_QUERY).matches) setPanelCollapsed(true);
+  };
+
   const openSuggest = (app: Application | null) => {
     setSuggestApp(app);
     setSuggestOpen(true);
@@ -321,47 +342,45 @@ export default function App() {
       projects={projects}
     >
       <div className="app bp6-dark">
-        <div className="top-bar">
-          <div className="view-tabs">
-            <button className={activeView === 'map' ? 'active' : ''} onClick={() => setView('map')}>
-              <Icon icon="graph" size={14} /> Map
-            </button>
-            <button
-              className={activeView === 'table' ? 'active' : ''}
-              onClick={() => setView('table')}
-            >
-              <Icon icon="th" size={14} /> Table
-            </button>
-            {canEdit && (
-              <button
-                className={activeView === 'admin' ? 'active' : ''}
-                onClick={() => setView('admin')}
-              >
-                <Icon icon="cog" size={14} /> Admin
-              </button>
-            )}
-          </div>
-          <div className="top-actions">
-            <div className="top-action">
-              <Tooltip content="Find the shortest path between two apps" placement="bottom">
-                <Button
-                  variant="minimal"
-                  icon="flows"
-                  text="Path"
-                  onClick={() => setPathOpen(true)}
-                />
-              </Tooltip>
-            </div>
-            <div className="top-action">
-              <Tooltip content="Suggest a correction or new link" placement="bottom">
-                <Button
-                  variant="minimal"
-                  icon="lightbulb"
-                  text="Suggest"
-                  onClick={() => openSuggest(selectedApp)}
-                />
-              </Tooltip>
-            </div>
+        <Navbar className="app-header">
+          <NavbarGroup className="app-header-brand">
+            <NavbarHeading className="app-title">Foundry Atlas</NavbarHeading>
+          </NavbarGroup>
+          <NavbarGroup className="app-header-nav">
+            <SegmentedControl
+              className="view-tabs"
+              role="group"
+              aria-label="Views"
+              intent="primary"
+              options={[
+                { value: 'map', label: 'Map', icon: 'graph' },
+                { value: 'table', label: 'Table', icon: 'th' },
+                { value: 'projects', label: 'Projects', icon: 'learning' },
+                ...(canEdit ? [{ value: 'admin', label: 'Admin', icon: 'cog' as const }] : []),
+              ]}
+              value={activeView}
+              onValueChange={(v) => setView(v as View)}
+            />
+          </NavbarGroup>
+          <NavbarGroup align={Alignment.END} className="app-header-tools">
+            <Tooltip content="Find the shortest path between two apps" placement="bottom">
+              <Button
+                variant="minimal"
+                icon="flows"
+                aria-label="Find a path"
+                text="Path"
+                onClick={() => setPathOpen(true)}
+              />
+            </Tooltip>
+            <Tooltip content="Suggest a correction or new link" placement="bottom">
+              <Button
+                variant="minimal"
+                icon="lightbulb"
+                aria-label="Suggest a change"
+                text="Suggest"
+                onClick={() => openSuggest(selectedApp)}
+              />
+            </Tooltip>
             <ShareButton />
             <EmbedButton
               selectedId={selectedId}
@@ -370,62 +389,67 @@ export default function App() {
               allCategoryIds={categories.map((c) => c.id)}
             />
             <AdminControls unlocked={canEdit} onUnlock={handleUnlock} onLock={handleLock} />
-          </div>
-        </div>
+          </NavbarGroup>
+        </Navbar>
 
-        {activeView === 'map' && (
-          <GraphView
-            apps={visibleApps}
-            selectedId={selectedId}
-            learningPathMode={filters.learningPath}
-            onSelect={setSelectedId}
-          />
-        )}
-        {activeView === 'table' && (
-          <TableView apps={apps} selectedId={selectedId} onSelect={setSelectedId} />
-        )}
-        {activeView === 'admin' && (
-          <AdminView
-            apps={apps}
-            onCreate={handleCreate}
-            onUpdate={handleUpdate}
-            onDelete={handleDelete}
-            onCreateCategory={handleCreateCategory}
-            onUpdateCategory={handleUpdateCategory}
-            onDeleteCategory={handleDeleteCategory}
-            onCreateLink={handleCreateLink}
-            onUpdateLink={handleUpdateLink}
-            onDeleteLink={handleDeleteLink}
-            onCreateResource={handleCreateResource}
-            onUpdateResource={handleUpdateResource}
-            onDeleteResource={handleDeleteResource}
-            onCreateProject={handleCreateProject}
-            onUpdateProject={handleUpdateProject}
-            onDeleteProject={handleDeleteProject}
-            suggestions={suggestions}
-            onApproveSuggestion={handleApproveSuggestion}
-            onRejectSuggestion={handleRejectSuggestion}
-            onFetchSuggestions={(status) => fetchSuggestions(requireToken(), status)}
-          />
-        )}
+        <main className="app-body">
+          {activeView === 'map' && (
+            <GraphView
+              apps={visibleApps}
+              selectedId={selectedId}
+              learningPathMode={filters.learningPath}
+              onSelect={setSelectedId}
+            />
+          )}
+          {activeView === 'table' && (
+            <TableView apps={apps} selectedId={selectedId} onSelect={setSelectedId} />
+          )}
+          {activeView === 'projects' && <ProjectsView />}
+          {activeView === 'admin' && (
+            <AdminView
+              apps={apps}
+              onCreate={handleCreate}
+              onUpdate={handleUpdate}
+              onDelete={handleDelete}
+              onCreateCategory={handleCreateCategory}
+              onUpdateCategory={handleUpdateCategory}
+              onDeleteCategory={handleDeleteCategory}
+              onCreateLink={handleCreateLink}
+              onUpdateLink={handleUpdateLink}
+              onDeleteLink={handleDeleteLink}
+              onCreateResource={handleCreateResource}
+              onUpdateResource={handleUpdateResource}
+              onDeleteResource={handleDeleteResource}
+              onCreateProject={handleCreateProject}
+              onUpdateProject={handleUpdateProject}
+              onDeleteProject={handleDeleteProject}
+              suggestions={suggestions}
+              onApproveSuggestion={handleApproveSuggestion}
+              onRejectSuggestion={handleRejectSuggestion}
+              onFetchSuggestions={(status) => fetchSuggestions(requireToken(), status)}
+            />
+          )}
 
-        {activeView === 'map' && (
-          <Sidebar
-            filters={filters}
-            onFiltersChange={setFilters}
-            onSelect={setSelectedId}
-            visibleCount={visibleApps.length}
-          />
-        )}
-        {selectedApp && activeView !== 'admin' && (
-          <DetailPanel
-            app={selectedApp}
-            filters={filters}
-            onSelect={setSelectedId}
-            onClose={() => setSelectedId(null)}
-            onSuggest={() => openSuggest(selectedApp)}
-          />
-        )}
+          {activeView === 'map' && (
+            <Sidebar
+              filters={filters}
+              onFiltersChange={setFilters}
+              onSelect={setSelectedId}
+              visibleCount={visibleApps.length}
+            />
+          )}
+          {(activeView === 'map' || activeView === 'table') && (
+            <ApplicationPanel
+              app={selectedApp}
+              filters={filters}
+              collapsed={panelCollapsed}
+              onCollapsedChange={setPanelCollapsed}
+              onSelect={setSelectedId}
+              onClose={closeApp}
+              onSuggest={() => openSuggest(selectedApp)}
+            />
+          )}
+        </main>
 
         <SuggestDialog
           isOpen={suggestOpen}

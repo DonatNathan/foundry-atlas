@@ -7,7 +7,6 @@ import {
   DialogBody,
   DialogFooter,
   FormGroup,
-  HTMLSelect,
   InputGroup,
   NumericInput,
   TextArea,
@@ -15,6 +14,7 @@ import {
 import type { Application, Status, Tier } from '../types';
 import { STATUS_LABELS, TIER_LABELS } from '../data';
 import { useData } from '../DataContext';
+import SelectField from './SelectField';
 
 interface EditAppDialogProps {
   app: Application | null;
@@ -99,45 +99,30 @@ export default function EditAppDialog({
 
         <div className="edit-row">
           <FormGroup label="Category" className="edit-col">
-            <HTMLSelect
-              fill
+            <SelectField
+              label="Category"
               value={draft.category_id}
-              onChange={(e) => set('category_id', e.currentTarget.value)}
-            >
-              {categories.map((c) => (
-                <option key={c.id} value={c.id}>
-                  {c.name}
-                </option>
-              ))}
-            </HTMLSelect>
+              options={categories.map((c) => ({ value: c.id, label: c.name }))}
+              onChange={(v) => set('category_id', v)}
+            />
           </FormGroup>
 
           <FormGroup label="Level" className="edit-col">
-            <HTMLSelect
-              fill
+            <SelectField
+              label="Level"
               value={draft.tier}
-              onChange={(e) => set('tier', e.currentTarget.value as Tier)}
-            >
-              {TIERS.map((t) => (
-                <option key={t} value={t}>
-                  {TIER_LABELS[t]}
-                </option>
-              ))}
-            </HTMLSelect>
+              options={TIERS.map((t) => ({ value: t, label: TIER_LABELS[t] }))}
+              onChange={(v) => set('tier', v)}
+            />
           </FormGroup>
 
           <FormGroup label="Generation" className="edit-col">
-            <HTMLSelect
-              fill
+            <SelectField
+              label="Generation"
               value={draft.status}
-              onChange={(e) => set('status', e.currentTarget.value as Status)}
-            >
-              {STATUSES.map((s) => (
-                <option key={s} value={s}>
-                  {STATUS_LABELS[s]}
-                </option>
-              ))}
-            </HTMLSelect>
+              options={STATUSES.map((s) => ({ value: s, label: STATUS_LABELS[s] }))}
+              onChange={(v) => set('status', v)}
+            />
           </FormGroup>
         </div>
 

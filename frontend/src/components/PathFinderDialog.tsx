@@ -1,7 +1,8 @@
 import { Fragment, useState } from 'react';
-import { Button, Callout, Dialog, DialogBody, FormGroup, HTMLSelect, Icon } from '@blueprintjs/core';
+import { Button, Callout, Dialog, DialogBody, FormGroup, Icon } from '@blueprintjs/core';
 import { RELATIONSHIP_VERBS } from '../data';
 import { useData } from '../DataContext';
+import SelectField from './SelectField';
 
 interface PathFinderDialogProps {
   isOpen: boolean;
@@ -110,16 +111,7 @@ export default function PathFinderDialog({
   const hops = paths[0] ? paths[0].length - 1 : 0;
   const showVerbs = paths.length === 1;
 
-  const appOptions = (
-    <>
-      <option value="">Select…</option>
-      {sortedApps.map((a) => (
-        <option key={a.id} value={a.id}>
-          {a.name}
-        </option>
-      ))}
-    </>
-  );
+  const appOptions = sortedApps.map((a) => ({ value: a.id, label: a.name }));
 
   return (
     <Dialog
@@ -131,9 +123,12 @@ export default function PathFinderDialog({
     >
       <DialogBody>
         <FormGroup label="From">
-          <HTMLSelect fill value={from} onChange={(e) => setFrom(e.currentTarget.value)}>
-            {appOptions}
-          </HTMLSelect>
+          <SelectField
+            label="From"
+            value={from}
+            options={appOptions}
+            onChange={setFrom}
+          />
         </FormGroup>
 
         <div className="pathfinder-swap">
@@ -141,9 +136,12 @@ export default function PathFinderDialog({
         </div>
 
         <FormGroup label="To">
-          <HTMLSelect fill value={to} onChange={(e) => setTo(e.currentTarget.value)}>
-            {appOptions}
-          </HTMLSelect>
+          <SelectField
+            label="To"
+            value={to}
+            options={appOptions}
+            onChange={setTo}
+          />
         </FormGroup>
 
         <div className="pathfinder-result">

@@ -4,7 +4,6 @@ import {
   Dialog,
   DialogBody,
   DialogFooter,
-  HTMLSelect,
   HTMLTable,
   Icon,
   InputGroup,
@@ -13,6 +12,8 @@ import {
 import type { Application, Status, Tier } from '../types';
 import { STATUS_LABELS, TIER_LABELS } from '../data';
 import { useData } from '../DataContext';
+import CountTag from './CountTag';
+import SelectField from './SelectField';
 
 interface TableViewProps {
   apps: Application[];
@@ -134,73 +135,77 @@ export default function TableView({ apps, selectedId, onSelect }: TableViewProps
     const all = (label: string) => (menu ? label : 'All');
     return (
       <>
-        <label className={labelClass}>
+        <div className={labelClass}>
           <span>Category</span>
-          <HTMLSelect
-            fill={menu}
+          <SelectField
+            label="Category"
             value={categoryFilter}
-            onChange={(e) => setCategoryFilter(e.currentTarget.value)}
-          >
-            <option value="all">{all('All categories')}</option>
-            {categories.map((c) => (
-              <option key={c.id} value={c.id}>
-                {c.name}
-              </option>
-            ))}
-          </HTMLSelect>
-        </label>
-        <label className={labelClass}>
+            options={[
+              { value: 'all', label: all('All categories') },
+              ...categories.map((c) => ({ value: c.id, label: c.name })),
+            ]}
+            onChange={setCategoryFilter}
+            fill={menu}
+          />
+        </div>
+        <div className={labelClass}>
           <span>Level</span>
-          <HTMLSelect
-            fill={menu}
+          <SelectField
+            label="Level"
             value={tierFilter}
-            onChange={(e) => setTierFilter(e.currentTarget.value as Tier | 'all')}
-          >
-            <option value="all">{all('All levels')}</option>
-            {(['beginner', 'intermediate', 'advanced'] as Tier[]).map((t) => (
-              <option key={t} value={t}>
-                {TIER_LABELS[t]}
-              </option>
-            ))}
-          </HTMLSelect>
-        </label>
-        <label className={labelClass}>
+            options={[
+              { value: 'all', label: all('All levels') },
+              ...(['beginner', 'intermediate', 'advanced'] as const).map((t) => ({
+                value: t,
+                label: TIER_LABELS[t],
+              })),
+            ]}
+            onChange={setTierFilter}
+            fill={menu}
+          />
+        </div>
+        <div className={labelClass}>
           <span>Generation</span>
-          <HTMLSelect
-            fill={menu}
+          <SelectField
+            label="Generation"
             value={statusFilter}
-            onChange={(e) => setStatusFilter(e.currentTarget.value as Status | 'all')}
-          >
-            <option value="all">{all('All generations')}</option>
-            {(['stable', 'new', 'legacy'] as Status[]).map((s) => (
-              <option key={s} value={s}>
-                {STATUS_LABELS[s]}
-              </option>
-            ))}
-          </HTMLSelect>
-        </label>
-        <label className={labelClass}>
+            options={[
+              { value: 'all', label: all('All generations') },
+              ...(['stable', 'new', 'legacy'] as const).map((s) => ({
+                value: s,
+                label: STATUS_LABELS[s],
+              })),
+            ]}
+            onChange={setStatusFilter}
+            fill={menu}
+          />
+        </div>
+        <div className={labelClass}>
           <span>Core</span>
-          <HTMLSelect
-            fill={menu}
+          <SelectField
+            label="Core"
             value={coreFilter}
-            onChange={(e) => setCoreFilter(e.currentTarget.value as 'all' | 'core')}
-          >
-            <option value="all">{all('All applications')}</option>
-            <option value="core">Core only</option>
-          </HTMLSelect>
-        </label>
-        <label className={labelClass}>
-          <span>Dev tier</span>
-          <HTMLSelect
+            options={[
+              { value: 'all', label: all('All applications') },
+              { value: 'core', label: 'Core only' },
+            ]}
+            onChange={setCoreFilter}
             fill={menu}
+          />
+        </div>
+        <div className={labelClass}>
+          <span>Dev tier</span>
+          <SelectField
+            label="Dev tier"
             value={devFilter}
-            onChange={(e) => setDevFilter(e.currentTarget.value as 'all' | 'dev')}
-          >
-            <option value="all">{all('All applications')}</option>
-            <option value="dev">Dev tier</option>
-          </HTMLSelect>
-        </label>
+            options={[
+              { value: 'all', label: all('All applications') },
+              { value: 'dev', label: 'Dev tier' },
+            ]}
+            onChange={setDevFilter}
+            fill={menu}
+          />
+        </div>
       </>
     );
   };
@@ -215,9 +220,9 @@ export default function TableView({ apps, selectedId, onSelect }: TableViewProps
           onChange={(e) => setQuery(e.target.value)}
           round
         />
-        <span className="table-count">
-          {rows.length} application{rows.length === 1 ? '' : 's'}
-        </span>
+        <div className="table-count">
+          <CountTag noun="application" filtered={rows.length} total={apps.length} />
+        </div>
 
         {/* Desktop: filters laid out inline in the toolbar. */}
         <div className="table-filters">{filterFields(false)}</div>
