@@ -2,6 +2,7 @@ import { Fragment, useMemo, useState } from 'react';
 import { Callout, Icon, Tag } from '@blueprintjs/core';
 import type { AppProject } from '../types';
 import { useData } from '../DataContext';
+import CountTag from './CountTag';
 import ProjectsDialog from './ProjectsDialog';
 
 // One card in the gallery: a standalone project, or a whole multi-project.
@@ -59,9 +60,12 @@ export default function ProjectsView() {
   return (
     <div className="projects-view bp6-dark">
       <div className="projects-view-head">
-        <h2>Projects</h2>
+        <div className="projects-view-title">
+          <h2>Projects</h2>
+          <CountTag noun="project" total={entries.length} />
+        </div>
         <p className="projects-view-sub">
-          Hands-on, real-world exercises to practise Foundry — {entries.length} in total.
+          Hands-on, real-world exercises to practise Foundry.
         </p>
       </div>
 

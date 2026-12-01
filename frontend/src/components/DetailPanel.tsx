@@ -4,6 +4,8 @@ import type { Application, Filters } from '../types';
 import { describeFilters, matchesFilters, RELATIONSHIP_VERBS, STATUS_LABELS, TIER_LABELS } from '../data';
 import { useData } from '../DataContext';
 import { exportNeighborhoodCard } from '../exportCard';
+import type { StyleState } from '../styleState';
+import AppRules from './AppRules';
 import ProjectsDialog from './ProjectsDialog';
 
 interface DetailPanelProps {
@@ -13,6 +15,8 @@ interface DetailPanelProps {
   onClose: () => void;
   /** Open the suggestion form pre-filled with this app (omitted in embeds). */
   onSuggest?: () => void;
+  /** Open the coding style tab (omitted in embeds, which have no tabs). */
+  onOpenStyle?: (state: StyleState) => void;
 }
 
 interface Connection {
@@ -37,7 +41,15 @@ function youtubeId(rawUrl: string): string | null {
   return null;
 }
 
-export default function DetailPanel({ app, filters, onSelect, onClose, onSuggest }: DetailPanelProps) {
+/** An application's details; callers provide the surrounding `.detail-panel`. */
+export default function DetailPanel({
+  app,
+  filters,
+  onSelect,
+  onClose,
+  onSuggest,
+  onOpenStyle,
+}: DetailPanelProps) {
   const { appById, categories, categoryById, colorOf, links, resourcesOf, projectsOf } = useData();
   const resources = resourcesOf(app.id);
   const tutorials = resources.filter((r) => r.kind === 'tutorial');
@@ -94,7 +106,7 @@ export default function DetailPanel({ app, filters, onSelect, onClose, onSuggest
   };
 
   return (
-    <aside className="detail-panel bp6-dark">
+    <>
       <div className="detail-header" style={{ borderTop: `3px solid ${color}` }}>
         <div className="detail-title-row">
           <h2>{app.name}</h2>
@@ -107,7 +119,7 @@ export default function DetailPanel({ app, filters, onSelect, onClose, onSuggest
               loading={exporting}
               onClick={handleExport}
             />
-            <Button variant="minimal" icon="cross" aria-label="Close" onClick={onClose} />
+            <Button variant="minimal" icon="cross" aria-label="Clear selection" onClick={onClose} />
           </div>
         </div>
         <div className="detail-tags">
@@ -144,7 +156,12 @@ export default function DetailPanel({ app, filters, onSelect, onClose, onSuggest
           className="projects-cta"
           onClick={() => setProjectsOpen(true)}
         >
-          Practice projects{projects.length > 0 ? ` (${projects.length})` : ''}
+          Practice projects
+          {projects.length > 0 && (
+            <Tag round className="projects-cta-count">
+              {projects.length}
+            </Tag>
+          )}
         </Button>
 
         <h4>What is it?</h4>
@@ -233,6 +250,8 @@ export default function DetailPanel({ app, filters, onSelect, onClose, onSuggest
           </>
         )}
 
+        {onOpenStyle && <AppRules appId={app.id} onOpen={onOpenStyle} />}
+
         <Divider />
 
         <h4>
@@ -279,6 +298,6 @@ export default function DetailPanel({ app, filters, onSelect, onClose, onSuggest
         projects={projects}
         onClose={() => setProjectsOpen(false)}
       />
-    </aside>
+    </>
   );
 }

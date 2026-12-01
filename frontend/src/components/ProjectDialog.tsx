@@ -6,12 +6,12 @@ import {
   DialogBody,
   DialogFooter,
   FormGroup,
-  HTMLSelect,
   InputGroup,
   NumericInput,
   TextArea,
 } from '@blueprintjs/core';
 import type { Application, AppProject } from '../types';
+import SelectField from './SelectField';
 
 interface ProjectDialogProps {
   project: AppProject | null;
@@ -104,14 +104,12 @@ export default function ProjectDialog({
       <DialogBody>
         <div className="edit-row">
           <FormGroup label="Application" className="edit-col">
-            <HTMLSelect fill value={draft.app_id} onChange={(e) => set('app_id', e.currentTarget.value)}>
-              <option value="">— select —</option>
-              {sortedApps.map((a) => (
-                <option key={a.id} value={a.id}>
-                  {a.name}
-                </option>
-              ))}
-            </HTMLSelect>
+            <SelectField
+              label="Application"
+              value={draft.app_id}
+              options={sortedApps.map((a) => ({ value: a.id, label: a.name }))}
+              onChange={(v) => set('app_id', v)}
+            />
           </FormGroup>
           <FormGroup label="Kind" className="edit-col" helperText="Grouping label">
             <InputGroup
@@ -157,14 +155,15 @@ export default function ProjectDialog({
         </FormGroup>
 
         <FormGroup label="Project type">
-          <HTMLSelect
-            fill
+          <SelectField
+            label="Project type"
             value={isTrack ? 'multi' : 'solo'}
-            onChange={(e) => setType(e.currentTarget.value as 'solo' | 'multi')}
-          >
-            <option value="solo">Solo project</option>
-            <option value="multi">Part of a multi-project</option>
-          </HTMLSelect>
+            options={[
+              { value: 'solo', label: 'Solo project' },
+              { value: 'multi', label: 'Part of a multi-project' },
+            ]}
+            onChange={setType}
+          />
         </FormGroup>
 
         {isTrack && (

@@ -1,0 +1,389 @@
+[
+ {
+  "id": "workshop",
+  "title": "Workshop Coding Style",
+  "rules": [
+   {
+    "code": "W-N1",
+    "title": "Language and Casing",
+    "severity": "major"
+   },
+   {
+    "code": "W-N2",
+    "title": "Descriptive Names",
+    "severity": "major"
+   },
+   {
+    "code": "W-N3",
+    "title": "Prefixes",
+    "severity": "minor"
+   },
+   {
+    "code": "W-N4",
+    "title": "Naming by Role",
+    "severity": "minor"
+   },
+   {
+    "code": "W-N5",
+    "title": "Boolean Names",
+    "severity": "minor"
+   },
+   {
+    "code": "W-N6",
+    "title": "Ontology Vocabulary",
+    "severity": "minor"
+   },
+   {
+    "code": "W-N7",
+    "title": "Widget and Section Names",
+    "severity": "minor"
+   },
+   {
+    "code": "W-N8",
+    "title": "Pages, Overlays and Folders",
+    "severity": "info"
+   },
+   {
+    "code": "W-V1",
+    "title": "Variable Folders",
+    "severity": "info"
+   },
+   {
+    "code": "W-V2",
+    "title": "No Orphan Variables",
+    "severity": "minor"
+   },
+   {
+    "code": "W-V3",
+    "title": "One Job per Function-Backed Variable",
+    "severity": "minor"
+   },
+   {
+    "code": "W-V4",
+    "title": "Prefer Native Definitions",
+    "severity": "info"
+   },
+   {
+    "code": "W-V5",
+    "title": "Limit Shared Variables",
+    "severity": "info"
+   },
+   {
+    "code": "W-V6",
+    "title": "Named Constants",
+    "severity": "info"
+   },
+   {
+    "code": "W-M1",
+    "title": "Maximum 50 Variables per Module",
+    "severity": "major"
+   },
+   {
+    "code": "W-M2",
+    "title": "Module Coherence",
+    "severity": "major"
+   },
+   {
+    "code": "W-M3",
+    "title": "Embedded Modules for Reuse",
+    "severity": "minor"
+   },
+   {
+    "code": "W-M4",
+    "title": "Module Interface",
+    "severity": "minor"
+   },
+   {
+    "code": "W-M5",
+    "title": "Embedding Depth",
+    "severity": "minor"
+   },
+   {
+    "code": "W-M6",
+    "title": "Design Before Building",
+    "severity": "info"
+   },
+   {
+    "code": "W-L1",
+    "title": "Maximum 10 Components per View",
+    "severity": "major"
+   },
+   {
+    "code": "W-L2",
+    "title": "Maximum 5 Primary Navigation Actions",
+    "severity": "minor"
+   },
+   {
+    "code": "W-L3",
+    "title": "Whitespace",
+    "severity": "info"
+   },
+   {
+    "code": "W-L4",
+    "title": "Header Hierarchy",
+    "severity": "minor"
+   },
+   {
+    "code": "W-L5",
+    "title": "Spacing and Elevation",
+    "severity": "minor"
+   },
+   {
+    "code": "W-L6",
+    "title": "Filters on the Left",
+    "severity": "minor"
+   },
+   {
+    "code": "W-L7",
+    "title": "No Horizontal Scrolling",
+    "severity": "minor"
+   },
+   {
+    "code": "W-L8",
+    "title": "Touch Targets",
+    "severity": "info"
+   },
+   {
+    "code": "W-L9",
+    "title": "No Stacked Collapsible Sections",
+    "severity": "minor"
+   },
+   {
+    "code": "W-L10",
+    "title": "Overlays",
+    "severity": "minor"
+   },
+   {
+    "code": "W-L11",
+    "title": "Typography",
+    "severity": "info"
+   },
+   {
+    "code": "W-L12",
+    "title": "Consistent Look Across Modules",
+    "severity": "minor"
+   },
+   {
+    "code": "W-C1",
+    "title": "Tables Show Counts",
+    "severity": "minor"
+   },
+   {
+    "code": "W-C2",
+    "title": "Button Intents",
+    "severity": "minor"
+   },
+   {
+    "code": "W-C3",
+    "title": "Destructive Actions Use Danger",
+    "severity": "major"
+   },
+   {
+    "code": "W-C4",
+    "title": "One Primary Action per Group",
+    "severity": "minor"
+   },
+   {
+    "code": "W-C5",
+    "title": "Button Labels",
+    "severity": "minor"
+   },
+   {
+    "code": "W-C6",
+    "title": "Choosing a Filter Widget",
+    "severity": "info"
+   },
+   {
+    "code": "W-C7",
+    "title": "Object Table or Object List",
+    "severity": "info"
+   },
+   {
+    "code": "W-E1",
+    "title": "Events Do Not Wait for Recomputation",
+    "severity": "major"
+   },
+   {
+    "code": "W-E2",
+    "title": "Short Event Chains",
+    "severity": "minor"
+   },
+   {
+    "code": "W-P1",
+    "title": "Use Lazy Loading",
+    "severity": "minor"
+   },
+   {
+    "code": "W-P2",
+    "title": "Check Computation Time Before Release",
+    "severity": "info"
+   }
+  ]
+ },
+ {
+  "id": "projects",
+  "title": "Projects Coding Style",
+  "rules": [
+   {
+    "code": "P-S1",
+    "title": "One Purpose per Project",
+    "severity": "major"
+   },
+   {
+    "code": "P-S2",
+    "title": "Separate Pipeline Stages",
+    "severity": "major"
+   },
+   {
+    "code": "P-S3",
+    "title": "One Datasource Project per Source System",
+    "severity": "minor"
+   },
+   {
+    "code": "P-S4",
+    "title": "One Repository per Project",
+    "severity": "minor"
+   },
+   {
+    "code": "P-S5",
+    "title": "One Space",
+    "severity": "info"
+   },
+   {
+    "code": "P-S6",
+    "title": "Portfolios by Domain",
+    "severity": "minor"
+   },
+   {
+    "code": "P-F1",
+    "title": "Standard Folder Layout",
+    "severity": "minor"
+   },
+   {
+    "code": "P-F2",
+    "title": "Scratchpad Is Temporary",
+    "severity": "minor"
+   },
+   {
+    "code": "P-F3",
+    "title": "Primary Application at the Root",
+    "severity": "info"
+   },
+   {
+    "code": "P-F4",
+    "title": "No Work in Your Files",
+    "severity": "major"
+   },
+   {
+    "code": "P-F5",
+    "title": "Maximum 3 Folder Levels",
+    "severity": "info"
+   },
+   {
+    "code": "P-N1",
+    "title": "Project Names",
+    "severity": "major"
+   },
+   {
+    "code": "P-N2",
+    "title": "Dataset and Repository Names",
+    "severity": "minor"
+   },
+   {
+    "code": "P-N3",
+    "title": "Column Names",
+    "severity": "minor"
+   },
+   {
+    "code": "P-N4",
+    "title": "No Versions or Status in Names",
+    "severity": "minor"
+   },
+   {
+    "code": "P-N5",
+    "title": "Portfolio Names",
+    "severity": "minor"
+   },
+   {
+    "code": "P-R1",
+    "title": "Use References, Not Copies",
+    "severity": "major"
+   },
+   {
+    "code": "P-R2",
+    "title": "Reference Only Outputs",
+    "severity": "major"
+   },
+   {
+    "code": "P-R3",
+    "title": "Workflows Use the Ontology",
+    "severity": "minor"
+   },
+   {
+    "code": "P-A1",
+    "title": "Roles at Project Level, to Groups",
+    "severity": "major"
+   },
+   {
+    "code": "P-A2",
+    "title": "No Role Grants on Folders and Files",
+    "severity": "minor"
+   },
+   {
+    "code": "P-A3",
+    "title": "Markings for Sensitive Data",
+    "severity": "major"
+   },
+   {
+    "code": "P-A4",
+    "title": "Only Developers Build Their Stage",
+    "severity": "minor"
+   },
+   {
+    "code": "P-A5",
+    "title": "Create Projects from Templates",
+    "severity": "info"
+   },
+   {
+    "code": "P-A6",
+    "title": "Portfolios Are Not Access Control",
+    "severity": "major"
+   },
+   {
+    "code": "P-D1",
+    "title": "Project Description",
+    "severity": "minor"
+   },
+   {
+    "code": "P-D2",
+    "title": "Project Documentation",
+    "severity": "minor"
+   },
+   {
+    "code": "P-D3",
+    "title": "Lineage Graph at the Root",
+    "severity": "info"
+   },
+   {
+    "code": "P-D4",
+    "title": "Document the Code",
+    "severity": "minor"
+   },
+   {
+    "code": "P-D5",
+    "title": "Tags for Discovery",
+    "severity": "info"
+   },
+   {
+    "code": "P-D6",
+    "title": "Remove Dead Resources",
+    "severity": "minor"
+   },
+   {
+    "code": "P-D7",
+    "title": "Document and Curate Portfolios",
+    "severity": "info"
+   }
+  ]
+ }
+]

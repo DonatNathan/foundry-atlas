@@ -7,6 +7,8 @@ import type { Filters, Status, Tier } from './types';
 
 export type ShareView = 'map' | 'table' | 'projects';
 
+const SHARE_VIEWS: readonly string[] = ['map', 'table', 'projects'];
+
 export interface ShareState {
   view: ShareView;
   selectedId: string | null;
@@ -38,9 +40,9 @@ function appendSet<T extends string>(
 /** Read shareable state from a query string (e.g. `window.location.search`). */
 export function parseShareState(search: string, allCategoryIds: readonly string[]): ShareState {
   const p = new URLSearchParams(search);
+  const view = p.get('view') ?? '';
   return {
-    view:
-      p.get('view') === 'table' ? 'table' : p.get('view') === 'projects' ? 'projects' : 'map',
+    view: SHARE_VIEWS.includes(view) ? (view as ShareView) : 'map',
     selectedId: p.get('app') || null,
     filters: {
       categories: parseSet(p.get('cat'), allCategoryIds),
@@ -75,8 +77,8 @@ export function buildEmbedSrc(
 ): string {
   const params = new URLSearchParams(buildShareQuery(state, allCategoryIds));
   params.set('embed', mode);
-  const { origin, pathname } = window.location;
-  return `${origin}${pathname}?${params.toString()}`;
+  // Always the root: the current page may be a coding style path.
+  return `${window.location.origin}/?${params.toString()}`;
 }
 
 /** The full `<iframe>` HTML snippet to paste into Notion, a wiki, a blog, … */

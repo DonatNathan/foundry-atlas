@@ -71,7 +71,7 @@
       "learning_order": 10,
       "status": "new",
       "era": "AIP era (2023+)",
-      "docs_url": "https://www.palantir.com/docs/foundry/aip-assist/overview/",
+      "docs_url": "https://www.palantir.com/docs/foundry/assist/overview/",
       "tips": "Turn it on from day one — it is the best onboarding tool in the platform. Ask it \"how do I…\" before reaching for the docs."
     },
     {
@@ -86,7 +86,7 @@
       "learning_order": null,
       "status": "new",
       "era": "AIP era (2023+)",
-      "docs_url": "https://www.palantir.com/docs/foundry/evals/overview/",
+      "docs_url": "https://www.palantir.com/docs/foundry/aip-evals/overview/",
       "tips": "Treat Evals like unit tests for AI: no Logic function or agent should ship to operations without an eval suite behind it."
     },
     {
@@ -116,7 +116,7 @@
       "learning_order": null,
       "status": "stable",
       "era": "Foundational",
-      "docs_url": "https://www.palantir.com/docs/foundry/modeling-objectives/overview/",
+      "docs_url": "https://www.palantir.com/docs/foundry/manage-models/create-a-modeling-objective/",
       "tips": "The MLOps backbone of Foundry: train wherever you like (Code Workspaces, externally), but deploy and govern through Modeling Objectives."
     },
     {
@@ -206,7 +206,7 @@
       "learning_order": null,
       "status": "new",
       "era": "AIP era (2023+)",
-      "docs_url": "https://www.palantir.com/docs/foundry/ontology-sdk/overview/",
+      "docs_url": "https://www.palantir.com/docs/foundry/developer-console/overview/",
       "tips": "The escape hatch beyond Workshop: full developer freedom (React, mobile, services) while keeping ontology governance. OSDK is one of the fastest-evolving parts of the platform."
     },
     {
@@ -353,7 +353,7 @@
       "tier": "beginner",
       "is_core": true,
       "available_in_dev": false,
-      "learning_order": 3,
+      "learning_order": 2,
       "status": "new",
       "era": "Modern default (2023+)",
       "docs_url": "https://www.palantir.com/docs/foundry/pipeline-builder/overview/",
@@ -386,7 +386,7 @@
       "learning_order": null,
       "status": "stable",
       "era": "Foundational",
-      "docs_url": "https://www.palantir.com/docs/foundry/builds/overview/",
+      "docs_url": "https://www.palantir.com/docs/foundry/data-integration/schedules/",
       "tips": "When a pipeline \"doesn't work\", the answer is almost always in the build logs. Learn to read a build graph early — it pays off daily."
     },
     {
@@ -431,7 +431,7 @@
       "learning_order": null,
       "status": "stable",
       "era": "Foundational",
-      "docs_url": "https://www.palantir.com/docs/foundry/data-health/overview/",
+      "docs_url": "https://www.palantir.com/docs/foundry/observability/data-health/",
       "tips": "Production pipelines without health checks are incidents waiting to happen. Add freshness + row count checks to every dataset that feeds the Ontology."
     },
     {
@@ -503,10 +503,10 @@
       "tier": "beginner",
       "is_core": true,
       "available_in_dev": false,
-      "learning_order": 6,
+      "learning_order": 3,
       "status": "stable",
       "era": "Foundational",
-      "docs_url": "https://www.palantir.com/docs/foundry/ontology/overview/",
+      "docs_url": "https://www.palantir.com/docs/foundry/ontology-manager/overview/",
       "tips": "The Ontology is THE central concept of Foundry — it is what separates Foundry from a classic data platform. Understand object types, links, and actions before touching Workshop or AIP."
     },
     {
@@ -536,7 +536,7 @@
       "learning_order": null,
       "status": "stable",
       "era": "Foundational",
-      "docs_url": "https://www.palantir.com/docs/foundry/artifacts/overview/",
+      "docs_url": "https://www.palantir.com/docs/foundry/code-repositories/artifact-repositories-overview/",
       "tips": "Most teams never open Artifacts directly — it sits behind Code Repositories. Learn it when you need shared internal libraries."
     },
     {
@@ -581,7 +581,7 @@
       "learning_order": null,
       "status": "stable",
       "era": "Modern default (2023+)",
-      "docs_url": "https://www.palantir.com/docs/foundry/code-workspaces/overview/",
+      "docs_url": "https://www.palantir.com/docs/foundry/code-workspaces/jupyterlab/",
       "tips": "Great for exploration; promote anything you want to keep into a Code Repository so it is scheduled and versioned."
     },
     {
@@ -596,7 +596,7 @@
       "learning_order": null,
       "status": "stable",
       "era": "Modern default (2023+)",
-      "docs_url": "https://www.palantir.com/docs/foundry/code-workspaces/overview/",
+      "docs_url": "https://www.palantir.com/docs/foundry/code-workspaces/rstudio/",
       "tips": "Pick RStudio when your team already lives in R; otherwise the Python tooling is more deeply integrated."
     },
     {
@@ -611,7 +611,7 @@
       "learning_order": null,
       "status": "new",
       "era": "AIP era (2023+)",
-      "docs_url": "https://www.palantir.com/docs/foundry/code-workspaces/overview/",
+      "docs_url": "https://www.palantir.com/docs/foundry/vs-code/overview/",
       "tips": "The most flexible workspace flavor — good when you want a real IDE rather than a notebook."
     },
     {
@@ -626,7 +626,7 @@
       "learning_order": null,
       "status": "stable",
       "era": "Foundational",
-      "docs_url": "https://www.palantir.com/docs/foundry/time-series/overview/",
+      "docs_url": "https://www.palantir.com/docs/foundry/time-series/time-series-time-series-catalog/",
       "tips": "Essential for IoT and sensor-heavy workflows; pair it with Quiver for visualization."
     },
     {
@@ -641,7 +641,7 @@
       "learning_order": null,
       "status": "new",
       "era": "AIP era (2023+)",
-      "docs_url": "https://www.palantir.com/docs/foundry/ontology/value-types/",
+      "docs_url": "https://www.palantir.com/docs/foundry/object-link-types/value-types-overview/",
       "tips": "Define value types early — retrofitting them onto a large ontology is far more work."
     },
     {
@@ -656,7 +656,7 @@
       "learning_order": null,
       "status": "new",
       "era": "AIP era (2023+)",
-      "docs_url": "https://www.palantir.com/docs/foundry/rules/overview/",
+      "docs_url": "https://www.palantir.com/docs/foundry/foundry-rules/overview/",
       "tips": "Keep rules close to the ontology so the logic stays explainable and auditable."
     },
     {
@@ -701,7 +701,7 @@
       "learning_order": null,
       "status": "new",
       "era": "AIP era (2023+)",
-      "docs_url": "https://www.palantir.com/docs/foundry/workshop/custom-widgets/",
+      "docs_url": "https://www.palantir.com/docs/foundry/custom-widgets/overview/",
       "tips": "Only build a custom widget once you've confirmed no built-in widget fits — they carry maintenance cost."
     },
     {
@@ -716,7 +716,7 @@
       "learning_order": null,
       "status": "new",
       "era": "AIP era (2023+)",
-      "docs_url": "https://www.palantir.com/docs/foundry/aip/analyst/",
+      "docs_url": "https://www.palantir.com/docs/foundry/aip-analyst/overview/",
       "tips": "Treat its output as a starting point — verify the underlying object sets before acting on conclusions."
     },
     {
@@ -731,7 +731,7 @@
       "learning_order": null,
       "status": "new",
       "era": "AIP era (2023+)",
-      "docs_url": "https://www.palantir.com/docs/foundry/aip/pilot/",
+      "docs_url": "https://www.palantir.com/docs/foundry/pilot/overview/",
       "tips": "Beta — keep a human in the loop and scope its available tools carefully."
     },
     {
@@ -746,7 +746,7 @@
       "learning_order": null,
       "status": "new",
       "era": "AIP era (2023+)",
-      "docs_url": "https://www.palantir.com/docs/foundry/aip/threads/",
+      "docs_url": "https://www.palantir.com/docs/foundry/threads/overview/",
       "tips": "Beta — use threads to share reasoning with teammates rather than re-asking the same questions."
     },
     {
@@ -761,7 +761,7 @@
       "learning_order": null,
       "status": "new",
       "era": "AIP era (2023+)",
-      "docs_url": "https://www.palantir.com/docs/foundry/aip/document-intelligence/",
+      "docs_url": "https://www.palantir.com/docs/foundry/document-intelligence/overview/",
       "tips": "Spend time on the extraction schema up front — clean structure here pays off everywhere downstream."
     },
     {
@@ -776,7 +776,7 @@
       "learning_order": null,
       "status": "stable",
       "era": "Foundational",
-      "docs_url": "https://www.palantir.com/docs/foundry/models/model-catalog/",
+      "docs_url": "https://www.palantir.com/docs/foundry/model-catalog/overview/",
       "tips": "Check the catalog before importing a new model — the one you need may already be registered and governed."
     },
     {
@@ -791,7 +791,7 @@
       "learning_order": null,
       "status": "new",
       "era": "AIP era (2023+)",
-      "docs_url": "https://www.palantir.com/docs/foundry/models/model-studio/",
+      "docs_url": "https://www.palantir.com/docs/foundry/model-studio/overview/",
       "tips": "Promote promising experiments into Modeling Objectives so deployment stays governed."
     },
     {
@@ -806,7 +806,7 @@
       "learning_order": null,
       "status": "new",
       "era": "AIP era (2023+)",
-      "docs_url": "https://www.palantir.com/docs/foundry/aip/ai-fde/",
+      "docs_url": "https://www.palantir.com/docs/foundry/ai-fde/overview/",
       "tips": "Best as an accelerator: review and harden everything it generates before relying on it."
     },
     {
@@ -851,7 +851,7 @@
       "learning_order": null,
       "status": "new",
       "era": "AIP era (2023+)",
-      "docs_url": "https://www.palantir.com/docs/foundry/marketplace/devops/",
+      "docs_url": "https://www.palantir.com/docs/foundry/foundry-devops/overview/",
       "tips": "Lean on DevOps once a solution needs to be deployed more than once — it makes Marketplace products operable at scale."
     },
     {
@@ -866,7 +866,7 @@
       "learning_order": null,
       "status": "new",
       "era": "AIP era (2023+)",
-      "docs_url": "https://www.palantir.com/docs/foundry/branching/global-branching/",
+      "docs_url": "https://www.palantir.com/docs/foundry/global-branching/overview/",
       "tips": "Use a global branch when a change touches several resources that must move together."
     },
     {
@@ -881,7 +881,7 @@
       "learning_order": null,
       "status": "new",
       "era": "AIP era (2023+)",
-      "docs_url": "https://www.palantir.com/docs/foundry/lineage/workflow-lineage/",
+      "docs_url": "https://www.palantir.com/docs/foundry/workflow-lineage/overview/",
       "tips": "Pair it with Data Lineage: Data Lineage covers datasets, Workflow Lineage covers the whole workflow."
     },
     {
@@ -926,7 +926,7 @@
       "learning_order": null,
       "status": "stable",
       "era": "Foundational",
-      "docs_url": "https://www.palantir.com/docs/foundry/issues/overview/",
+      "docs_url": "https://www.palantir.com/docs/foundry/getting-help/issues/",
       "tips": "Use Issues instead of email threads — keeping the discussion on the resource preserves context."
     },
     {
@@ -956,7 +956,7 @@
       "learning_order": null,
       "status": "new",
       "era": "AIP era (2023+)",
-      "docs_url": "https://www.palantir.com/docs/foundry/aip/examples/",
+      "docs_url": "https://www.palantir.com/docs/foundry/getting-started/start-with-examples/",
       "tips": "Skim the examples before starting a new build — you'll often find a pattern to copy."
     },
     {
@@ -971,7 +971,7 @@
       "learning_order": null,
       "status": "stable",
       "era": "Foundational",
-      "docs_url": "https://www.palantir.com/docs/foundry/foundry/training/",
+      "docs_url": null,
       "tips": "Send new users to Training first — a few hours here saves days of confusion later."
     },
     {
@@ -986,7 +986,7 @@
       "learning_order": null,
       "status": "stable",
       "era": "Foundational",
-      "docs_url": "https://www.palantir.com/docs/foundry/foundry/walkthroughs/",
+      "docs_url": "https://www.palantir.com/docs/foundry/walkthroughs/overview/",
       "tips": "Great for the first time you touch an app; pair with the docs for depth."
     },
     {
@@ -1001,612 +1001,1169 @@
       "learning_order": null,
       "status": "stable",
       "era": "Foundational",
-      "docs_url": null,
+      "docs_url": "https://www.palantir.com/docs/foundry/custom-docs/overview/",
       "tips": "When AIP Assist and the docs disagree, trust the docs — they're the source of truth."
     }
   ],
   "links": [
     {
+      "id": 1,
       "source_id": "data-connection",
       "target_id": "pipeline-builder",
       "relationship": "feeds",
       "description": "Synced raw datasets are the typical inputs of Pipeline Builder pipelines."
     },
     {
+      "id": 2,
       "source_id": "data-connection",
       "target_id": "code-repositories",
       "relationship": "feeds",
       "description": "Synced datasets are read by code-based transforms."
     },
     {
+      "id": 3,
       "source_id": "pipeline-builder",
       "target_id": "ontology-manager",
       "relationship": "feeds",
       "description": "Clean pipeline outputs back (hydrate) ontology object types."
     },
     {
+      "id": 4,
       "source_id": "code-repositories",
       "target_id": "ontology-manager",
       "relationship": "feeds",
       "description": "Code-based transform outputs back ontology object types."
     },
     {
+      "id": 5,
       "source_id": "pipeline-builder",
       "target_id": "contour",
       "relationship": "feeds",
       "description": "Pipeline output datasets are analyzed in Contour."
     },
     {
+      "id": 6,
       "source_id": "code-workspaces",
       "target_id": "code-workbook",
       "relationship": "supersedes",
       "description": "Code Workspaces is the modern replacement for most Code Workbook usage."
     },
     {
+      "id": 7,
       "source_id": "pipeline-builder",
       "target_id": "code-workbook",
       "relationship": "supersedes",
       "description": "Pipeline Builder replaces Workbook-built production transforms."
     },
     {
+      "id": 8,
       "source_id": "code-workspaces",
       "target_id": "modeling-objectives",
       "relationship": "feeds",
       "description": "Models trained in notebooks are submitted to Modeling Objectives."
     },
     {
+      "id": 9,
       "source_id": "code-repositories",
       "target_id": "modeling-objectives",
       "relationship": "feeds",
       "description": "Model adapters and training code publish models to objectives."
     },
     {
+      "id": 10,
       "source_id": "data-lineage",
       "target_id": "pipeline-builder",
       "relationship": "monitors",
       "description": "Lineage visualizes pipeline dependency graphs and build status."
     },
     {
+      "id": 11,
       "source_id": "data-lineage",
       "target_id": "code-repositories",
       "relationship": "monitors",
       "description": "Lineage traces code-based transforms across datasets."
     },
     {
+      "id": 12,
       "source_id": "builds",
       "target_id": "pipeline-builder",
       "relationship": "monitors",
       "description": "Every pipeline deployment runs as builds with logs and schedules."
     },
     {
+      "id": 13,
       "source_id": "builds",
       "target_id": "code-repositories",
       "relationship": "monitors",
       "description": "Transform jobs run as builds; schedules keep outputs fresh."
     },
     {
+      "id": 14,
       "source_id": "data-health",
       "target_id": "pipeline-builder",
       "relationship": "monitors",
       "description": "Health checks watch freshness, size, and schema of pipeline outputs."
     },
     {
+      "id": 15,
       "source_id": "data-health",
       "target_id": "data-lineage",
       "relationship": "complements",
       "description": "Health status overlays on the lineage graph for at-a-glance triage."
     },
     {
+      "id": 16,
       "source_id": "data-health",
       "target_id": "automate",
       "relationship": "feeds",
       "description": "Failing health checks can trigger automations and notifications."
     },
     {
+      "id": 17,
       "source_id": "ontology-manager",
       "target_id": "object-explorer",
       "relationship": "powers",
       "description": "Object Explorer searches and browses the object types defined here."
     },
     {
+      "id": 18,
       "source_id": "ontology-manager",
       "target_id": "workshop",
       "relationship": "powers",
       "description": "Workshop apps are built on object sets, links, and Actions."
     },
     {
+      "id": 19,
       "source_id": "ontology-manager",
       "target_id": "quiver",
       "relationship": "powers",
       "description": "Quiver analyzes ontology objects, links, and time series."
     },
     {
+      "id": 20,
       "source_id": "ontology-manager",
       "target_id": "vertex",
       "relationship": "powers",
       "description": "Vertex graphs and scenarios run over linked ontology objects."
     },
     {
+      "id": 21,
       "source_id": "ontology-manager",
       "target_id": "map",
       "relationship": "powers",
       "description": "Map renders objects with geospatial properties as live layers."
     },
     {
+      "id": 22,
       "source_id": "ontology-manager",
       "target_id": "fusion",
       "relationship": "powers",
       "description": "Fusion sheets can read and write ontology objects."
     },
     {
+      "id": 23,
       "source_id": "ontology-manager",
       "target_id": "automate",
       "relationship": "powers",
       "description": "Automations watch object conditions and trigger ontology Actions."
     },
     {
+      "id": 24,
       "source_id": "ontology-manager",
       "target_id": "machinery",
       "relationship": "powers",
       "description": "Process states and transitions are defined over ontology objects."
     },
     {
+      "id": 25,
       "source_id": "ontology-manager",
       "target_id": "aip-logic",
       "relationship": "powers",
       "description": "Logic functions receive ontology context and act through Actions."
     },
     {
+      "id": 26,
       "source_id": "ontology-manager",
       "target_id": "agent-studio",
       "relationship": "powers",
       "description": "Agents retrieve objects and call Actions as governed tools."
     },
     {
+      "id": 27,
       "source_id": "ontology-manager",
       "target_id": "developer-console",
       "relationship": "powers",
       "description": "OSDK generates typed SDKs from the ontology definition."
     },
     {
+      "id": 28,
       "source_id": "object-explorer",
       "target_id": "quiver",
       "relationship": "complements",
       "description": "Object sets built in Explorer open directly in Quiver for analysis."
     },
     {
+      "id": 29,
       "source_id": "quiver",
       "target_id": "workshop",
       "relationship": "embeds-in",
       "description": "Quiver cards and dashboards embed inside Workshop modules."
     },
     {
+      "id": 30,
       "source_id": "map",
       "target_id": "workshop",
       "relationship": "embeds-in",
       "description": "Maps embed as widgets inside Workshop applications."
     },
     {
+      "id": 31,
       "source_id": "contour",
       "target_id": "notepad",
       "relationship": "embeds-in",
       "description": "Contour charts and tables embed live into Notepad documents."
     },
     {
+      "id": 32,
       "source_id": "quiver",
       "target_id": "notepad",
       "relationship": "embeds-in",
       "description": "Quiver visualizations embed live into Notepad documents."
     },
     {
+      "id": 33,
       "source_id": "workshop",
       "target_id": "slate",
       "relationship": "supersedes",
       "description": "Workshop is the recommended replacement for most Slate apps."
     },
     {
+      "id": 34,
       "source_id": "aip-assist",
       "target_id": "pipeline-builder",
       "relationship": "assists",
       "description": "Assist generates and explains pipeline transforms."
     },
     {
+      "id": 35,
       "source_id": "aip-assist",
       "target_id": "workshop",
       "relationship": "assists",
       "description": "Assist helps configure widgets and app logic."
     },
     {
+      "id": 36,
       "source_id": "aip-assist",
       "target_id": "contour",
       "relationship": "assists",
       "description": "Assist builds analysis paths from natural-language questions."
     },
     {
+      "id": 37,
       "source_id": "aip-assist",
       "target_id": "code-repositories",
       "relationship": "assists",
       "description": "Assist explains and generates transform code."
     },
     {
+      "id": 38,
       "source_id": "aip-logic",
       "target_id": "agent-studio",
       "relationship": "powers",
       "description": "Logic functions serve as tools that agents can invoke."
     },
     {
+      "id": 39,
       "source_id": "aip-logic",
       "target_id": "automate",
       "relationship": "complements",
       "description": "Automations call Logic functions to add AI to triggered workflows."
     },
     {
+      "id": 40,
       "source_id": "aip-evals",
       "target_id": "aip-logic",
       "relationship": "monitors",
       "description": "Eval suites regression-test Logic functions across versions."
     },
     {
+      "id": 41,
       "source_id": "aip-evals",
       "target_id": "agent-studio",
       "relationship": "monitors",
       "description": "Eval suites score agent behavior before publishing."
     },
     {
+      "id": 42,
       "source_id": "agent-studio",
       "target_id": "workshop",
       "relationship": "embeds-in",
       "description": "Published agents embed as chat widgets in Workshop apps."
     },
     {
+      "id": 43,
       "source_id": "projects",
       "target_id": "ontology-manager",
       "relationship": "governs",
       "description": "Ontology resources live in projects; project roles gate who edits them."
     },
     {
+      "id": 44,
       "source_id": "projects",
       "target_id": "pipeline-builder",
       "relationship": "governs",
       "description": "Pipelines and their datasets are organized and permissioned via projects."
     },
     {
+      "id": 45,
       "source_id": "control-panel",
       "target_id": "projects",
       "relationship": "governs",
       "description": "Org structure, markings, and identity configured here scope all projects."
     },
     {
+      "id": 46,
       "source_id": "control-panel",
       "target_id": "checkpoints",
       "relationship": "governs",
       "description": "Administrators configure checkpoint policies platform-wide."
     },
     {
+      "id": 47,
       "source_id": "approvals",
       "target_id": "ontology-manager",
       "relationship": "governs",
       "description": "Ontology proposals are reviewed and approved before taking effect."
     },
     {
+      "id": 48,
       "source_id": "marketplace",
       "target_id": "workshop",
       "relationship": "packages",
       "description": "Workshop apps ship inside installable Marketplace products."
     },
     {
+      "id": 49,
       "source_id": "marketplace",
       "target_id": "ontology-manager",
       "relationship": "packages",
       "description": "Ontology definitions are packaged and deployed as products."
     },
     {
+      "id": 50,
       "source_id": "marketplace",
       "target_id": "pipeline-builder",
       "relationship": "packages",
       "description": "Pipelines are bundled into products for cross-stack deployment."
     },
     {
+      "id": 51,
       "source_id": "solution-designer",
       "target_id": "marketplace",
       "relationship": "complements",
       "description": "Architectures designed here are realized and shipped via Marketplace."
     },
     {
+      "id": 52,
       "source_id": "artifacts",
       "target_id": "code-repositories",
       "relationship": "powers",
       "description": "Hosts the libraries and packages repositories build against."
     },
     {
+      "id": 53,
       "source_id": "artifacts",
       "target_id": "code-workspaces",
       "relationship": "powers",
       "description": "Supplies versioned packages and images to workspaces."
     },
     {
+      "id": 54,
       "source_id": "code-repositories",
       "target_id": "compute-modules",
       "relationship": "feeds",
       "description": "Repositories define and publish compute modules."
     },
     {
+      "id": 55,
       "source_id": "compute-modules",
       "target_id": "ontology-manager",
       "relationship": "powers",
       "description": "Host custom logic that backs ontology Actions and functions."
     },
     {
+      "id": 56,
       "source_id": "data-connection",
       "target_id": "hyperauto",
       "relationship": "feeds",
       "description": "Source-system syncs feed HyperAuto's automated pipeline generation."
     },
     {
+      "id": 57,
       "source_id": "hyperauto",
       "target_id": "ontology-manager",
       "relationship": "feeds",
       "description": "Produces clean, ontology-ready datasets."
     },
     {
+      "id": 58,
       "source_id": "jupyter",
       "target_id": "code-workspaces",
       "relationship": "builds-on",
       "description": "A Code Workspaces environment flavor."
     },
     {
+      "id": 59,
       "source_id": "rstudio",
       "target_id": "code-workspaces",
       "relationship": "builds-on",
       "description": "A Code Workspaces environment flavor."
     },
     {
+      "id": 60,
       "source_id": "vs-code",
       "target_id": "code-workspaces",
       "relationship": "builds-on",
       "description": "A Code Workspaces environment flavor."
     },
     {
+      "id": 61,
       "source_id": "pipeline-builder",
       "target_id": "time-series-catalog",
       "relationship": "feeds",
       "description": "Pipelines populate registered time series."
     },
     {
+      "id": 62,
       "source_id": "time-series-catalog",
       "target_id": "quiver",
       "relationship": "feeds",
       "description": "Serves time series into Quiver for charting."
     },
     {
+      "id": 63,
       "source_id": "value-types",
       "target_id": "ontology-manager",
       "relationship": "powers",
       "description": "Constrain and standardize ontology property values."
     },
     {
+      "id": 64,
       "source_id": "foundry-rules",
       "target_id": "ontology-manager",
       "relationship": "builds-on",
       "description": "Rules evaluate against ontology objects."
     },
     {
+      "id": 65,
       "source_id": "foundry-rules",
       "target_id": "automate",
       "relationship": "powers",
       "description": "Rule outcomes can trigger automations."
     },
     {
+      "id": 66,
       "source_id": "insight",
       "target_id": "ontology-manager",
       "relationship": "builds-on",
       "description": "Reports are built on ontology objects."
     },
     {
+      "id": 67,
       "source_id": "insight",
       "target_id": "quiver",
       "relationship": "complements",
       "description": "A lighter-weight reporting companion to Quiver."
     },
     {
+      "id": 68,
       "source_id": "workshop",
       "target_id": "carbon",
       "relationship": "embeds-in",
       "description": "Workshop apps surface inside a Carbon workspace."
     },
     {
+      "id": 69,
       "source_id": "object-explorer",
       "target_id": "carbon",
       "relationship": "embeds-in",
       "description": "Object views can be pinned into a Carbon homepage."
     },
     {
+      "id": 70,
       "source_id": "custom-widgets",
       "target_id": "workshop",
       "relationship": "embeds-in",
       "description": "Custom React widgets embed into Workshop pages."
     },
     {
+      "id": 71,
       "source_id": "aip-analyst",
       "target_id": "ontology-manager",
       "relationship": "builds-on",
       "description": "Answers questions grounded in ontology objects."
     },
     {
+      "id": 72,
       "source_id": "aip-analyst",
       "target_id": "contour",
       "relationship": "assists",
       "description": "Helps build analytical explorations."
     },
     {
+      "id": 73,
       "source_id": "ontology-manager",
       "target_id": "pilot",
       "relationship": "powers",
       "description": "Pilot retrieves objects and calls Actions as governed tools."
     },
     {
+      "id": 74,
       "source_id": "aip-logic",
       "target_id": "pilot",
       "relationship": "powers",
       "description": "Logic functions serve as tools Pilot can invoke."
     },
     {
+      "id": 75,
       "source_id": "aip-threads",
       "target_id": "aip-assist",
       "relationship": "complements",
       "description": "Persistent, shareable threads alongside the inline assistant."
     },
     {
+      "id": 76,
       "source_id": "data-connection",
       "target_id": "document-intelligence",
       "relationship": "feeds",
       "description": "Provides documents for AI extraction."
     },
     {
+      "id": 77,
       "source_id": "document-intelligence",
       "target_id": "ontology-manager",
       "relationship": "feeds",
       "description": "Turns extracted document data into ontology objects."
     },
     {
+      "id": 78,
       "source_id": "model-catalog",
       "target_id": "modeling-objectives",
       "relationship": "feeds",
       "description": "Provides registered models for deployment objectives."
     },
     {
+      "id": 79,
       "source_id": "model-studio",
       "target_id": "model-catalog",
       "relationship": "feeds",
       "description": "Publishes trained models to the catalog."
     },
     {
+      "id": 80,
       "source_id": "ai-fde",
       "target_id": "pipeline-builder",
       "relationship": "powers",
       "description": "Generates pipelines as part of end-to-end builds."
     },
     {
+      "id": 81,
       "source_id": "ai-fde",
       "target_id": "workshop",
       "relationship": "powers",
       "description": "Scaffolds applications as part of end-to-end builds."
     },
     {
+      "id": 82,
       "source_id": "resource-management",
       "target_id": "builds",
       "relationship": "monitors",
       "description": "Tracks the compute consumed by builds and schedules."
     },
     {
+      "id": 83,
       "source_id": "resource-management",
       "target_id": "control-panel",
       "relationship": "complements",
       "description": "Surfaces usage that informs platform administration."
     },
     {
+      "id": 84,
       "source_id": "upgrade-assistant",
       "target_id": "marketplace",
       "relationship": "complements",
       "description": "Helps upgrade installed Marketplace products to new versions."
     },
     {
+      "id": 85,
       "source_id": "devops",
       "target_id": "marketplace",
       "relationship": "complements",
       "description": "Manages releases and installations of Marketplace products."
     },
     {
+      "id": 86,
       "source_id": "devops",
       "target_id": "builds",
       "relationship": "monitors",
       "description": "Tracks the health of deployed product installations."
     },
     {
+      "id": 87,
       "source_id": "global-branching",
       "target_id": "code-repositories",
       "relationship": "complements",
       "description": "Coordinates branches across repositories and resources."
     },
     {
+      "id": 88,
       "source_id": "global-branching",
       "target_id": "pipeline-builder",
       "relationship": "complements",
       "description": "Lets pipeline changes branch together with related resources."
     },
     {
+      "id": 89,
       "source_id": "workflow-lineage",
       "target_id": "data-lineage",
       "relationship": "complements",
       "description": "Extends lineage from datasets to ontology and applications."
     },
     {
+      "id": 90,
       "source_id": "cipher",
       "target_id": "data-connection",
       "relationship": "governs",
       "description": "Tokenizes and encrypts sensitive columns as they land."
     },
     {
+      "id": 91,
       "source_id": "sensitive-data-scanner",
       "target_id": "data-connection",
       "relationship": "monitors",
       "description": "Scans synced datasets for sensitive data."
     },
     {
+      "id": 92,
       "source_id": "sensitive-data-scanner",
       "target_id": "cipher",
       "relationship": "complements",
       "description": "Flags sensitive data that Cipher then protects."
     },
     {
+      "id": 93,
       "source_id": "issues",
       "target_id": "projects",
       "relationship": "complements",
       "description": "Track and discuss issues on project resources."
     },
     {
+      "id": 94,
       "source_id": "issues",
       "target_id": "data-health",
       "relationship": "complements",
       "description": "Turn detected health problems into tracked issues."
     },
     {
+      "id": 95,
       "source_id": "linter",
       "target_id": "code-repositories",
       "relationship": "monitors",
       "description": "Checks repositories against best-practice rules."
     },
     {
+      "id": 96,
       "source_id": "linter",
       "target_id": "pipeline-builder",
       "relationship": "monitors",
       "description": "Flags pipeline anti-patterns and recommended fixes."
     },
     {
+      "id": 97,
       "source_id": "foundry-docs",
       "target_id": "aip-assist",
       "relationship": "complements",
       "description": "Authoritative reference behind the assistant's answers."
     },
     {
+      "id": 98,
       "source_id": "training",
       "target_id": "projects",
       "relationship": "complements",
       "description": "Hands-on courses that onboard new users to the platform."
     },
     {
+      "id": 99,
       "source_id": "walkthroughs",
       "target_id": "workshop",
       "relationship": "complements",
       "description": "In-product tutorials for building real apps."
     },
     {
+      "id": 100,
       "source_id": "build-with-aip-examples",
       "target_id": "aip-logic",
       "relationship": "complements",
       "description": "Worked examples to adapt when building with AIP."
+    },
+    {
+      "id": 101,
+      "source_id": "notepad",
+      "target_id": "workshop",
+      "relationship": "embeds-in",
+      "description": null
     }
   ],
-  "resources": [],
-  "projects": []
+  "resources": [
+    {
+      "id": 2,
+      "app_id": "agent-studio",
+      "kind": "tutorial",
+      "title": "Speedrun: Your First Agentic AIP Workflow",
+      "url": "https://learn.palantir.com/speedrun-your-first-agentic-aip-workflow",
+      "sort": 0
+    },
+    {
+      "id": 18,
+      "app_id": "agent-studio",
+      "kind": "video",
+      "title": "Speedrun: Your First Agentic AIP Workflow",
+      "url": "https://www.youtube.com/watch?v=3Rt5NaPexPU",
+      "sort": 0
+    },
+    {
+      "id": 1,
+      "app_id": "ai-fde",
+      "kind": "video",
+      "title": "Product Launch: AI FDE | DevCon 5",
+      "url": "https://www.youtube.com/watch?v=pyudERNI1Qo",
+      "sort": 0
+    },
+    {
+      "id": 23,
+      "app_id": "aip-assist",
+      "kind": "video",
+      "title": "Build with AIP: AIP Assist",
+      "url": "https://youtu.be/NGJKf3srI5E?si=3jABumg5CUM2hNyH",
+      "sort": 0
+    },
+    {
+      "id": 3,
+      "app_id": "aip-logic",
+      "kind": "tutorial",
+      "title": "Speedrun: Your First AIP Workflow",
+      "url": "https://learn.palantir.com/speedrun-your-e2e-aip-workflow",
+      "sort": 0
+    },
+    {
+      "id": 9,
+      "app_id": "code-repositories",
+      "kind": "tutorial",
+      "title": "Deep Dive: Transforming your data with Code Repositories",
+      "url": "https://learn.palantir.com/deep-dive-transforming-your-data-with-code-repositories",
+      "sort": 0
+    },
+    {
+      "id": 11,
+      "app_id": "code-repositories",
+      "kind": "tutorial",
+      "title": "Speedrun: Your First Ontology Function",
+      "url": "https://learn.palantir.com/speedrun-your-first-ontology-function",
+      "sort": 0
+    },
+    {
+      "id": 15,
+      "app_id": "contour",
+      "kind": "tutorial",
+      "title": "Deep Dive: Data Analysis in Contour",
+      "url": "https://learn.palantir.com/deep-dive-data-analysis-in-contour",
+      "sort": 0
+    },
+    {
+      "id": 19,
+      "app_id": "custom-widgets",
+      "kind": "video",
+      "title": "Vibe Coding a Custom Workshop Widget",
+      "url": "https://www.youtube.com/watch?v=U_EB06sWv-s",
+      "sort": 0
+    },
+    {
+      "id": 13,
+      "app_id": "data-connection",
+      "kind": "tutorial",
+      "title": "Deep Dive: Creating Your First Data Connection",
+      "url": "https://learn.palantir.com/deep-dive-data-connection",
+      "sort": 0
+    },
+    {
+      "id": 4,
+      "app_id": "jupyter",
+      "kind": "tutorial",
+      "title": "Speedrun: Data Science Fundamentals",
+      "url": "https://learn.palantir.com/speedrun-data-science-fundamentals",
+      "sort": 0
+    },
+    {
+      "id": 17,
+      "app_id": "machinery",
+      "kind": "tutorial",
+      "title": "Speedrun: Mining Your First Business Process",
+      "url": "https://learn.palantir.com/speedrun-mining-your-first-business-process",
+      "sort": 0
+    },
+    {
+      "id": 7,
+      "app_id": "ontology-manager",
+      "kind": "tutorial",
+      "title": "Deep Dive: Creating Your First Ontology",
+      "url": "https://learn.palantir.com/deep-dive-creating-your-first-ontology",
+      "sort": 0
+    },
+    {
+      "id": 21,
+      "app_id": "ontology-manager",
+      "kind": "video",
+      "title": "Deep Dive: Creating Your First Ontology",
+      "url": "https://www.youtube.com/watch?v=wP5g8uXvPbg",
+      "sort": 0
+    },
+    {
+      "id": 5,
+      "app_id": "pipeline-builder",
+      "kind": "tutorial",
+      "title": "Speedrun: Data Science Fundamentals",
+      "url": "https://learn.palantir.com/speedrun-data-science-fundamentals",
+      "sort": 0
+    },
+    {
+      "id": 8,
+      "app_id": "pipeline-builder",
+      "kind": "tutorial",
+      "title": "Deep Dive: Building Your First Pipeline",
+      "url": "https://learn.palantir.com/deep-dive-building-your-first-pipeline",
+      "sort": 0
+    },
+    {
+      "id": 20,
+      "app_id": "pipeline-builder",
+      "kind": "video",
+      "title": "Intro to Foundry Pipeline Builder",
+      "url": "https://youtu.be/WIQA7u1tbsY?si=qjQOyrSuOFjqCZlH",
+      "sort": 0
+    },
+    {
+      "id": 22,
+      "app_id": "pipeline-builder",
+      "kind": "video",
+      "title": "Deep Dive: Building Your First Pipeline",
+      "url": "https://www.youtube.com/watch?v=MG3KRXCfNaU",
+      "sort": 0
+    },
+    {
+      "id": 14,
+      "app_id": "projects",
+      "kind": "tutorial",
+      "title": "Deep Dive: Data Governance Best Practices - Security Primitives",
+      "url": "https://learn.palantir.com/deep-dive-data-governance-best-practices-security-primitives",
+      "sort": 0
+    },
+    {
+      "id": 16,
+      "app_id": "quiver",
+      "kind": "tutorial",
+      "title": "Deep Dive: Data Analysis in Quiver",
+      "url": "https://learn.palantir.com/deep-dive-data-analysis-in-quiver",
+      "sort": 0
+    },
+    {
+      "id": 6,
+      "app_id": "rstudio",
+      "kind": "tutorial",
+      "title": "Speedrun: Data Science Fundamentals",
+      "url": "https://learn.palantir.com/speedrun-data-science-fundamentals",
+      "sort": 0
+    },
+    {
+      "id": 10,
+      "app_id": "workshop",
+      "kind": "tutorial",
+      "title": "Deep Dive: Building Your First Application",
+      "url": "https://learn.palantir.com/deep-dive-building-your-first-application",
+      "sort": 0
+    },
+    {
+      "id": 12,
+      "app_id": "workshop",
+      "kind": "tutorial",
+      "title": "Speedrun: Your First Ontology Function",
+      "url": "https://learn.palantir.com/speedrun-your-first-ontology-function",
+      "sort": 0
+    }
+  ],
+  "projects": [
+    {
+      "id": 15,
+      "app_id": "agent-studio",
+      "kind": "AI chatbot",
+      "title": "Chat with your meetings",
+      "context": "Instead of clicking around, just ask. Build a chatbot grounded in your meetings and action items that answers \"what did we decide about X?\", \"what are my open items?\", \"summarize last week.\"",
+      "instructions": "1. In AIP Chatbot Studio, create an agent for your meetings.\n\n2. Give it retrieval/tools over the Meeting and ActionItem objects (and the transcripts).\n\n3. Write a system prompt: a helpful meeting copilot that always cites the meeting + date and never invents action items.\n\n4. Add skills: summarize a meeting, list a person's open items, find the decision on a topic.\n\n5. Test with real questions; refine grounding and tone.\n\n6. Publish the chatbot and embed it beside your Workshop hub.",
+      "dataset_url": null,
+      "sort": 0,
+      "track": "Meeting Copilot",
+      "track_step": 5
+    },
+    {
+      "id": 21,
+      "app_id": "ai-fde",
+      "kind": "AI end-to-end build",
+      "title": "Ship a support-triage solution by directing the AI FDE",
+      "context": "You're the (human) FDE at Cirrus, a SaaS company drowning in support tickets. Every ticket arrives as a messy row — inconsistent dates, seven spellings of each product area, blank priorities, garbage response times, and a free-text message. Leadership wants a triage app: ingest the tickets, clean them, model them, use AI to prioritize, route, and summarize each one, and give the support lead a dashboard — by end of day.\n\nNormally that's a week of pipeline + ontology + app + logic work. This time you have the AI FDE. Your job isn't to build every piece by hand — it's to direct the AI FDE from a high-level goal, then review, correct, and validate what it produces. This is the real skill: getting a great end-to-end result out of the AI and trusting it, because you checked its work.",
+      "instructions": "1. Upload ai-fde-support-tickets-raw.csv and point the AI FDE at it. Skim the raw data yourself first so you know what \"good\" looks like.\n\n2. Give the AI FDE a clear, high-level goal. Start from a prompt like: \"Using this support-tickets dataset, build an end-to-end triage solution:\n    (1) a pipeline that cleans it — dedupe ticket_id, parse the mixed date formats, standardise product_area to a fixed set, fix casing on plan/channel/status, and drop impossible first_response_mins;\n    (2) an ontology with a Ticket object (and links to Customer / Product area);\n    (3) AIP logic that predicts a priority, routes to the right team, and writes a one-line summary and a suggested first reply from the message text;\n    (4) a Workshop triage dashboard for the support lead.\"\n\n3. Review the PLAN before you let it build. Check the scope, the cleaning rules, and the object model it proposes — adjust anything wrong or missing, then approve.\n\n4. Inspect the PIPELINE it builds. Verify: duplicates gone, dates parsed to a real type, the 7 product-area spellings collapsed to a clean set, negative/garbage response times handled. If something's off, correct it with a follow-up prompt.\n\n5. Review the ONTOLOGY. Are the property types sensible? Names clear? Are the links right? Ask it to rename/retype anything that isn't how you'd model it.\n\n6. Check the AI LOGIC on real rows. Do the predicted priorities and team routing make sense? Are the summaries faithful to the message (no invented facts)? Iterate the prompt/grounding until you trust the outputs.\n\n7. Review the WORKSHOP app. Open it as the support lead would: can they see the queue, filter by priority/area/team, read the summary, and act? Request UX changes in plain language.\n\n8. Validate end to end on 5–10 tickets you pick yourself, including a couple of the messiest rows. Confirm data → prediction → app all line up.\n\n9. Reflect (write it down): where did the AI FDE nail it, and where did you have to steer it? That judgement — knowing what to accept, fix, or reject — is the whole point of working with an AI FDE.",
+      "dataset_url": "https://github.com/DonatNathan/foundry-atlas/blob/main/datasets/ai-fde-support-tickets-raw.csv",
+      "sort": 0,
+      "track": null,
+      "track_step": 0
+    },
+    {
+      "id": 4,
+      "app_id": "aip-logic",
+      "kind": "AI function",
+      "title": "Add an AI assist",
+      "context": "Returns quietly eat margin, and the ops team can't read every one. You'll build an AIP Logic function that triages a return in seconds — scoring its risk and drafting an on-brand customer reply — then surface it right inside the app you just built.",
+      "instructions": "1. Create an AIP Logic function whose input is a single Order object.\n\n2. Add a block that classifies return risk as High / Medium / Low using product_category, net_revenue, quantity, and is_return.\n\n3. Add a block that drafts a short, on-brand customer email addressing the return.\n\n4. Ground both prompts with the order's real properties and its linked Customer name (pass them as variables).\n\n5. Define a structured output: risk (enum) and email_draft (string).\n\n6. Test in the debugger on several sample orders; iterate the prompts for tone and accuracy.\n\n7. (Optional) Add a few test cases / an eval to check the risk classification is sensible.\n\n8. Publish the function.\n\n9. Back in Workshop, add a \"Draft response\" button that runs the function on the selected order and displays the risk and the draft.",
+      "dataset_url": null,
+      "sort": 0,
+      "track": "NorthPeak Ops",
+      "track_step": 4
+    },
+    {
+      "id": 12,
+      "app_id": "aip-logic",
+      "kind": "AI extraction",
+      "title": "Extract the action items",
+      "context": "The value in a meeting is the decisions and the to-dos. Have AI pull them out as structured records instead of you re-reading transcripts.",
+      "instructions": "1. Create an AIP Logic function that takes a meeting's full_text.\n\n2. Extract decisions, and action items with owner, task, and due date (when stated).\n\n3. Define a structured output (arrays of decisions and action_items).\n\n4. Ground it strictly to the transcript — no invented owners or dates.\n\n5. Run it across meeting_docs to build an \"action_items\" dataset (item_id, meeting_id, owner, task, due_date, status='open').\n\n6. Test and tune on a couple of real transcripts.",
+      "dataset_url": null,
+      "sort": 0,
+      "track": "Meeting Copilot",
+      "track_step": 2
+    },
+    {
+      "id": 19,
+      "app_id": "aip-logic",
+      "kind": "AI drafting",
+      "title": "Draft in your voice",
+      "context": "Turn a one-line idea into a real draft in seconds — in your style, adapted to each platform.",
+      "instructions": "1. Create an AIP Logic function that takes a Post (idea, platform, hook) and drafts the body.\n\n2. Adapt tone and length to the platform (punchy for X, story-driven for LinkedIn, technical for the community).\n\n3. Return 2–3 hook options + the draft + suggested hashtags.\n\n4. (Optional) Feed it a few of your past posts as style examples to match your voice.\n\n5. Test and tune; add a \"Draft with AI\" button in Workshop that fills the body.\n\n6. Use this function in your notepad template to automatically generate content on document creation.",
+      "dataset_url": null,
+      "sort": 0,
+      "track": "Content Studio",
+      "track_step": 4
+    },
+    {
+      "id": 5,
+      "app_id": "automate",
+      "kind": "Automation",
+      "title": "Close the loop",
+      "context": "The app is powerful, but it still needs a human watching it. In the final step you make NorthPeak's returns handling proactive: the moment a return lands, it's automatically scored, drafted, and routed to the ops team — with low-risk cases resolved hands-free. Data → pipeline → ontology → app → AI → automation, working end to end.",
+      "instructions": "1. Create an Automate rule that triggers when an Order with is_return = true appears (new or updated).\n\n2. Add an effect that runs your Step-4 AIP Logic function on the triggering order.\n\n3. Route by risk: if High or Medium, notify the ops channel (Slack/email); if Low, optionally auto-apply the \"Update order status\" action to resolve it.\n\n4. Compose the notification: order_id, customer, product_category, net_revenue, the risk level, and the drafted email.\n\n5. Add a condition so it only fires for orders still in status = pending (avoid duplicate alerts).\n\n6. Scope the automation to the Order object set and set it to run live.\n\n7. Test with a sample return: confirm the notification content and any auto-resolve behaviour.\n\n8. Turn the automation on and watch the run history to confirm it's firing correctly.",
+      "dataset_url": null,
+      "sort": 0,
+      "track": "NorthPeak Ops",
+      "track_step": 5
+    },
+    {
+      "id": 10,
+      "app_id": "automate",
+      "kind": "AI & automation",
+      "title": "Standup autopilot",
+      "context": "Close the loop so the cockpit works even before you open it. Each morning, have Foundry write your standup from what changed overnight, drop it in your team channel, and nudge anything that's slipping — so you start the day already briefed.",
+      "instructions": "1. Create an AIP Logic function that takes your open/recently-updated Tasks and drafts a standup — \"Yesterday / Today / Blockers\", grouped by project.\n\n2. Ground it with real task fields (title, status, project, is_overdue) and output clean markdown; test and tune it in the debugger.\n\n3. In Automate, create a scheduled rule that runs at ~09:00 on workdays.\n\n4. Effect 1: run the AIP function and post the standup to your Slack/Teams channel (or email it to yourself).\n\n5. Effect 2: for tasks overdue by more than 3 days, send a nudge or flag them automatically.\n\n6. Add a condition to skip weekends and days with no activity.\n\n7. Turn it live and check the run history — you now get a daily briefing without lifting a finger.",
+      "dataset_url": null,
+      "sort": 0,
+      "track": "Dev Cockpit",
+      "track_step": 5
+    },
+    {
+      "id": 20,
+      "app_id": "automate",
+      "kind": "Automation",
+      "title": "Never miss a post",
+      "context": "Planning only works if you publish. Automate the nudges so scheduled posts go out and ideas don't rot.",
+      "instructions": "1. Create an Automate rule: when a Post's scheduled_date is today and status = Scheduled, notify you (Slack/email) with the body ready to copy.\n\n2. Weekly digest: \"You have N ideas, X ready, Y scheduled this week.\"\n\n3. Nudge stale ideas (in Idea/Drafting for >30 days) to revisit or drop.\n\n4. Add a condition to skip published posts, then turn it live.",
+      "dataset_url": null,
+      "sort": 0,
+      "track": "Content Studio",
+      "track_step": 5
+    },
+    {
+      "id": 7,
+      "app_id": "code-repositories",
+      "kind": "Code transform",
+      "title": "Enrich your tasks in code",
+      "context": "Raw tickets aren't decision-ready. You'll write a small Python transform — the bread-and-butter skill for any Foundry dev — to clean and enrich them into a tidy my_tasks dataset with a priority score and an overdue flag.",
+      "instructions": "1. Create a Python transform in Code Repositories (prototype it interactively in Code Workbook first if you like).\n\n2. Read raw_tasks; normalize status/priority casing and parse created_at/due_date to timestamps.\n\n3. Derive: age_days, is_overdue (due_date < today AND status != done), and priority_score (weight priority + overdue + age).\n\n4. Keep only your own tasks (assignee = you) and drop tasks marked done more than 14 days ago.\n\n5. Add a data expectation/check: task_id is present and unique.\n\n6. Write the output dataset \"my_tasks\" and run the build until it passes.\n\n7. Wire the build to run downstream of the Step-1 sync so it refreshes automatically.",
+      "dataset_url": null,
+      "sort": 0,
+      "track": "Dev Cockpit",
+      "track_step": 2
+    },
+    {
+      "id": 22,
+      "app_id": "contour",
+      "kind": "Data analysis",
+      "title": "Find where the marketing budget works — and where it's wasted",
+      "context": "Budget planning is next week and the CMO at Cirrus has a blunt question: \"Which channels should we double down on, and which should we cut?\" All you have is a raw table of daily campaign performance — spend, impressions, clicks, conversions, revenue across six channels, regions, and devices. No dashboards, no answers yet. Use Contour to turn that table into a clear, defensible recommendation — no code, just point-and-click analysis.",
+      "instructions": "1. Open contour-campaign-performance.csv in Contour and start a new analysis path. Review the columns and row grain (one row per channel per day).\n\n2. Add derived-metric columns with expressions:\n   - CTR  = clicks / impressions\n   - CPC  = spend / clicks\n   - CVR  = conversions / clicks\n   - CPA  = spend / conversions\n   - ROAS = revenue / spend\n\n3. Aggregate by channel: sum spend, clicks, conversions, and revenue, then compute channel-level ROAS and CPA (aggregate first, then divide — don't average the row ratios). Sort by ROAS descending.\n\n4. Call the winners and losers: note the highest-ROAS / lowest-CPA channels and the ones burning budget for little return.\n\n5. Pivot to see WHERE efficiency varies: a channel × region pivot of ROAS, and a channel × device pivot. Is a weak channel weak everywhere, or just in one segment?\n\n6. Add a time-series board: plot daily spend and daily ROAS over the date axis. Look for trends, spikes, or a channel that's declining.\n\n7. Drill into the worst channel: filter to it, then break down by campaign to see whether it's one bad campaign or the whole channel that's underperforming.\n\n8. Quantify the opportunity: total spend, blended ROAS, and how much of the budget currently sits in low-ROAS channels (i.e. what you could reallocate).\n\n9. Build a dashboard/board with the key visuals — ROAS by channel (bar), spend vs. revenue, and the time series — and write 3 recommendations: what to double down on, what to cut, and what to test.\n\n10. Publish and share the board so the CMO can open it themselves.",
+      "dataset_url": "https://github.com/DonatNathan/foundry-atlas/blob/main/datasets/contour-campaign-performance.csv",
+      "sort": 0,
+      "track": null,
+      "track_step": 0
+    },
+    {
+      "id": 6,
+      "app_id": "data-connection",
+      "kind": "Data ingestion",
+      "title": "Bring your work items in",
+      "context": "Your tasks, tickets, and PRs live in five different tools, so there's no single \"what should I do today?\" view. Before you can build one, you need to land that work in Foundry as a dataset that keeps itself up to date.",
+      "instructions": "1. Set up a source in Data Connection (a REST/JDBC connection to Jira/GitHub or any tasks/tickets tool you are using.\n\n2. Create the raw dataset \"raw_tasks\" with columns: task_id, title, project, status, priority, assignee, created_at, due_date, url.\n\n3. Schedule the sync to refresh on a cadence (e.g. hourly) so the data stays live.\n\n4. Preview the result — check the row count and that the timestamps imported correctly.\n\n5. Note the dataset so you can build on it in the next step.",
+      "dataset_url": null,
+      "sort": 0,
+      "track": "Dev Cockpit",
+      "track_step": 1
+    },
+    {
+      "id": 11,
+      "app_id": "document-intelligence",
+      "kind": "Document parsing",
+      "title": "Read the meeting",
+      "context": "Meeting notes and transcripts pile up as unstructured docs no one revisits. First, get their text into Foundry so it can be understood.",
+      "instructions": "1. Upload a few meeting notes/transcripts (PDF/DOCX/txt) into a documents dataset.\n\n2. Use Document Intelligence to parse them into clean text with section structure.\n\n3. Capture per-doc metadata: meeting_title, date, attendees (if present).\n\n4. Output a \"meeting_docs\" dataset (meeting_id, title, date, full_text).\n\n5. Verify the extracted text is clean and complete.",
+      "dataset_url": null,
+      "sort": 0,
+      "track": "Meeting Copilot",
+      "track_step": 1
+    },
+    {
+      "id": 16,
+      "app_id": "notepad",
+      "kind": "Capture",
+      "title": "Idea bank",
+      "context": "Every post you write needs the same bones — a scroll-stopping hook, a body, a call to action, hashtags, the right platform. Starting from a blank Notepad every time is friction. Build one reusable Notepad template so that spinning up a new document for any post gives you the whole structure instantly (and, later, pulls in that post's live details).",
+      "instructions": "1. In Notepad, create a new template document and design it as your reusable \"Post\" template.\n\n2. Lay out structured sections with headings and placeholder prompts:\n   - Working title\n   - Platform (LinkedIn / community / X) & target audience\n   - Hook options (draft 3)\n   - Body\n   - Call to action\n   - Hashtags\n   - Pre-publish checklist\n\n3. Put guidance in each placeholder (e.g. \"[hook — the first line that stops the scroll]\") so the template coaches you as you write.\n\n4. Save it as a Notepad template so you can generate a fresh document from it in one click.\n\n5. Generate a document from the template for a real post idea and fill it in — confirm the flow feels fast and repeatable.",
+      "dataset_url": null,
+      "sort": 0,
+      "track": "Content Studio",
+      "track_step": 1
+    },
+    {
+      "id": 2,
+      "app_id": "ontology-manager",
+      "kind": "Ontology modeling",
+      "title": "Model the Order ontology",
+      "context": "Ok, orders_clean is now trustworthy — but it's still a flat table only pipeline people understand. To make it usable across NorthPeak (and to let the ops team safely change data later), you'll promote it into an ontology: real Order, Customer, and Product objects, linked together, with a governed action to update an order.",
+      "instructions": "1. Create an \"Order\" object type backed by the orders_clean dataset. Set the primary key to order_id and the title property to order_id.\n\n2. Map and correctly type the properties: order_date (Date), net_revenue (Double), quantity (Integer), is_return (Boolean), status, product_category, country, customer_name, product.\n\n3. Create a \"Customer\" object type (keyed on email or customer_name) and a \"Product\" object type (keyed on the product name).\n\n4. Define links: Order → Customer (many-to-one) and Order → Product (many-to-one).\n\n5. Add an Action Type \"Update order status\" that edits the status property of an Order.\n\n6. Restrict who can run that action to the ops role (permissions).\n\n7. Save and sync the ontology; resolve any type or key errors.\n\n8. Open Object Explorer, confirm Order objects load, and spot-check that a returned order resolves its linked Customer and Product.",
+      "dataset_url": null,
+      "sort": 0,
+      "track": "NorthPeak Ops",
+      "track_step": 2
+    },
+    {
+      "id": 8,
+      "app_id": "ontology-manager",
+      "kind": "Ontology modeling",
+      "title": "Turn tasks into objects you can act on",
+      "context": "A dataset can't be clicked, filtered live, or safely updated. Promote my_tasks into a Task object type with actions, so your board can change a task's status with a single click instead of a rebuild.",
+      "instructions": "1. Create a \"Task\" object type backed by my_tasks. Set the primary key to task_id and the title to title.\n\n2. Type the properties: status, priority, priority_score (Double), due_date (Timestamp), is_overdue (Boolean), project, url.\n\n3. (Optional) Create a \"Project\" object type and link Task → Project.\n\n4. Add Action Types: \"Set status\" (To do / In progress / Blocked / Done) and \"Snooze\" (push due_date out by N days).\n\n5. Enable writeback so the actions persist, and restrict permissions to just you.\n\n6. Save & sync, then open Object Explorer to confirm the Task objects load and the actions run.",
+      "dataset_url": null,
+      "sort": 0,
+      "track": "Dev Cockpit",
+      "track_step": 3
+    },
+    {
+      "id": 13,
+      "app_id": "ontology-manager",
+      "kind": "Ontology modeling",
+      "title": "Model meetings & actions",
+      "context": "Turn those extracted rows into objects you can track and act on across every meeting.",
+      "instructions": "1. Create \"Meeting\" and \"ActionItem\" object types (backed by meeting_docs and action_items).\n\n2. Link ActionItem → Meeting, and ActionItem → Person (owner) if you model people.\n\n3. Add properties: due_date (Timestamp), status, task; decisions on Meeting.\n\n4. Add Action Types \"Complete action item\" and \"Reassign\".\n\n5. Save & sync; confirm items resolve to their meetings in Object Explorer.",
+      "dataset_url": null,
+      "sort": 0,
+      "track": "Meeting Copilot",
+      "track_step": 3
+    },
+    {
+      "id": 17,
+      "app_id": "ontology-manager",
+      "kind": "Ontology modeling",
+      "title": "Model your content pipeline",
+      "context": "To plan and track posts you need them as objects with a status and a schedule — not rows in a sheet.",
+      "instructions": "1. Create a \"Post\" object type: idea, platform, status (Idea/Drafting/Ready/Scheduled/Published), body, hook, tags, scheduled_date (Timestamp).\n\n2. Use ontology-native objects with a \"Create post\" action (no pipeline needed) so you can add posts directly.\n\n3. Add Action Types: \"Set status\", \"Schedule\" (set date), \"Mark published\".\n\n4. Save & sync; create a couple of Posts via the action to test.",
+      "dataset_url": null,
+      "sort": 0,
+      "track": "Content Studio",
+      "track_step": 2
+    },
+    {
+      "id": 1,
+      "app_id": "pipeline-builder",
+      "kind": "Data pipeline",
+      "title": "Turn a messy orders export into an analytics-ready dataset",
+      "context": "You've just joined the Data team at NorthPeak, a mid-size online retailer. Every morning the legacy order system dumps a raw CSV of the last batch of orders — and it's a mess: duplicate order IDs, three different date formats, prices written as $1,093.72 / 588.03 / 1093.72 USD, the same country spelled five ways, blank fields, and returns recorded as negative quantities. The analytics team can't trust it. Your job: build a Pipeline Builder pipeline that ingests this raw feed and outputs one clean, deduplicated, typed, analytics-ready orders_clean dataset they can build dashboards on — and that will keep working when tomorrow's batch lands.",
+      "instructions": "Goal: Produce orders_clean from pipeline-builder-orders-raw.csv using Pipeline Builder. Work top-to-bottom, previewing after each transform.\n\n1. Ingest — Upload the CSV and add it as the input dataset on a new pipeline. Open the preview and note the data-quality problems before changing anything.\n\n2. Trim & standardize text — On order_id and customer_name, apply Trim whitespace. Title-case customer_name; lower-case email.\n\n3. Parse dates — order_date and shipped_date arrive in three formats (2024-02-02, 01/12/2024, Mar 20 2024). Use a multi-format date parse to cast both to a real Date type. Flag rows where order_date is blank.\n\n4. Clean numbers — Strip $, USD, and thousands commas from unit_price, then cast to Double. Cast quantity to Integer. Convert discount (\"15%\" or 15 or blank) into a 0–1 decimal discount_rate (treat blank as 0).\n\n5. Standardize categories — Map the 20+ raw spellings of product_category to six canonical values: Electronics, Home & Kitchen, Sports, Toys, Books, Beauty (watch for ELEC, Home&Kitchen, Beuaty). Do the same for country → ISO codes (US, GB, FR, DE, CA, AU).\n\n6. Handle nulls — Drop rows with no order_date or no unit_price (can't trust them); default missing quantity to 0 and missing discount_rate to 0.\n\n7. Separate returns — Rows with negative quantity are returns. Add a boolean is_return, then keep quantities as-is (don't discard — returns matter).\n\n8. Deduplicate — There are duplicate order_ids. Deduplicate keeping the most recent order_date per order_id.\n\n9. Derive metrics — Add net_revenue = quantity * unit_price * (1 - discount_rate) and order_month (truncate order_date to month).\n\n10. Filter — Exclude cancelled orders from the clean output (normalize status casing first).\n\n11. Validate — Add health checks: order_id not null/unique, unit_price >= 0, product_category in the six allowed values. The pipeline should fail the build if a check breaks.\n\n12. Output — Write the result as orders_clean and run the build. Bonus: add a small downstream aggregation (net_revenue by product_category and order_month) to prove it's analytics-ready.",
+      "dataset_url": "https://github.com/DonatNathan/foundry-atlas/blob/main/datasets/pipeline-builder-orders-raw.csv",
+      "sort": 0,
+      "track": "NorthPeak Ops",
+      "track_step": 1
+    },
+    {
+      "id": 3,
+      "app_id": "workshop",
+      "kind": "Application building",
+      "title": "Build the operations app",
+      "context": "The data is now objects — time to build the thing the ops team actually opens every morning. You'll assemble a live operations app: headline KPIs, a filterable orders table, a detail view, and a button that lets an operator resolve a return on the spot.",
+      "instructions": "1. Create a new Workshop module and set its primary object set to Order.\n\n2. Add a KPI header with three widgets: total net revenue, order count, and returns rate (returns ÷ orders).\n\n3. Add an object table of orders with columns: order_date, customer, product_category, net_revenue, status, is_return.\n\n4. Add filters wired to the table's object set: status dropdown, category dropdown, an is_return toggle, and a date range.\n\n5. Add a search input over customer / product.\n\n6. Add a detail panel bound to the table's selected order; show its properties and its linked Customer and Product.\n\n7. Add a button wired to the \"Update order status\" action to mark the selected order resolved — confirm the table updates live.\n\n8. Add a chart widget (e.g. net revenue by month, or returns by category) using an aggregation over the object set.\n\n9. Tidy the layout, publish the module, and share it with the ops role.",
+      "dataset_url": null,
+      "sort": 0,
+      "track": "NorthPeak Ops",
+      "track_step": 3
+    },
+    {
+      "id": 9,
+      "app_id": "workshop",
+      "kind": "Application building",
+      "title": "Build your \"My Day\" board",
+      "context": "This is the app you'll open every morning. Build a personal command center: today's priorities, what's in progress, what's blocked — with one-click status changes so it's faster than any ticketing tool.",
+      "instructions": "1. Create a new Workshop module on the Task object set.\n\n2. Add a KPI header: tasks due today, overdue count, in-progress count.\n\n3. Lay out a Kanban board with a column per status (To do / In progress / Blocked / Done), each an object list filtered by status and sorted by priority_score.\n\n4. Add filters: project dropdown, priority, an \"overdue only\" toggle, and a search box.\n\n5. Wire buttons on each card (or a detail panel) to the \"Set status\" and \"Snooze\" actions; confirm the board updates live.\n\n6. Add a \"Today\" section listing tasks due today or overdue, highest priority_score first.\n\n7. Publish the module and pin it — this is your daily cockpit.",
+      "dataset_url": null,
+      "sort": 0,
+      "track": "Dev Cockpit",
+      "track_step": 4
+    },
+    {
+      "id": 14,
+      "app_id": "workshop",
+      "kind": "Application building",
+      "title": "The meetings hub",
+      "context": "One place to see every meeting, its decisions, and who owes what — and to close items out.",
+      "instructions": "1. New Workshop module on the Meeting / ActionItem object sets.\n\n2. Meetings list (date, title, # open items); detail view shows decisions + linked action items.\n\n3. A \"My action items\" view filtered to open items, sorted by due date.\n\n4. Wire a \"Complete\" button to the action; watch counts update live.\n\n5. KPI header: open items, overdue, meetings this week. Publish it.",
+      "dataset_url": null,
+      "sort": 0,
+      "track": "Meeting Copilot",
+      "track_step": 4
+    },
+    {
+      "id": 18,
+      "app_id": "workshop",
+      "kind": "Application building",
+      "title": "Your content calendar",
+      "context": "The command center for your content: a board to move ideas through to published, and a calendar to see what ships when.",
+      "instructions": "1. New Workshop module on the Post object set.\n\n2. A Kanban by status (Idea → Drafting → Ready → Scheduled → Published) with the \"Set status\" action on cards.\n\n3. A calendar view by scheduled_date; add/schedule posts from it.\n\n4. A detail/editor panel to write the body and hook.\n\n5. KPI header: ideas, ready-to-post, scheduled this week. Publish it.",
+      "dataset_url": null,
+      "sort": 0,
+      "track": "Content Studio",
+      "track_step": 3
+    }
+  ]
 }

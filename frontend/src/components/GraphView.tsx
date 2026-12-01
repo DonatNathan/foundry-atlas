@@ -77,12 +77,25 @@ export default function GraphView({
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
-    const ro = new ResizeObserver(() =>
-      setSize({ w: el.clientWidth, h: el.clientHeight })
-    );
+    const ro = new ResizeObserver(() => setSize({ w: el.clientWidth, h: el.clientHeight }));
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
+
+  // When the container resizes (e.g. a side panel toggles), keep showing the same
+  // part of the map: same center, zoom scaled with the available space.
+  const prevSize = useRef(size);
+  const viewCenter = useRef<{ x: number; y: number } | null>(null);
+  useEffect(() => {
+    const prev = prevSize.current;
+    prevSize.current = size;
+    const fg = fgRef.current;
+    const center = viewCenter.current;
+    if (!fg || !center || (prev.w === size.w && prev.h === size.h)) return;
+    const { x, y } = center;
+    fg.zoom(fg.zoom() * (Math.min(size.w, size.h) / Math.min(prev.w, prev.h)), 0);
+    fg.centerAt(x, y, 0);
+  }, [size]);
 
   // Rebuild node/link objects only when the filtered set changes, so the
   // simulation keeps its positions across hover/selection re-renders.
@@ -153,7 +166,12 @@ export default function GraphView({
     };
   }, [graphData]);
 
-  const zoomToFit = useCallback(() => fgRef.current?.zoomToFit(500, 70), []);
+  const zoomToFit = useCallback(() => {
+    // Padding follows the container so the graph isn't tiny in a narrow one.
+    const el = containerRef.current;
+    const padding = el ? Math.min(70, Math.min(el.clientWidth, el.clientHeight) * 0.08) : 70;
+    fgRef.current?.zoomToFit(500, padding);
+  }, []);
   useEffect(() => {
     const t = setTimeout(zoomToFit, 600);
     return () => clearTimeout(t);
@@ -358,6 +376,9 @@ export default function GraphView({
         height={size.h}
         graphData={graphData}
         backgroundColor={BG}
+        onZoom={({ x, y }) => {
+          viewCenter.current = { x, y };
+        }}
         nodeCanvasObject={paintNode}
         nodePointerAreaPaint={paintPointerArea}
         nodeLabel={() => ''}

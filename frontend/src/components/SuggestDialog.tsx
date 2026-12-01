@@ -6,7 +6,6 @@ import {
   DialogBody,
   DialogFooter,
   FormGroup,
-  HTMLSelect,
   InputGroup,
   TextArea,
 } from '@blueprintjs/core';
@@ -20,6 +19,7 @@ import type {
 import { RELATIONSHIP_VERBS, STATUS_LABELS, TIER_LABELS } from '../data';
 import { useData } from '../DataContext';
 import { submitSuggestion } from '../api';
+import SelectField from './SelectField';
 
 interface SuggestDialogProps {
   isOpen: boolean;
@@ -218,40 +218,42 @@ export default function SuggestDialog({ isOpen, apps, initialApp, onClose }: Sug
         );
       case 'tier':
         return (
-          <HTMLSelect fill value={value} onChange={(e) => setValue(e.currentTarget.value)}>
-            {(['beginner', 'intermediate', 'advanced'] as const).map((t) => (
-              <option key={t} value={t}>
-                {TIER_LABELS[t]}
-              </option>
-            ))}
-          </HTMLSelect>
+          <SelectField
+            label="Proposed value"
+            value={value}
+            options={(['beginner', 'intermediate', 'advanced'] as const).map((t) => ({ value: t, label: TIER_LABELS[t] }))}
+            onChange={setValue}
+          />
         );
       case 'status':
         return (
-          <HTMLSelect fill value={value} onChange={(e) => setValue(e.currentTarget.value)}>
-            {(['stable', 'new', 'legacy'] as const).map((s) => (
-              <option key={s} value={s}>
-                {STATUS_LABELS[s]}
-              </option>
-            ))}
-          </HTMLSelect>
+          <SelectField
+            label="Proposed value"
+            value={value}
+            options={(['stable', 'new', 'legacy'] as const).map((s) => ({ value: s, label: STATUS_LABELS[s] }))}
+            onChange={setValue}
+          />
         );
       case 'bool':
         return (
-          <HTMLSelect fill value={value} onChange={(e) => setValue(e.currentTarget.value)}>
-            <option value="true">Yes</option>
-            <option value="false">No</option>
-          </HTMLSelect>
+          <SelectField
+            label="Proposed value"
+            value={value}
+            options={[
+              { value: 'true', label: 'Yes' },
+              { value: 'false', label: 'No' },
+            ]}
+            onChange={setValue}
+          />
         );
       case 'category':
         return (
-          <HTMLSelect fill value={value} onChange={(e) => setValue(e.currentTarget.value)}>
-            {categories.map((c) => (
-              <option key={c.id} value={c.id}>
-                {c.name}
-              </option>
-            ))}
-          </HTMLSelect>
+          <SelectField
+            label="Proposed value"
+            value={value}
+            options={categories.map((c) => ({ value: c.id, label: c.name }))}
+            onChange={setValue}
+          />
         );
       default:
         return (
@@ -288,46 +290,43 @@ export default function SuggestDialog({ isOpen, apps, initialApp, onClose }: Sug
           <DialogBody>
             <p className="suggest-intro">
               Spotted something off, know a connection that’s missing, or have an idea for the
-              project? Tell us below — it goes into a moderation queue, not straight onto the map.
+              project? Tell us below.
             </p>
 
             <FormGroup label="What would you like to suggest?">
-              <HTMLSelect
-                fill
+              <SelectField
+                label="Suggestion type"
                 value={kind}
-                onChange={(e) => setKind(e.currentTarget.value as SuggestionKind | '')}
-              >
-                <option value="">Select a type…</option>
-                <option value="correction">Correct a detail</option>
-                <option value="new_link">Add a missing link</option>
-                <option value="edit_link" disabled={linkOptions.length === 0}>
-                  Edit a link
-                </option>
-                <option value="resource">Suggest a tutorial or video</option>
-                <option value="feature">Suggest a feature</option>
-              </HTMLSelect>
+                options={[
+                  { value: 'correction', label: 'Correct a detail' },
+                  { value: 'new_link', label: 'Add a missing link' },
+                  { value: 'edit_link', label: 'Edit a link', disabled: linkOptions.length === 0 },
+                  { value: 'resource', label: 'Suggest a tutorial or video' },
+                  { value: 'feature', label: 'Suggest a feature' },
+                ]}
+                onChange={(v) => setKind(v as SuggestionKind)}
+                placeholder="Select a type…"
+              />
             </FormGroup>
 
             {kind === '' ? null : kind === 'correction' ? (
               <>
                 <div className="edit-row">
                   <FormGroup label="Application" className="edit-col">
-                    <HTMLSelect fill value={appId} onChange={(e) => onAppChange(e.currentTarget.value)}>
-                      {sortedApps.map((a) => (
-                        <option key={a.id} value={a.id}>
-                          {a.name}
-                        </option>
-                      ))}
-                    </HTMLSelect>
+                    <SelectField
+                      label="Application"
+                      value={appId}
+                      options={sortedApps.map((a) => ({ value: a.id, label: a.name }))}
+                      onChange={onAppChange}
+                    />
                   </FormGroup>
                   <FormGroup label="Field" className="edit-col">
-                    <HTMLSelect fill value={field} onChange={(e) => onFieldChange(e.currentTarget.value)}>
-                      {FIELDS.map((f) => (
-                        <option key={f.key} value={f.key}>
-                          {f.label}
-                        </option>
-                      ))}
-                    </HTMLSelect>
+                    <SelectField
+                      label="Field"
+                      value={field}
+                      options={FIELDS.map((f) => ({ value: f.key, label: f.label }))}
+                      onChange={onFieldChange}
+                    />
                   </FormGroup>
                 </div>
                 <FormGroup label="Proposed value">{renderValueControl()}</FormGroup>
@@ -335,32 +334,24 @@ export default function SuggestDialog({ isOpen, apps, initialApp, onClose }: Sug
             ) : kind === 'edit_link' ? (
               <>
                 <FormGroup label="Link">
-                  <HTMLSelect
-                    fill
-                    value={editLinkId ?? ''}
-                    onChange={(e) => onEditLinkChange(e.currentTarget.value)}
-                  >
-                    {linkOptions.map((l) => (
-                      <option key={l.id} value={l.id as number}>
-                        {nameOf(l.source_id)} → {nameOf(l.target_id)}
-                        {` (${RELATIONSHIP_VERBS[l.relationship].out})`}
-                      </option>
-                    ))}
-                  </HTMLSelect>
+                  <SelectField
+                    label="Link"
+                    value={String(editLinkId ?? '')}
+                    options={linkOptions.map((l) => ({
+                      value: String(l.id),
+                      label: `${nameOf(l.source_id)} → ${nameOf(l.target_id)} (${RELATIONSHIP_VERBS[l.relationship].out})`,
+                    }))}
+                    onChange={onEditLinkChange}
+                  />
                 </FormGroup>
                 <div className="edit-row">
                   <FormGroup label="Relationship" className="edit-col">
-                    <HTMLSelect
-                      fill
+                    <SelectField
+                      label="Relationship"
                       value={editRelationship}
-                      onChange={(e) => setEditRelationship(e.currentTarget.value as Relationship)}
-                    >
-                      {RELATIONSHIPS.map((r) => (
-                        <option key={r} value={r}>
-                          {RELATIONSHIP_VERBS[r].out}
-                        </option>
-                      ))}
-                    </HTMLSelect>
+                      options={RELATIONSHIPS.map((r) => ({ value: r, label: RELATIONSHIP_VERBS[r].out }))}
+                      onChange={setEditRelationship}
+                    />
                   </FormGroup>
                 </div>
                 <FormGroup label="Description" labelInfo="(optional)">
@@ -375,23 +366,23 @@ export default function SuggestDialog({ isOpen, apps, initialApp, onClose }: Sug
               <>
                 <div className="edit-row">
                   <FormGroup label="Application" className="edit-col">
-                    <HTMLSelect fill value={appId} onChange={(e) => setAppId(e.currentTarget.value)}>
-                      {sortedApps.map((a) => (
-                        <option key={a.id} value={a.id}>
-                          {a.name}
-                        </option>
-                      ))}
-                    </HTMLSelect>
+                    <SelectField
+                      label="Application"
+                      value={appId}
+                      options={sortedApps.map((a) => ({ value: a.id, label: a.name }))}
+                      onChange={setAppId}
+                    />
                   </FormGroup>
                   <FormGroup label="Type" className="edit-col">
-                    <HTMLSelect
-                      fill
+                    <SelectField
+                      label="Type"
                       value={resourceKind}
-                      onChange={(e) => setResourceKind(e.currentTarget.value as ResourceKind)}
-                    >
-                      <option value="tutorial">Foundry tutorial</option>
-                      <option value="video">YouTube video</option>
-                    </HTMLSelect>
+                      options={[
+                        { value: 'tutorial', label: 'Foundry tutorial' },
+                        { value: 'video', label: 'YouTube video' },
+                      ]}
+                      onChange={setResourceKind}
+                    />
                   </FormGroup>
                 </div>
                 <FormGroup label="Title">
@@ -417,37 +408,28 @@ export default function SuggestDialog({ isOpen, apps, initialApp, onClose }: Sug
               <>
                 <div className="edit-row">
                   <FormGroup label="From" className="edit-col">
-                    <HTMLSelect fill value={sourceId} onChange={(e) => setSourceId(e.currentTarget.value)}>
-                      <option value="">Select…</option>
-                      {sortedApps.map((a) => (
-                        <option key={a.id} value={a.id}>
-                          {a.name}
-                        </option>
-                      ))}
-                    </HTMLSelect>
+                    <SelectField
+                      label="From"
+                      value={sourceId}
+                      options={sortedApps.map((a) => ({ value: a.id, label: a.name }))}
+                      onChange={setSourceId}
+                    />
                   </FormGroup>
                   <FormGroup label="Relationship" className="edit-col">
-                    <HTMLSelect
-                      fill
+                    <SelectField
+                      label="Relationship"
                       value={relationship}
-                      onChange={(e) => setRelationship(e.currentTarget.value as Relationship)}
-                    >
-                      {RELATIONSHIPS.map((r) => (
-                        <option key={r} value={r}>
-                          {RELATIONSHIP_VERBS[r].out}
-                        </option>
-                      ))}
-                    </HTMLSelect>
+                      options={RELATIONSHIPS.map((r) => ({ value: r, label: RELATIONSHIP_VERBS[r].out }))}
+                      onChange={setRelationship}
+                    />
                   </FormGroup>
                   <FormGroup label="To" className="edit-col">
-                    <HTMLSelect fill value={targetId} onChange={(e) => setTargetId(e.currentTarget.value)}>
-                      <option value="">Select…</option>
-                      {sortedApps.map((a) => (
-                        <option key={a.id} value={a.id}>
-                          {a.name}
-                        </option>
-                      ))}
-                    </HTMLSelect>
+                    <SelectField
+                      label="To"
+                      value={targetId}
+                      options={sortedApps.map((a) => ({ value: a.id, label: a.name }))}
+                      onChange={setTargetId}
+                    />
                   </FormGroup>
                 </div>
                 <FormGroup label="Link description" labelInfo="(optional)">

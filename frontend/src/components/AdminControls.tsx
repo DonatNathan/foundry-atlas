@@ -7,6 +7,7 @@ import {
   DialogFooter,
   FormGroup,
   InputGroup,
+  Tooltip,
 } from '@blueprintjs/core';
 import { checkAdminToken } from '../api';
 
@@ -44,14 +45,19 @@ export default function AdminControls({ unlocked, onUnlock, onLock }: AdminContr
 
   return (
     <>
-      <button
-        className={`admin-control ${unlocked ? 'unlocked' : ''}`}
-        title={unlocked ? 'Editing unlocked — click to lock' : 'Unlock editing (admin)'}
-        onClick={() => (unlocked ? onLock() : setOpen(true))}
+      <Tooltip
+        content={unlocked ? 'Editing unlocked — click to lock' : 'Unlock editing (admin)'}
+        placement="bottom"
       >
-        <span className={`bp6-icon bp6-icon-${unlocked ? 'unlock' : 'lock'}`} />
-        <span className="admin-control-label">Admin</span>
-      </button>
+        <Button
+          variant="minimal"
+          icon={unlocked ? 'unlock' : 'lock'}
+          intent={unlocked ? 'success' : 'none'}
+          aria-label={unlocked ? 'Lock editing' : 'Unlock editing'}
+          text="Admin"
+          onClick={() => (unlocked ? onLock() : setOpen(true))}
+        />
+      </Tooltip>
 
       <Dialog
         isOpen={open}

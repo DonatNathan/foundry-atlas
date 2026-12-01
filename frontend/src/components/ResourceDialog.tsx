@@ -6,10 +6,10 @@ import {
   DialogBody,
   DialogFooter,
   FormGroup,
-  HTMLSelect,
   InputGroup,
 } from '@blueprintjs/core';
 import type { Application, AppResource, ResourceKind } from '../types';
+import SelectField from './SelectField';
 
 interface ResourceDialogProps {
   resource: AppResource | null;
@@ -80,27 +80,20 @@ export default function ResourceDialog({
       <DialogBody>
         <div className="edit-row">
           <FormGroup label="Application" className="edit-col">
-            <HTMLSelect fill value={draft.app_id} onChange={(e) => set('app_id', e.currentTarget.value)}>
-              <option value="">— select —</option>
-              {sortedApps.map((a) => (
-                <option key={a.id} value={a.id}>
-                  {a.name}
-                </option>
-              ))}
-            </HTMLSelect>
+            <SelectField
+              label="Application"
+              value={draft.app_id}
+              options={sortedApps.map((a) => ({ value: a.id, label: a.name }))}
+              onChange={(v) => set('app_id', v)}
+            />
           </FormGroup>
           <FormGroup label="Kind" className="edit-col">
-            <HTMLSelect
-              fill
+            <SelectField
+              label="Kind"
               value={draft.kind}
-              onChange={(e) => set('kind', e.currentTarget.value as ResourceKind)}
-            >
-              {KINDS.map((k) => (
-                <option key={k.value} value={k.value}>
-                  {k.label}
-                </option>
-              ))}
-            </HTMLSelect>
+              options={KINDS}
+              onChange={(v) => set('kind', v)}
+            />
           </FormGroup>
         </div>
 
