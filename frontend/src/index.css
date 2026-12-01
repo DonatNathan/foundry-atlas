@@ -29,9 +29,18 @@ body,
 }
 
 .app {
-  position: relative;
-  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
   height: 100vh;
+  height: 100dvh;
+}
+
+/* Everything below the header; views and floating panels position against it. */
+.app-body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
 }
 
 .graph-container {
@@ -64,9 +73,9 @@ h4 {
   position: absolute;
   z-index: 40;
   top: 16px;
+  bottom: 16px;
   left: 16px;
   width: 300px;
-  max-height: calc(100vh - 32px);
   display: flex;
   flex-direction: column;
   background: var(--panel);
@@ -76,31 +85,43 @@ h4 {
   backdrop-filter: blur(8px);
 }
 
+.sidebar.collapsed {
+  width: 64px;
+}
+
+/* Collapsed state: the whole strip is one button that reopens the panel. */
+.sidebar-rail.bp6-button {
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 6px;
+  padding: 14px 4px;
+  font-size: 12px;
+}
+
+.sidebar-rail.bp6-button > * {
+  flex: none;
+  margin: 0;
+}
+
 .sidebar-header {
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  padding: 14px 14px 10px;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  padding: 8px 8px 8px 14px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--panel-border);
 }
 
-.sidebar-header h1 {
+.sidebar-header .sidebar-title {
+  flex: 1;
   margin: 0;
-  font-size: 17px;
-  font-weight: 700;
-  letter-spacing: 0.01em;
-  background: linear-gradient(90deg, #4c90f0, #13c9ba);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.sidebar-header .subtitle {
-  margin: 2px 0 0;
-  font-size: 11px;
-  color: var(--text-muted);
 }
 
 .sidebar-body {
+  flex: 1;
+  min-height: 0;
   padding: 0 14px 14px;
   overflow-y: auto;
 }
@@ -361,69 +382,60 @@ h4 {
   color: var(--text-muted);
 }
 
-/* ---------- view tabs ---------- */
+/* ---------- header ---------- */
 
-.top-bar {
-  position: absolute;
-  top: 16px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 41;
-  display: flex;
+/* Title | view tabs (always centered) | tools. */
+.app-header.bp6-navbar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  gap: 10px;
+  flex: none;
+  z-index: 50;
 }
 
-.top-actions {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+.app-header .bp6-navbar-group {
+  float: none;
 }
 
-.view-tabs {
-  display: flex;
-  gap: 2px;
-  padding: 3px;
-  background: var(--panel);
-  border: 1px solid var(--panel-border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  backdrop-filter: blur(8px);
+.app-header-tools.bp6-navbar-group {
+  justify-content: flex-end;
+  gap: 4px;
 }
 
-.view-tabs button {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 14px;
-  border: none;
-  border-radius: 4px;
-  background: transparent;
-  color: var(--text-muted);
-  font-size: 13px;
-  font-weight: 500;
-  cursor: pointer;
+.app-title.bp6-navbar-heading {
+  margin: 0;
+  font-weight: 700;
+  white-space: nowrap;
+  background: linear-gradient(90deg, #4c90f0, #13c9ba);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
-.view-tabs button:hover {
-  background: rgba(76, 144, 240, 0.12);
-  color: var(--text);
+/* Equal columns: every tab is as wide as the widest one. */
+.view-tabs.bp6-segmented-control {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
 }
 
-.view-tabs button.active {
-  background: var(--accent);
-  color: #fff;
-}
+/* Not enough room for labels: icon-only tools. */
+@media (max-width: 1100px) {
+  .app-header-tools .bp6-button-text {
+    display: none;
+  }
 
-/* Floating panel wrapper for the Share control, matching .view-tabs. */
-.top-action {
-  display: flex;
-  padding: 3px;
-  background: var(--panel);
-  border: 1px solid var(--panel-border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  backdrop-filter: blur(8px);
+  .app-header-tools .bp6-button > .bp6-icon {
+    margin: 0;
+  }
+
+  .app-header.bp6-navbar {
+    column-gap: 12px;
+  }
+
+  .view-tabs .bp6-button {
+    padding: 5px 4px;
+  }
 }
 
 /* ---------- table view ---------- */
@@ -434,7 +446,7 @@ h4 {
   inset: 0;
   display: flex;
   flex-direction: column;
-  padding: 70px 64px 24px;
+  padding: 24px 64px;
 }
 
 .table-toolbar {
@@ -620,7 +632,7 @@ h4 {
   inset: 0;
   display: flex;
   flex-direction: column;
-  padding: 70px 64px 24px;
+  padding: 24px 64px;
 }
 
 .admin-view-bar {
@@ -752,34 +764,6 @@ h4 {
   font-size: 12px;
 }
 
-/* admin unlock control */
-.admin-control {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 7px 14px;
-  border: 1px solid var(--panel-border);
-  border-radius: var(--radius);
-  background: var(--panel);
-  box-shadow: var(--shadow);
-  color: var(--text-muted);
-  font-size: 13px;
-  font-weight: 500;
-  cursor: pointer;
-  backdrop-filter: blur(8px);
-}
-
-.admin-control:hover {
-  color: var(--text);
-  border-color: var(--accent);
-}
-
-.admin-control.unlocked {
-  color: #fff;
-  background: #238551;
-  border-color: #238551;
-}
-
 .admin-hint {
   margin: 0 0 12px;
   font-size: 13px;
@@ -863,19 +847,21 @@ h4 {
 /* ---------- responsive (mobile) ---------- */
 
 @media (max-width: 640px) {
-  /* Drop the sidebar and detail panel below the tabs and span the full
-     screen width, with a small margin, so they're centered and don't
-     cover the Map/Table tabs. */
+  /* Panels span the full screen width, with a small margin. */
   .sidebar,
   .detail-panel {
-    top: 64px;
+    top: 12px;
     left: 12px;
     right: 12px;
     width: auto;
   }
 
   .sidebar {
-    max-height: calc(100vh - 76px);
+    bottom: 12px;
+  }
+
+  .sidebar.collapsed {
+    right: auto;
   }
 
   .detail-panel {
@@ -888,7 +874,7 @@ h4 {
   .table-view,
   .admin-view,
   .projects-view {
-    padding: 70px 14px 14px;
+    padding: 14px;
   }
 
   .admin-view-bar {
@@ -917,40 +903,36 @@ h4 {
     display: block;
   }
 
-  /* Keep the top bar within the viewport: stack the action buttons on their own
-     row below the view tabs, and collapse them to icon-only so nothing runs
-     off-screen. */
-  .top-bar {
-    flex-direction: column;
-    gap: 6px;
-    max-width: calc(100vw - 16px);
+  /* Two-row header: title and tools, then full-width tabs. */
+  .app-header.bp6-navbar {
+    grid-template-columns: auto 1fr;
+    height: auto;
+    padding: 0 12px;
   }
 
-  .top-actions {
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 6px;
+  .app-header-nav.bp6-navbar-group {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    height: 42px;
+    padding-bottom: 8px;
   }
 
-  .view-tabs button {
-    padding: 5px 11px;
+  .app-header-nav .view-tabs {
+    flex: 1;
   }
 
-  .top-action .bp6-button-text {
-    display: none;
+  .app-header .bp6-navbar-group {
+    min-width: 0;
   }
 
-  /* Drop the icon→text spacing Blueprint keeps on the (now hidden) label so
-     the icon sits centered without a phantom gap on its right. */
-  .top-action .bp6-button > .bp6-icon {
-    margin-right: 0;
+  .app-header-tools.bp6-navbar-group {
+    gap: 0;
   }
+}
 
-  .admin-control {
-    padding: 7px 11px;
-  }
-
-  .admin-control-label {
+/* Widths where four tabs don't fit with their icons. */
+@media (max-width: 360px), (min-width: 641px) and (max-width: 720px) {
+  .view-tabs .bp6-icon {
     display: none;
   }
 }
@@ -1293,7 +1275,7 @@ h4 {
   inset: 0;
   display: flex;
   flex-direction: column;
-  padding: 70px 64px 24px;
+  padding: 24px 64px;
   overflow-y: auto;
   background: var(--bg);
 }

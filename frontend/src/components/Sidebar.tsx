@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Button, Checkbox, InputGroup, Switch, Tag } from '@blueprintjs/core';
+import { Button, Checkbox, H5, Icon, InputGroup, Switch, Tag } from '@blueprintjs/core';
 import type { Application, Filters, Status, Tier } from '../types';
 import { describeFilters, matchesFilters, STATUS_LABELS, TIER_LABELS } from '../data';
 import { useData } from '../DataContext';
@@ -24,7 +24,10 @@ export default function Sidebar({
   const { apps, categories, colorOf, learningPath, links } = useData();
   const pathSteps = learningPath.filter((a) => matchesFilters(a, filters));
   const [query, setQuery] = useState('');
-  const [collapsed, setCollapsed] = useState(false);
+  // On phones the open panel covers the map, so start collapsed there.
+  const [collapsed, setCollapsed] = useState(
+    () => window.matchMedia('(max-width: 640px)').matches
+  );
 
   const results: Application[] = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -59,18 +62,29 @@ export default function Sidebar({
 
   return (
     <aside className={`sidebar bp6-dark ${collapsed ? 'collapsed' : ''}`}>
-      <div className="sidebar-header">
-        <div>
-          <h1>Foundry Atlas</h1>
-          <p className="subtitle">An interactive map of Palantir Foundry</p>
-        </div>
+      {collapsed ? (
         <Button
           variant="minimal"
-          icon={collapsed ? 'chevron-down' : 'chevron-up'}
-          aria-label="Toggle panel"
-          onClick={() => setCollapsed(!collapsed)}
+          className="sidebar-rail"
+          icon="filter"
+          text="Filters"
+          aria-label="Expand filters"
+          aria-expanded={false}
+          onClick={() => setCollapsed(false)}
         />
-      </div>
+      ) : (
+        <div className="sidebar-header">
+          <Icon icon="filter" />
+          <H5 className="sidebar-title">Filters</H5>
+          <Button
+            variant="minimal"
+            icon="chevron-left"
+            aria-label="Collapse filters"
+            aria-expanded
+            onClick={() => setCollapsed(true)}
+          />
+        </div>
+      )}
 
       {!collapsed && (
         <div className="sidebar-body">

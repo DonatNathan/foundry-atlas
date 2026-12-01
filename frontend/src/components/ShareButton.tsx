@@ -20,19 +20,18 @@ export default function ShareButton() {
   };
 
   return (
-    <div className="top-action">
-      <Tooltip
-        content={copied ? 'Link copied!' : 'Copy a shareable link to this view'}
-        placement="bottom"
-      >
-        <Button
-          variant="minimal"
-          icon={copied ? 'tick' : 'link'}
-          intent={copied ? 'success' : 'none'}
-          text={copied ? 'Copied' : 'Share'}
-          onClick={copy}
-        />
-      </Tooltip>
-    </div>
+    <Tooltip
+      content={copied ? 'Link copied!' : 'Copy a shareable link to this view'}
+      placement="bottom"
+    >
+      <Button
+        variant="minimal"
+        icon={copied ? 'tick' : 'link'}
+        intent={copied ? 'success' : 'none'}
+        aria-label="Share"
+        text={copied ? 'Copied' : 'Share'}
+        onClick={copy}
+      />
+    </Tooltip>
   );
 }
