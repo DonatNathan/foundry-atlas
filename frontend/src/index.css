@@ -274,9 +274,24 @@ h4 {
   color: var(--text);
 }
 
-/* The collapsed strip is always there: keep the table clear of it. */
+/* Same edges as the panel; the collapsed strip is always there, so keep clear of it. */
 .app-body .table-view {
-  padding-right: 80px;
+  padding: 16px 80px 16px 16px;
+}
+
+/* The map is a container between the two panels: 16px margin, strip, 16px gap. */
+.app-body .graph-container {
+  inset: 16px 80px;
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+/* On phones an open filter panel overlays the map instead. */
+@media (min-width: 641px) {
+  .app-body:has(> .sidebar:not(.collapsed)) .graph-container {
+    left: 332px;
+  }
 }
 
 /* Wide screens: content sits beside the open panels instead of underneath. */
@@ -285,17 +300,8 @@ h4 {
     padding-right: 412px;
   }
 
-  .app-body .graph-container {
-    left: 64px;
-    right: 64px;
-  }
-
-  .app-body:has(> .sidebar:not(.collapsed)) .graph-container {
-    left: 316px;
-  }
-
   .app-body:has(> .detail-panel:not(.collapsed)) .graph-container {
-    right: 396px;
+    right: 412px;
   }
 }
 
@@ -503,7 +509,8 @@ h4 {
 
 .table-toolbar {
   display: flex;
-  align-items: center;
+  /* Keeps the search at the top when the filters wrap. */
+  align-items: flex-start;
   gap: 12px;
   margin-bottom: 12px;
 }
@@ -513,6 +520,7 @@ h4 {
 }
 
 .table-count {
+  line-height: 30px;
   white-space: nowrap;
   font-size: 12px;
   color: var(--text-faint);
@@ -962,7 +970,11 @@ h4 {
   }
 
   .app-body .table-view {
-    padding-right: 56px;
+    padding: 12px 56px 12px 12px;
+  }
+
+  .app-body .graph-container {
+    inset: 12px 56px;
   }
 
   .detail-panel {
