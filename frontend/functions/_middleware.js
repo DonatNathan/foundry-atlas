@@ -7,6 +7,7 @@
 //
 // The catalog is bundled at build time from the same snapshot the app ships with.
 import graph from '../src/data/graph.json';
+import style from '../src/data/coding-style.json';
 
 const appById = new Map(graph.applications.map((a) => [a.id, a]));
 
@@ -18,6 +19,37 @@ const DEFAULT_DESCRIPTION =
 function clamp(text, max = 200) {
   const t = (text || '').replace(/\s+/g, ' ').trim();
   return t.length > max ? `${t.slice(0, max - 1).trimEnd()}…` : t;
+}
+
+// Coding style permalinks: /coding-style/<guide>/<rule>, as in src/styleState.ts.
+const guideById = new Map(style.guides.map((g) => [g.id, g]));
+const ruleByCode = new Map(
+  style.guides.flatMap((g) => g.sections.flatMap((s) => s.rules.map((r) => [r.code, r])))
+);
+
+const inlineText = (nodes) =>
+  nodes.map((n) => n.text ?? (n.children ? inlineText(n.children) : ' ')).join('');
+
+/** First paragraph of a rule, or its list items when it has none, as plain text. */
+const ruleSummary = (rule) => {
+  const p = rule.blocks.find((b) => b.t === 'p');
+  if (p) return inlineText(p.children);
+  const list = rule.blocks.find((b) => b.t === 'list');
+  const items = (list?.items ?? []).map((item) => inlineText(item.find((b) => b.t === 'p')?.children ?? []));
+  return items.filter(Boolean).join(' ') || rule.title;
+};
+
+function stylePreview(pathname) {
+  const m = pathname.match(/^\/coding-style(?:\/([\w-]+))?(?:\/([A-Za-z]+-[A-Za-z]+\d+))?\/?$/);
+  if (!m) return null;
+  const rule = ruleByCode.get((m[2] || '').toUpperCase());
+  if (rule)
+    return { title: `${rule.code} — ${rule.title} · Foundry Coding Style`, description: clamp(ruleSummary(rule)) };
+  const guide = guideById.get(m[1] || '');
+  return {
+    title: guide ? `${guide.title} · ${SITE}` : `Foundry Coding Style · ${SITE}`,
+    description: 'Rules and conventions for building on Palantir Foundry.',
+  };
 }
 
 class SetAttribute {
@@ -49,8 +81,12 @@ export async function onRequest(context) {
   const url = new URL(context.request.url);
   const app = appById.get(url.searchParams.get('app') || '');
 
-  const title = app ? `${app.name} · ${SITE}` : DEFAULT_TITLE;
-  const description = app ? clamp(app.description) : DEFAULT_DESCRIPTION;
+  const preview =
+    stylePreview(url.pathname) ??
+    (app
+      ? { title: `${app.name} · ${SITE}`, description: clamp(app.description) }
+      : { title: DEFAULT_TITLE, description: DEFAULT_DESCRIPTION });
+  const { title, description } = preview;
   const image = `${url.origin}/og-cover.png`;
   const canonical = url.toString();
 

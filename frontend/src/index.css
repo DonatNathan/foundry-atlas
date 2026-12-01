@@ -1223,6 +1223,56 @@ h4 {
   text-decoration: underline;
 }
 
+.style-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.style-filter-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.style-filter-row > * {
+  min-width: 0;
+}
+
+.style-filter-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 24px;
+}
+
+/* Undo the app's small-caps section heading style. */
+.style-content > .bp6-non-ideal-state h4 {
+  font-size: 16px;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--text);
+}
+
+.style-missing.bp6-callout {
+  margin-bottom: 20px;
+}
+
+.style-missing .bp6-heading {
+  margin: 0 0 4px;
+  font-size: 14px;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.style-guide + .style-guide {
+  margin-top: 56px;
+}
+
+.rule-card.current > .bp6-section {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
 .style-menu.bp6-menu {
   min-width: 0;
   margin: 8px -6px 0;

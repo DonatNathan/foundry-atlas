@@ -1,29 +1,48 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AnchorButton,
   Button,
+  Callout,
   H2,
   H3,
   H5,
   Icon,
+  InputGroup,
   Menu,
   MenuDivider,
   MenuItem,
+  NonIdealState,
+  NonIdealStateIconSize,
   Section,
   SectionCard,
   Tag,
+  Tooltip,
   type Intent,
 } from '@blueprintjs/core';
-import { codingStyle, guideOfRule, type Rule, type Severity } from '../codingStyle';
+import {
+  codingStyle,
+  guideOfRule,
+  matchesSearch,
+  sourceKindOf,
+  type Rule,
+  type Severity,
+  type SourceKind,
+} from '../codingStyle';
+import {
+  ALL_GUIDES,
+  buildStyleUrl,
+  NO_STYLE_FILTERS,
+  type StyleFilters,
+  type StyleState,
+} from '../styleState';
 import { MOBILE_QUERY, useCollapsed } from '../useCollapsed';
 import CountTag from './CountTag';
 import MarkdownBlocks from './MarkdownBlocks';
 import SelectField from './SelectField';
 
 interface CodingStyleViewProps {
-  /** Guide to show; falls back to the first one. */
-  guideId: string | null;
-  onGuideChange: (id: string) => void;
+  state: StyleState;
+  onChange: (state: StyleState) => void;
 }
 
 const SEVERITIES: Record<Severity, { label: string; intent: Intent }> = {
@@ -32,13 +51,75 @@ const SEVERITIES: Record<Severity, { label: string; intent: Intent }> = {
   info: { label: 'Info', intent: 'primary' },
 };
 
-const GUIDE_OPTIONS = codingStyle.guides.map((g) => ({ value: g.id, label: g.name }));
+const SOURCES: Record<SourceKind, string> = {
+  official: 'Official',
+  house: 'House',
+  mixed: 'House + Official',
+};
 
-function RuleCard({ rule, onRule }: { rule: Rule; onRule: (code: string) => void }) {
+const GUIDE_OPTIONS = [
+  ...codingStyle.guides.map((g) => ({ value: g.id, label: g.name })),
+  { value: ALL_GUIDES, label: 'All guides' },
+];
+const SEVERITY_OPTIONS = [
+  { value: 'all', label: 'All severities' },
+  ...Object.entries(SEVERITIES).map(([value, { label }]) => ({ value, label })),
+];
+const SOURCE_OPTIONS = [
+  { value: 'all', label: 'All sources' },
+  ...Object.entries(SOURCES).map(([value, label]) => ({ value, label })),
+];
+
+/** A filter value from the URL, ignored unless it is one of the options. */
+const known = (value: string, options: { value: string }[]) =>
+  options.some((o) => o.value === value) ? value : 'all';
+
+function CopyRuleLink({ code }: { code: string }) {
+  const [copied, setCopied] = useState(false);
+
+  const copy = async () => {
+    const path = buildStyleUrl({
+      guideId: guideOfRule.get(code) ?? null,
+      rule: code,
+      filters: NO_STYLE_FILTERS,
+    });
+    const url = window.location.origin + path;
+    try {
+      await navigator.clipboard.writeText(url);
+    } catch {
+      // Clipboard API can be unavailable (insecure origin / permissions).
+      window.prompt('Copy this link:', url);
+      return;
+    }
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 1600);
+  };
+
+  return (
+    <Tooltip content={copied ? 'Link copied!' : 'Copy link to this rule'} placement="top">
+      <Button
+        variant="minimal"
+        icon={copied ? 'tick' : 'link'}
+        intent={copied ? 'success' : 'none'}
+        aria-label={`Copy link to ${code}`}
+        onClick={copy}
+      />
+    </Tooltip>
+  );
+}
+
+interface RuleCardProps {
+  rule: Rule;
+  /** The rule the permalink points to. */
+  current: boolean;
+  onRule: (code: string) => void;
+}
+
+function RuleCard({ rule, current, onRule }: RuleCardProps) {
   const severity = SEVERITIES[rule.severity];
   return (
     // Section does not pass `id` to the DOM, hence the wrapper.
-    <div id={rule.code} className="rule-card">
+    <div id={rule.code} className={`rule-card${current ? ' current' : ''}`}>
       <Section
         title={
           <>
@@ -46,15 +127,18 @@ function RuleCard({ rule, onRule }: { rule: Rule; onRule: (code: string) => void
           </>
         }
         rightElement={
-          <AnchorButton
-            variant="minimal"
-            icon="share"
-            href={rule.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            title="View source on GitHub"
-            aria-label={`View ${rule.code} on GitHub`}
-          />
+          <>
+            <CopyRuleLink code={rule.code} />
+            <AnchorButton
+              variant="minimal"
+              icon="share"
+              href={rule.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              title="View source on GitHub"
+              aria-label={`View ${rule.code} on GitHub`}
+            />
+          </>
         }
       >
         <SectionCard className="style-text">
@@ -79,36 +163,89 @@ function RuleCard({ rule, onRule }: { rule: Rule; onRule: (code: string) => void
   );
 }
 
-export default function CodingStyleView({ guideId, onGuideChange }: CodingStyleViewProps) {
-  const guide = codingStyle.guides.find((g) => g.id === guideId) ?? codingStyle.guides[0];
+export default function CodingStyleView({ state, onChange }: CodingStyleViewProps) {
+  const { filters, rule: currentRule } = state;
+  // The rule wins over the guide, so a permalink survives a guide being renamed.
+  const ruleGuide = currentRule ? guideOfRule.get(currentRule) : undefined;
+  const showAll = state.guideId === ALL_GUIDES && !currentRule;
+  const guide =
+    codingStyle.guides.find((g) => g.id === (ruleGuide ?? state.guideId)) ?? codingStyle.guides[0];
+  const guides = useMemo(() => (showAll ? codingStyle.guides : [guide]), [showAll, guide]);
+  const guideValue = showAll ? ALL_GUIDES : guide.id;
+
   const [collapsed, setCollapsed] = useCollapsed(MOBILE_QUERY);
   const contentRef = useRef<HTMLDivElement>(null);
-  // Rule or section to bring into view once its guide is rendered.
-  const [target, setTarget] = useState<{ id: string } | null>(null);
+  // Rule to bring into view once its guide is rendered (an object, so that asking
+  // for the same rule again scrolls again).
+  const [target, setTarget] = useState(currentRule ? { id: currentRule } : null);
 
   useEffect(() => {
-    if (!target) return;
-    const el = document.getElementById(target.id);
-    el?.scrollIntoView({ block: 'start' });
+    if (target) document.getElementById(target.id)?.scrollIntoView({ block: 'start' });
   }, [target]);
 
-  const goTo = (id: string) => {
-    if (window.matchMedia(MOBILE_QUERY).matches) setCollapsed(true);
-    setTarget({ id });
+  const categoryOptions = [
+    { value: 'all', label: 'All categories' },
+    ...guides.flatMap((g) =>
+      g.sections.map((s) => ({ value: s.id, label: showAll ? `${s.id} · ${s.title}` : s.title }))
+    ),
+  ];
+  const category = known(filters.category, categoryOptions);
+  const severity = known(filters.severity, SEVERITY_OPTIONS);
+  const source = known(filters.source, SOURCE_OPTIONS);
+  const query = filters.query;
+  const isFiltered =
+    query.trim() !== '' || category !== 'all' || severity !== 'all' || source !== 'all';
+
+  const matches = (r: Rule) =>
+    (severity === 'all' || r.severity === severity) &&
+    (source === 'all' || sourceKindOf(r) === source) &&
+    (query.trim() === '' || matchesSearch(r, query));
+
+  const visible = guides.map((g) => ({
+    guide: g,
+    sections: g.sections
+      .map((s) => ({
+        ...s,
+        rules: category === 'all' || s.id === category ? s.rules.filter(matches) : [],
+      }))
+      .filter((s) => s.rules.length > 0),
+  }));
+  const countRules = (sections: { rules: Rule[] }[]) =>
+    sections.reduce((n, s) => n + s.rules.length, 0);
+  const total = guides.reduce((n, g) => n + countRules(g.sections), 0);
+  const shown = visible.reduce((n, v) => n + countRules(v.sections), 0);
+  const elsewhere = showAll
+    ? 0
+    : codingStyle.guides
+        .filter((g) => g !== guide)
+        .reduce((n, g) => n + g.sections.reduce((m, s) => m + s.rules.filter(matches).length, 0), 0);
+
+  const scrollTop = () => contentRef.current?.scrollTo({ top: 0 });
+
+  // Filtering leaves the permalink: the URL describes the list again.
+  const setFilters = (patch: Partial<StyleFilters>) => {
+    onChange({ guideId: guideValue, rule: null, filters: { ...filters, ...patch } });
+    scrollTop();
   };
+
+  const changeGuide = (guideId: string) => {
+    // Categories belong to a guide; the other filters carry over.
+    onChange({ guideId, rule: null, filters: { ...filters, category: 'all' } });
+    scrollTop();
+  };
+
+  const clearFilters = () => setFilters(NO_STYLE_FILTERS);
 
   const goToRule = (code: string) => {
-    const owner = guideOfRule.get(code);
-    if (owner && owner !== guide.id) onGuideChange(owner);
-    goTo(code);
+    const owner = guideOfRule.get(code) ?? guide.id;
+    const isVisible = visible.some((v) =>
+      v.sections.some((s) => s.rules.some((r) => r.code === code))
+    );
+    if (window.matchMedia(MOBILE_QUERY).matches) setCollapsed(true);
+    // Never land on a rule that the current filters hide.
+    onChange({ guideId: owner, rule: code, filters: isVisible ? filters : NO_STYLE_FILTERS });
+    setTarget({ id: code });
   };
-
-  const changeGuide = (id: string) => {
-    onGuideChange(id);
-    contentRef.current?.scrollTo({ top: 0 });
-  };
-
-  const ruleCount = guide.sections.reduce((n, s) => n + s.rules.length, 0);
 
   return (
     <>
@@ -137,33 +274,91 @@ export default function CodingStyleView({ guideId, onGuideChange }: CodingStyleV
               />
             </div>
             <div className="sidebar-body">
-              <SelectField
-                label="Guide"
-                value={guide.id}
-                options={GUIDE_OPTIONS}
-                onChange={changeGuide}
-              />
+              <div className="style-filters">
+                <InputGroup
+                  leftIcon="search"
+                  placeholder="Search rules…"
+                  aria-label="Search rules"
+                  value={query}
+                  onChange={(e) => setFilters({ query: e.target.value })}
+                  rightElement={
+                    query ? (
+                      <Button
+                        variant="minimal"
+                        icon="cross"
+                        aria-label="Clear search"
+                        onClick={() => setFilters({ query: '' })}
+                      />
+                    ) : undefined
+                  }
+                  round
+                />
+                <SelectField
+                  label="Guide"
+                  value={guideValue}
+                  options={GUIDE_OPTIONS}
+                  onChange={changeGuide}
+                />
+                <SelectField
+                  label="Category"
+                  value={category}
+                  options={categoryOptions}
+                  onChange={(v) => setFilters({ category: v })}
+                />
+                <div className="style-filter-row">
+                  <SelectField
+                    label="Severity"
+                    value={severity}
+                    options={SEVERITY_OPTIONS}
+                    onChange={(v) => setFilters({ severity: v })}
+                  />
+                  <SelectField
+                    label="Source"
+                    value={source}
+                    options={SOURCE_OPTIONS}
+                    onChange={(v) => setFilters({ source: v })}
+                  />
+                </div>
+                <div className="style-filter-status" aria-live="polite">
+                  <CountTag noun="rule" filtered={shown} total={total} />
+                  {isFiltered && (
+                    <Button size="small" variant="minimal" text="Clear" onClick={clearFilters} />
+                  )}
+                </div>
+                {isFiltered && elsewhere > 0 && (
+                  <Button
+                    size="small"
+                    variant="outlined"
+                    fill
+                    text={`${elsewhere} more in other guides`}
+                    onClick={() => changeGuide(ALL_GUIDES)}
+                  />
+                )}
+              </div>
               <Menu className="style-menu">
-                {guide.sections.map((s) => [
-                  <MenuDivider key={s.id} title={s.title} />,
-                  ...s.rules.map((r) => (
-                    <MenuItem
-                      key={r.code}
-                      icon={
-                        <span
-                          className={`severity-dot ${r.severity}`}
-                          role="img"
-                          aria-label={SEVERITIES[r.severity].label}
-                          title={SEVERITIES[r.severity].label}
-                        />
-                      }
-                      text={r.title}
-                      label={r.code}
-                      multiline
-                      onClick={() => goTo(r.code)}
-                    />
-                  )),
-                ])}
+                {visible.flatMap((v) =>
+                  v.sections.map((s) => [
+                    <MenuDivider key={s.id} title={showAll ? `${s.id} · ${s.title}` : s.title} />,
+                    ...s.rules.map((r) => (
+                      <MenuItem
+                        key={r.code}
+                        active={r.code === currentRule}
+                        icon={
+                          <span
+                            className={`severity-dot ${r.severity}`}
+                            role="img"
+                            aria-label={SEVERITIES[r.severity].label}
+                            title={SEVERITIES[r.severity].label}
+                          />
+                        }
+                        text={r.title}
+                        label={r.code}
+                        multiline
+                        onClick={() => goToRule(r.code)}
+                      />
+                    )),
+                  ])
+                )}
               </Menu>
             </div>
           </>
@@ -171,44 +366,83 @@ export default function CodingStyleView({ guideId, onGuideChange }: CodingStyleV
       </aside>
 
       <div className="style-content" ref={contentRef}>
-        <article className="style-article">
-          <header className="style-head">
-            <H2>{guide.title}</H2>
-            <div className="tag-row">
-              <CountTag noun="rule" total={ruleCount} />
-              <Tag minimal>{guide.prefix}-</Tag>
-              <a href={guide.githubUrl} target="_blank" rel="noopener noreferrer">
-                <Tag minimal interactive icon="git-commit" endIcon="share">
-                  {codingStyle.commit.slice(0, 7)}
-                </Tag>
-              </a>
-            </div>
-          </header>
-          <div className="style-text">
-            <MarkdownBlocks blocks={guide.intro} onRule={goToRule} />
-          </div>
+        {shown === 0 ? (
+          <NonIdealState
+            icon="search"
+            iconSize={NonIdealStateIconSize.SMALL}
+            title="No matching rules"
+            description="No rule matches this search and these filters."
+            action={<Button icon="filter-remove" text="Clear filters" onClick={clearFilters} />}
+          />
+        ) : (
+          <article className="style-article">
+            {currentRule && !ruleGuide && (
+              <Callout
+                className="style-missing"
+                intent="warning"
+                title={`Rule ${currentRule} was not found`}
+              >
+                It may have been removed: rule codes are never reused.
+              </Callout>
+            )}
+            {visible
+              .filter((v) => v.sections.length > 0)
+              .map(({ guide: g, sections }) => (
+                <div key={g.id} className="style-guide">
+                  <header className="style-head">
+                    <H2>{g.title}</H2>
+                    <div className="tag-row">
+                      <CountTag
+                        noun="rule"
+                        filtered={countRules(sections)}
+                        total={countRules(g.sections)}
+                      />
+                      <Tag minimal>{g.prefix}-</Tag>
+                      <a href={g.githubUrl} target="_blank" rel="noopener noreferrer">
+                        <Tag minimal interactive icon="git-commit" endIcon="share">
+                          {codingStyle.commit.slice(0, 7)}
+                        </Tag>
+                      </a>
+                    </div>
+                  </header>
+                  {/* While filtering, only the matching rules matter. */}
+                  {!isFiltered && (
+                    <div className="style-text">
+                      <MarkdownBlocks blocks={g.intro} onRule={goToRule} />
+                    </div>
+                  )}
 
-          {guide.sections.map((s) => (
-            <section key={s.id} className="style-section">
-              <H3>{s.title}</H3>
-              <div className="style-text">
-                <MarkdownBlocks blocks={s.blocks} onRule={goToRule} />
-              </div>
-              {s.rules.map((r) => (
-                <RuleCard key={r.code} rule={r} onRule={goToRule} />
+                  {sections.map((s) => (
+                    <section key={s.id} className="style-section">
+                      <H3>{s.title}</H3>
+                      {!isFiltered && (
+                        <div className="style-text">
+                          <MarkdownBlocks blocks={s.blocks} onRule={goToRule} />
+                        </div>
+                      )}
+                      {s.rules.map((r) => (
+                        <RuleCard
+                          key={r.code}
+                          rule={r}
+                          current={r.code === currentRule}
+                          onRule={goToRule}
+                        />
+                      ))}
+                    </section>
+                  ))}
+
+                  {!isFiltered && g.references.length > 0 && (
+                    <section className="style-section">
+                      <H3>Sources</H3>
+                      <div className="style-text">
+                        <MarkdownBlocks blocks={g.references} onRule={goToRule} />
+                      </div>
+                    </section>
+                  )}
+                </div>
               ))}
-            </section>
-          ))}
-
-          {guide.references.length > 0 && (
-            <section className="style-section">
-              <H3>Sources</H3>
-              <div className="style-text">
-                <MarkdownBlocks blocks={guide.references} onRule={goToRule} />
-              </div>
-            </section>
-          )}
-        </article>
+          </article>
+        )}
       </div>
     </>
   );

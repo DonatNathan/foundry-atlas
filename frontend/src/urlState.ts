@@ -5,16 +5,14 @@
 // Example: ?view=map&app=ontology-manager&path=true
 import type { Filters, Status, Tier } from './types';
 
-export type ShareView = 'map' | 'table' | 'projects' | 'coding-style';
+export type ShareView = 'map' | 'table' | 'projects';
 
-const SHARE_VIEWS: readonly string[] = ['map', 'table', 'projects', 'coding-style'];
+const SHARE_VIEWS: readonly string[] = ['map', 'table', 'projects'];
 
 export interface ShareState {
   view: ShareView;
   selectedId: string | null;
   filters: Filters;
-  /** Open coding style guide (only meaningful in that view). */
-  guideId?: string | null;
 }
 
 const ALL_TIERS: Tier[] = ['beginner', 'intermediate', 'advanced'];
@@ -45,7 +43,6 @@ export function parseShareState(search: string, allCategoryIds: readonly string[
   const view = p.get('view') ?? '';
   return {
     view: SHARE_VIEWS.includes(view) ? (view as ShareView) : 'map',
-    guideId: p.get('guide') || null,
     selectedId: p.get('app') || null,
     filters: {
       categories: parseSet(p.get('cat'), allCategoryIds),
@@ -80,8 +77,8 @@ export function buildEmbedSrc(
 ): string {
   const params = new URLSearchParams(buildShareQuery(state, allCategoryIds));
   params.set('embed', mode);
-  const { origin, pathname } = window.location;
-  return `${origin}${pathname}?${params.toString()}`;
+  // Always the root: the current page may be a coding style path.
+  return `${window.location.origin}/?${params.toString()}`;
 }
 
 /** The full `<iframe>` HTML snippet to paste into Notion, a wiki, a blog, … */
@@ -97,7 +94,6 @@ export function buildEmbedSnippet(src: string, width: string, height: string): s
 export function buildShareQuery(state: ShareState, allCategoryIds: readonly string[]): string {
   const p = new URLSearchParams();
   p.set('view', state.view);
-  if (state.view === 'coding-style' && state.guideId) p.set('guide', state.guideId);
   if (state.selectedId) p.set('app', state.selectedId);
   if (state.filters.learningPath) p.set('path', 'true');
   if (state.filters.coreOnly) p.set('core', 'true');
