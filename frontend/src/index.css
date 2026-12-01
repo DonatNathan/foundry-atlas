@@ -464,6 +464,7 @@ h4 {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: flex-end;
   gap: 14px;
   margin-left: auto;
 }
@@ -476,7 +477,7 @@ h4 {
   color: var(--text-muted);
 }
 
-.table-filter span {
+.table-filter > span {
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -507,7 +508,7 @@ h4 {
   font-size: 12px;
 }
 
-.filter-field span {
+.filter-field > span {
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -607,6 +608,38 @@ h4 {
   max-width: calc(100vw - 32px);
 }
 
+/* Dropdowns (SelectField): the list is as wide as its button when filling a form. */
+.select-field-popover .bp6-menu {
+  min-width: 100%;
+  outline: none;
+  max-height: min(300px, 45vh);
+  overflow-y: auto;
+}
+
+.bp6-popover-transition-container:has(> .select-field-popover.bp6-popover-match-target-width) {
+  min-width: min(180px, calc(100vw - 32px));
+}
+
+.select-field-popover.bp6-popover-match-target-width .bp6-menu {
+  max-width: none;
+}
+
+.select-field-button.bp6-button {
+  justify-content: space-between;
+}
+
+/* Same ring as Blueprint's focus style, kept while the list is open (focus is then
+   inside the list). */
+.select-field-button.bp6-button.is-open {
+  outline: rgba(138, 187, 255, 0.752) solid 2px;
+  outline-offset: 2px;
+}
+
+/* Inline toolbar filters: leave room so short values don't make tiny buttons. */
+.table-filter .select-field-button {
+  min-width: 80px;
+}
+
 /* edit dialog */
 .edit-dialog {
   width: 560px;
@@ -619,6 +652,7 @@ h4 {
 
 .edit-row .edit-col {
   flex: 1;
+  min-width: 0;
 }
 
 /* ---------- admin view ---------- */
