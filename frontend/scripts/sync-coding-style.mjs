@@ -4,6 +4,10 @@
 //   npm run sync:style                  latest commit of main
 //   npm run sync:style -- <ref>         a given branch, tag or commit
 //   npm run sync:style -- --dir <path>  a local checkout (to preview edits)
+//   ... --check                         validate only, write nothing
+//
+// The style repository runs the check on its pull requests, so this parser is the
+// one definition of the format.
 //
 // The markdown is parsed strictly: anything the app could not display faithfully
 // (missing severity, duplicate code, broken rule link, raw HTML, ...) stops the
@@ -17,7 +21,10 @@ import { marked } from 'marked';
 const REPO = 'DonatNathan/foundry-coding-style';
 const OUT = join(dirname(fileURLToPath(import.meta.url)), '../src/data/coding-style.json');
 
-const args = process.argv.slice(2);
+const INDEX = join(dirname(OUT), 'coding-style-index.json');
+
+const check = process.argv.includes('--check');
+const args = process.argv.slice(2).filter((a) => a !== '--check');
 const dirFlag = args.indexOf('--dir');
 const localDir = dirFlag >= 0 ? args[dirFlag + 1] : null;
 if (dirFlag >= 0 && !localDir) throw new Error('--dir needs a path');
@@ -274,12 +281,31 @@ for (const { node, from, file, anchor } of links) {
 }
 
 if (errors.length) {
-  console.error(`Coding style not imported, ${errors.length} problem(s):\n- ${errors.join('\n- ')}`);
+  // One line each: quoted markdown must not be able to start a line of its own,
+  // which GitHub Actions could take for a workflow command.
+  errors.forEach((e, i) => (errors[i] = e.replace(/\s+/g, ' ')));
+  // Shown on the files themselves in a pull request.
+  if (process.env.GITHUB_ACTIONS)
+    for (const e of errors) {
+      const [, file, message] = e.match(/^([\w-]+\.md): (.*)$/s) ?? [];
+      const text = (s) => s.replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A');
+      console.log(file ? `::error file=${file}::${text(message)}` : `::error::${text(e)}`);
+    }
+  console.error(`Coding style ${check ? 'invalid' : 'not imported'}, ${errors.length} problem(s):\n- ${errors.join('\n- ')}`);
   process.exit(1);
 }
 
 const data = { repo: `https://github.com/${REPO}`, commit, guides };
-writeFileSync(OUT, JSON.stringify(data, null, 1) + '\n');
-console.log(`Imported ${commit.slice(0, 7)}: ` + guides.map((g) => `${g.name} (${g.sections.flatMap((s) => s.rules).length} rules)`).join(', '));
+// The application panel only needs the titles, so it gets a light file of its own.
+const summaries = guides.map((g) => ({
+  id: g.id,
+  title: g.title,
+  rules: g.sections.flatMap((s) => s.rules.map(({ code, title, severity }) => ({ code, title, severity }))),
+}));
+if (!check) {
+  writeFileSync(OUT, JSON.stringify(data, null, 1) + '\n');
+  writeFileSync(INDEX, JSON.stringify(summaries, null, 1) + '\n');
+}
+console.log(`${check ? 'Valid' : `Imported ${commit.slice(0, 7)}`}: ` + guides.map((g) => `${g.name} (${g.sections.flatMap((s) => s.rules).length} rules)`).join(', '));
 const drafts = listed.filter((g) => g.draft);
 if (drafts.length) console.log(`Skipped drafts: ${drafts.map((g) => g.name).join(', ')}`);

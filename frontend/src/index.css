@@ -1077,6 +1077,36 @@ h4 {
 
 /* ---------- coding style ---------- */
 
+.app-rules-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
+}
+
+.app-rules-title h4 {
+  margin: 0;
+}
+
+.app-rules > .tag-row {
+  margin: 8px 0;
+}
+
+.app-rules-list {
+  margin-bottom: 8px;
+}
+
+.app-rule.connection-row {
+  flex-direction: row;
+  align-items: baseline;
+  font-size: 13px;
+}
+
+.app-rule .rule-code {
+  flex: none;
+  min-width: 42px;
+}
+
 .view-loading {
   height: 100%;
 }

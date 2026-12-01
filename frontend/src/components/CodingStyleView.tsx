@@ -17,7 +17,6 @@ import {
   SectionCard,
   Tag,
   Tooltip,
-  type Intent,
 } from '@blueprintjs/core';
 import {
   codingStyle,
@@ -25,7 +24,6 @@ import {
   matchesSearch,
   sourceKindOf,
   type Rule,
-  type Severity,
   type SourceKind,
 } from '../codingStyle';
 import {
@@ -35,6 +33,9 @@ import {
   type StyleFilters,
   type StyleState,
 } from '../styleState';
+import { useData } from '../DataContext';
+import { SEVERITIES } from '../severity';
+import { appsOfGuide } from '../styleApps';
 import { MOBILE_QUERY, useCollapsed } from '../useCollapsed';
 import CountTag from './CountTag';
 import MarkdownBlocks from './MarkdownBlocks';
@@ -43,13 +44,9 @@ import SelectField from './SelectField';
 interface CodingStyleViewProps {
   state: StyleState;
   onChange: (state: StyleState) => void;
+  /** Show an application on the map. */
+  onOpenApp: (id: string) => void;
 }
-
-const SEVERITIES: Record<Severity, { label: string; intent: Intent }> = {
-  major: { label: 'Major', intent: 'danger' },
-  minor: { label: 'Minor', intent: 'warning' },
-  info: { label: 'Info', intent: 'primary' },
-};
 
 const SOURCES: Record<SourceKind, string> = {
   official: 'Official',
@@ -108,14 +105,36 @@ function CopyRuleLink({ code }: { code: string }) {
   );
 }
 
+/** The applications a guide is about, as tags leading to the map. */
+function AppTags({ guideId, onOpenApp }: { guideId: string; onOpenApp: (id: string) => void }) {
+  const { appById, colorOf } = useData();
+  return appsOfGuide(guideId).flatMap((id) => {
+    const app = appById.get(id);
+    if (!app) return [];
+    return (
+      <Tag
+        key={id}
+        minimal
+        interactive
+        icon={<span className="dot" style={{ background: colorOf(app) }} />}
+        title={`Show ${app.name} on the map`}
+        onClick={() => onOpenApp(id)}
+      >
+        {app.name}
+      </Tag>
+    );
+  });
+}
+
 interface RuleCardProps {
   rule: Rule;
   /** The rule the permalink points to. */
   current: boolean;
   onRule: (code: string) => void;
+  onOpenApp: (id: string) => void;
 }
 
-function RuleCard({ rule, current, onRule }: RuleCardProps) {
+function RuleCard({ rule, current, onRule, onOpenApp }: RuleCardProps) {
   const severity = SEVERITIES[rule.severity];
   return (
     // Section does not pass `id` to the DOM, hence the wrapper.
@@ -155,6 +174,7 @@ function RuleCard({ rule, current, onRule }: RuleCardProps) {
             ) : (
               <Tag minimal>{rule.source}</Tag>
             )}
+            <AppTags guideId={guideOfRule.get(rule.code) ?? ''} onOpenApp={onOpenApp} />
           </div>
           <MarkdownBlocks blocks={rule.blocks} onRule={onRule} />
         </SectionCard>
@@ -163,7 +183,7 @@ function RuleCard({ rule, current, onRule }: RuleCardProps) {
   );
 }
 
-export default function CodingStyleView({ state, onChange }: CodingStyleViewProps) {
+export default function CodingStyleView({ state, onChange, onOpenApp }: CodingStyleViewProps) {
   const { filters, rule: currentRule } = state;
   // The rule wins over the guide, so a permalink survives a guide being renamed.
   const ruleGuide = currentRule ? guideOfRule.get(currentRule) : undefined;
@@ -398,6 +418,7 @@ export default function CodingStyleView({ state, onChange }: CodingStyleViewProp
                         total={countRules(g.sections)}
                       />
                       <Tag minimal>{g.prefix}-</Tag>
+                      <AppTags guideId={g.id} onOpenApp={onOpenApp} />
                       <a href={g.githubUrl} target="_blank" rel="noopener noreferrer">
                         <Tag minimal interactive icon="git-commit" endIcon="share">
                           {codingStyle.commit.slice(0, 7)}
@@ -426,6 +447,7 @@ export default function CodingStyleView({ state, onChange }: CodingStyleViewProp
                           rule={r}
                           current={r.code === currentRule}
                           onRule={goToRule}
+                          onOpenApp={onOpenApp}
                         />
                       ))}
                     </section>

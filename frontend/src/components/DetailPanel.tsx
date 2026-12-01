@@ -4,6 +4,8 @@ import type { Application, Filters } from '../types';
 import { describeFilters, matchesFilters, RELATIONSHIP_VERBS, STATUS_LABELS, TIER_LABELS } from '../data';
 import { useData } from '../DataContext';
 import { exportNeighborhoodCard } from '../exportCard';
+import type { StyleState } from '../styleState';
+import AppRules from './AppRules';
 import ProjectsDialog from './ProjectsDialog';
 
 interface DetailPanelProps {
@@ -13,6 +15,8 @@ interface DetailPanelProps {
   onClose: () => void;
   /** Open the suggestion form pre-filled with this app (omitted in embeds). */
   onSuggest?: () => void;
+  /** Open the coding style tab (omitted in embeds, which have no tabs). */
+  onOpenStyle?: (state: StyleState) => void;
 }
 
 interface Connection {
@@ -38,7 +42,14 @@ function youtubeId(rawUrl: string): string | null {
 }
 
 /** An application's details; callers provide the surrounding `.detail-panel`. */
-export default function DetailPanel({ app, filters, onSelect, onClose, onSuggest }: DetailPanelProps) {
+export default function DetailPanel({
+  app,
+  filters,
+  onSelect,
+  onClose,
+  onSuggest,
+  onOpenStyle,
+}: DetailPanelProps) {
   const { appById, categories, categoryById, colorOf, links, resourcesOf, projectsOf } = useData();
   const resources = resourcesOf(app.id);
   const tutorials = resources.filter((r) => r.kind === 'tutorial');
@@ -238,6 +249,8 @@ export default function DetailPanel({ app, filters, onSelect, onClose, onSuggest
             )}
           </>
         )}
+
+        {onOpenStyle && <AppRules appId={app.id} onOpen={onOpenStyle} />}
 
         <Divider />
 

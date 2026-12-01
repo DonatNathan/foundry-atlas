@@ -1,5 +1,6 @@
 import { Button, H5, Icon, NonIdealState, NonIdealStateIconSize } from '@blueprintjs/core';
 import type { Application, Filters } from '../types';
+import type { StyleState } from '../styleState';
 import DetailPanel from './DetailPanel';
 
 interface ApplicationPanelProps {
@@ -10,6 +11,7 @@ interface ApplicationPanelProps {
   onSelect: (id: string) => void;
   onClose: () => void;
   onSuggest: () => void;
+  onOpenStyle: (state: StyleState) => void;
 }
 
 /** Collapsible right-hand section, mirroring the filter panel on the left. */
@@ -21,6 +23,7 @@ export default function ApplicationPanel({
   onSelect,
   onClose,
   onSuggest,
+  onOpenStyle,
 }: ApplicationPanelProps) {
   if (collapsed) {
     return (
@@ -58,6 +61,7 @@ export default function ApplicationPanel({
           onSelect={onSelect}
           onClose={onClose}
           onSuggest={onSuggest}
+          onOpenStyle={onOpenStyle}
         />
       ) : (
         <NonIdealState

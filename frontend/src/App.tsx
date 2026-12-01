@@ -318,6 +318,16 @@ export default function App() {
     if (window.matchMedia(NARROW_QUERY).matches) setPanelCollapsed(true);
   };
 
+  const openStyle = (state: StyleState) => {
+    setStyleState(state);
+    setView('coding-style');
+  };
+
+  const openApp = (id: string) => {
+    setSelectedId(id);
+    setView('map');
+  };
+
   const openSuggest = (app: Application | null) => {
     setSuggestApp(app);
     setSuggestOpen(true);
@@ -435,7 +445,11 @@ export default function App() {
           {activeView === 'projects' && <ProjectsView />}
           {activeView === 'coding-style' && (
             <Suspense fallback={<Spinner className="view-loading" />}>
-              <CodingStyleView state={styleState} onChange={setStyleState} />
+              <CodingStyleView
+                state={styleState}
+                onChange={setStyleState}
+                onOpenApp={openApp}
+              />
             </Suspense>
           )}
           {activeView === 'admin' && (
@@ -480,6 +494,7 @@ export default function App() {
               onSelect={setSelectedId}
               onClose={closeApp}
               onSuggest={() => openSuggest(selectedApp)}
+              onOpenStyle={openStyle}
             />
           )}
         </main>
