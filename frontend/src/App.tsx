@@ -9,7 +9,7 @@ import {
   Tooltip,
 } from '@blueprintjs/core';
 import GraphView from './components/GraphView';
-import DetailPanel from './components/DetailPanel';
+import ApplicationPanel from './components/ApplicationPanel';
 import Sidebar from './components/Sidebar';
 import TableView from './components/TableView';
 import ProjectsView from './components/ProjectsView';
@@ -22,6 +22,7 @@ import EmbedCard from './components/EmbedCard';
 import SuggestDialog from './components/SuggestDialog';
 import PathFinderDialog from './components/PathFinderDialog';
 import { DataProvider } from './DataProvider';
+import { NARROW_QUERY, useCollapsed } from './useCollapsed';
 import { buildShareQuery, parseEmbedMode, parseShareState } from './urlState';
 import {
   applications,
@@ -76,6 +77,11 @@ export default function App() {
   const embedMode = useMemo(() => parseEmbedMode(window.location.search), []);
   const [view, setView] = useState<View>(initialState.view);
   const [selectedId, setSelectedId] = useState<string | null>(initialState.selectedId);
+  // A permalink to an app starts with its details open, even on small screens.
+  const [panelCollapsed, setPanelCollapsed] = useCollapsed(
+    NARROW_QUERY,
+    initialState.selectedId !== null
+  );
   // Seed from the bundled snapshot for instant render, then refresh from the API.
   const [apps, setApps] = useState<Application[]>(applications);
   const [categories, setCategories] = useState<Category[]>(seedCategories);
@@ -279,6 +285,12 @@ export default function App() {
     setSuggestions((prev) => prev.filter((x) => x.id !== s.id));
   };
 
+  // With nothing to show, get the panel out of the way where it covers the content.
+  const closeApp = () => {
+    setSelectedId(null);
+    if (window.matchMedia(NARROW_QUERY).matches) setPanelCollapsed(true);
+  };
+
   const openSuggest = (app: Application | null) => {
     setSuggestApp(app);
     setSuggestOpen(true);
@@ -426,12 +438,14 @@ export default function App() {
               visibleCount={visibleApps.length}
             />
           )}
-          {selectedApp && (activeView === 'map' || activeView === 'table') && (
-            <DetailPanel
+          {(activeView === 'map' || activeView === 'table') && (
+            <ApplicationPanel
               app={selectedApp}
               filters={filters}
+              collapsed={panelCollapsed}
+              onCollapsedChange={setPanelCollapsed}
               onSelect={setSelectedId}
-              onClose={() => setSelectedId(null)}
+              onClose={closeApp}
               onSuggest={() => openSuggest(selectedApp)}
             />
           )}

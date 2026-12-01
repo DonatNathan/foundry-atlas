@@ -1,9 +1,10 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Button, Checkbox, H5, Icon, InputGroup, Switch, Tag } from '@blueprintjs/core';
 import type { Application, Filters, Status, Tier } from '../types';
 import { describeFilters, matchesFilters, STATUS_LABELS, TIER_LABELS } from '../data';
 import { useData } from '../DataContext';
 import { exportLearningPathCard } from '../exportCard';
+import { MOBILE_QUERY, useCollapsed } from '../useCollapsed';
 
 interface SidebarProps {
   filters: Filters;
@@ -11,9 +12,6 @@ interface SidebarProps {
   onSelect: (id: string) => void;
   visibleCount: number;
 }
-
-// Matches the mobile breakpoint in index.css.
-const MOBILE_QUERY = '(max-width: 640px)';
 
 const TIERS: Tier[] = ['beginner', 'intermediate', 'advanced'];
 const STATUSES: Status[] = ['stable', 'new', 'legacy'];
@@ -28,15 +26,7 @@ export default function Sidebar({
   const pathSteps = learningPath.filter((a) => matchesFilters(a, filters));
   const [query, setQuery] = useState('');
   // Open by default on desktop; collapsed on phones, where it covers the map.
-  const [collapsed, setCollapsed] = useState(() => window.matchMedia(MOBILE_QUERY).matches);
-
-  // Go back to the default when the viewport crosses the mobile breakpoint.
-  useEffect(() => {
-    const mq = window.matchMedia(MOBILE_QUERY);
-    const onChange = (e: MediaQueryListEvent) => setCollapsed(e.matches);
-    mq.addEventListener('change', onChange);
-    return () => mq.removeEventListener('change', onChange);
-  }, []);
+  const [collapsed, setCollapsed] = useCollapsed(MOBILE_QUERY);
 
   const results: Application[] = useMemo(() => {
     const q = query.trim().toLowerCase();

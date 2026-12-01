@@ -87,7 +87,8 @@ h4 {
   backdrop-filter: blur(8px);
 }
 
-.sidebar.collapsed {
+.sidebar.collapsed,
+.detail-panel.collapsed {
   width: 48px;
 }
 
@@ -245,7 +246,64 @@ h4 {
   box-shadow: var(--shadow);
   backdrop-filter: blur(8px);
   overflow: hidden;
+}
+
+/* Embeds only show the panel on selection, so it slides in there. */
+.embed-root .detail-panel {
   animation: slide-in 0.18s ease-out;
+}
+
+/* The header's own bottom border is enough here. */
+.detail-panel > .sidebar-header {
+  padding: 8px 14px 8px 8px;
+  margin-bottom: 0;
+}
+
+.detail-panel > .bp6-non-ideal-state {
+  flex: 1;
+  height: auto;
+  padding: 24px;
+}
+
+/* Undo the app's small-caps section heading style. */
+.detail-panel > .bp6-non-ideal-state h4 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--text);
+}
+
+/* The collapsed strip is always there: keep the table clear of it. */
+.app-body .table-view {
+  padding-right: 80px;
+}
+
+/* Wide screens: content sits beside the open panels instead of underneath. */
+@media (min-width: 1101px) {
+  .app-body:has(> .detail-panel:not(.collapsed)) .table-view {
+    padding-right: 412px;
+  }
+
+  .app-body .graph-container {
+    left: 64px;
+    right: 64px;
+  }
+
+  .app-body:has(> .sidebar:not(.collapsed)) .graph-container {
+    left: 316px;
+  }
+
+  .app-body:has(> .detail-panel:not(.collapsed)) .graph-container {
+    right: 396px;
+  }
+}
+
+/* Otherwise an open panel overlays everything, the filter panel included. */
+@media (max-width: 1100px) {
+  .app-body .detail-panel:not(.collapsed) {
+    z-index: 42;
+  }
 }
 
 @keyframes slide-in {
@@ -455,6 +513,7 @@ h4 {
 }
 
 .table-count {
+  white-space: nowrap;
   font-size: 12px;
   color: var(--text-faint);
 }
@@ -897,10 +956,17 @@ h4 {
     width: 32px;
   }
 
+  .detail-panel.collapsed {
+    left: auto;
+    width: 32px;
+  }
+
+  .app-body .table-view {
+    padding-right: 56px;
+  }
+
   .detail-panel {
     bottom: 12px;
-    /* Sit above the sidebar on small screens so a selected app is visible. */
-    z-index: 42;
   }
 
   /* Tighter table padding and a wrapping toolbar on small screens. */

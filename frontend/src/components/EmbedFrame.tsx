@@ -32,12 +32,14 @@ export default function EmbedFrame({
         onSelect={onSelect}
       />
       {selectedApp && (
-        <DetailPanel
-          app={selectedApp}
-          filters={filters}
-          onSelect={onSelect}
-          onClose={() => onSelect(null)}
-        />
+        <aside className="detail-panel bp6-dark">
+          <DetailPanel
+            app={selectedApp}
+            filters={filters}
+            onSelect={onSelect}
+            onClose={() => onSelect(null)}
+          />
+        </aside>
       )}
       <a className="embed-badge" href={backHref} target="_blank" rel="noopener noreferrer">
         <span className="embed-badge-mark" aria-hidden />
