@@ -145,7 +145,12 @@ export default function DetailPanel({ app, filters, onSelect, onClose, onSuggest
           className="projects-cta"
           onClick={() => setProjectsOpen(true)}
         >
-          Practice projects{projects.length > 0 ? ` (${projects.length})` : ''}
+          Practice projects
+          {projects.length > 0 && (
+            <Tag round className="projects-cta-count">
+              {projects.length}
+            </Tag>
+          )}
         </Button>
 
         <h4>What is it?</h4>

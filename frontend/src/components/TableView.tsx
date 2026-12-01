@@ -12,6 +12,7 @@ import {
 import type { Application, Status, Tier } from '../types';
 import { STATUS_LABELS, TIER_LABELS } from '../data';
 import { useData } from '../DataContext';
+import CountTag from './CountTag';
 import SelectField from './SelectField';
 
 interface TableViewProps {
@@ -219,9 +220,9 @@ export default function TableView({ apps, selectedId, onSelect }: TableViewProps
           onChange={(e) => setQuery(e.target.value)}
           round
         />
-        <span className="table-count">
-          {rows.length} application{rows.length === 1 ? '' : 's'}
-        </span>
+        <div className="table-count">
+          <CountTag noun="application" filtered={rows.length} total={apps.length} />
+        </div>
 
         {/* Desktop: filters laid out inline in the toolbar. */}
         <div className="table-filters">{filterFields(false)}</div>

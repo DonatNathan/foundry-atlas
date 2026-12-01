@@ -4,6 +4,7 @@ import type { Application, Filters, Status, Tier } from '../types';
 import { describeFilters, matchesFilters, STATUS_LABELS, TIER_LABELS } from '../data';
 import { useData } from '../DataContext';
 import { exportLearningPathCard } from '../exportCard';
+import CountTag from './CountTag';
 import { MOBILE_QUERY, useCollapsed } from '../useCollapsed';
 
 interface SidebarProps {
@@ -24,6 +25,11 @@ export default function Sidebar({
 }: SidebarProps) {
   const { apps, categories, colorOf, learningPath, links } = useData();
   const pathSteps = learningPath.filter((a) => matchesFilters(a, filters));
+  // Same rule as the map: a link shows when both of its ends do.
+  const visibleIds = new Set(apps.filter((a) => matchesFilters(a, filters)).map((a) => a.id));
+  const visibleLinks = links.filter(
+    (l) => visibleIds.has(l.source_id) && visibleIds.has(l.target_id)
+  ).length;
   const [query, setQuery] = useState('');
   // Open by default on desktop; collapsed on phones, where it covers the map.
   const [collapsed, setCollapsed] = useCollapsed(MOBILE_QUERY);
@@ -214,9 +220,10 @@ export default function Sidebar({
             ))}
           </div>
 
-          <p className="stats">
-            {visibleCount} / {apps.length} applications · {links.length} links
-          </p>
+          <div className="tag-row stats">
+            <CountTag noun="application" filtered={visibleCount} total={apps.length} />
+            <CountTag noun="link" filtered={visibleLinks} total={links.length} />
+          </div>
         </div>
       )}
     </aside>

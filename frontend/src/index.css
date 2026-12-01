@@ -184,8 +184,17 @@ h4 {
 
 .stats {
   margin: 14px 0 0;
-  font-size: 11px;
-  color: var(--text-faint);
+}
+
+/* Digits keep the same width, so the tag doesn't jitter while filtering. */
+.count-tag {
+  font-variant-numeric: tabular-nums;
+}
+
+.projects-cta-count.bp6-tag {
+  margin-left: 8px;
+  color: #fff;
+  background: rgba(17, 20, 24, 0.3);
 }
 
 /* learning path list */
@@ -520,10 +529,10 @@ h4 {
 }
 
 .table-count {
-  line-height: 30px;
-  white-space: nowrap;
-  font-size: 12px;
-  color: var(--text-faint);
+  display: flex;
+  align-items: center;
+  flex: none;
+  height: 30px;
 }
 
 /* Inline filters (desktop). */
@@ -748,9 +757,7 @@ h4 {
 }
 
 .admin-view-sub {
-  margin: 2px 0 0;
-  font-size: 12px;
-  color: var(--text-faint);
+  margin: 6px 0 0;
 }
 
 .admin-view-actions {
@@ -1393,6 +1400,12 @@ h4 {
 
 .projects-view-head {
   margin-bottom: 16px;
+}
+
+.projects-view-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .projects-view-head h2 {
