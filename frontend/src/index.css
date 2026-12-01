@@ -29,6 +29,8 @@ body,
 }
 
 .app {
+  /* Contain our z-indexes so Blueprint's portaled overlays (z-index 20) stay on top. */
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   width: 100%;
@@ -86,22 +88,14 @@ h4 {
 }
 
 .sidebar.collapsed {
-  width: 64px;
+  width: 48px;
 }
 
 /* Collapsed state: the whole strip is one button that reopens the panel. */
 .sidebar-rail.bp6-button {
   flex: 1;
-  flex-direction: column;
-  justify-content: flex-start;
-  gap: 6px;
-  padding: 14px 4px;
-  font-size: 12px;
-}
-
-.sidebar-rail.bp6-button > * {
-  flex: none;
-  margin: 0;
+  align-items: flex-start;
+  padding: 14px 0;
 }
 
 .sidebar-header {
@@ -498,7 +492,6 @@ h4 {
 
 .filter-dialog {
   width: 360px;
-  max-width: 92vw;
 }
 
 .filter-menu {
@@ -609,10 +602,14 @@ h4 {
   color: var(--text);
 }
 
+/* Keep every dialog off the screen edges on small viewports. */
+.bp6-dialog-container > .bp6-dialog {
+  max-width: calc(100vw - 32px);
+}
+
 /* edit dialog */
 .edit-dialog {
   width: 560px;
-  max-width: 92vw;
 }
 
 .edit-row {
@@ -860,8 +857,10 @@ h4 {
     bottom: 12px;
   }
 
+  /* One Blueprint icon button (30px) plus the borders. */
   .sidebar.collapsed {
     right: auto;
+    width: 32px;
   }
 
   .detail-panel {
