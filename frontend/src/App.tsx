@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Alignment,
   Button,
@@ -6,6 +6,7 @@ import {
   NavbarGroup,
   NavbarHeading,
   SegmentedControl,
+  Spinner,
   Tooltip,
 } from '@blueprintjs/core';
 import GraphView from './components/GraphView';
@@ -23,6 +24,12 @@ import SuggestDialog from './components/SuggestDialog';
 import PathFinderDialog from './components/PathFinderDialog';
 import { DataProvider } from './DataProvider';
 import { NARROW_QUERY, useCollapsed } from './useCollapsed';
+import {
+  buildStyleUrl,
+  NO_STYLE_FILTERS,
+  parseStyleState,
+  type StyleState,
+} from './styleState';
 import { buildShareQuery, parseEmbedMode, parseShareState } from './urlState';
 import {
   applications,
@@ -62,7 +69,10 @@ import type {
   Suggestion,
 } from './types';
 
-type View = 'map' | 'table' | 'projects' | 'admin';
+// Loaded on demand: the guides' content is only needed in that tab.
+const CodingStyleView = lazy(() => import('./components/CodingStyleView'));
+
+type View = 'map' | 'table' | 'projects' | 'coding-style' | 'admin';
 
 const TOKEN_KEY = 'foundry-admin-token';
 
@@ -75,7 +85,14 @@ export default function App() {
   );
   // Embed mode is fixed for the life of the iframe (read once from the URL).
   const embedMode = useMemo(() => parseEmbedMode(window.location.search), []);
-  const [view, setView] = useState<View>(initialState.view);
+  const initialStyle = useMemo(
+    () => parseStyleState(window.location.pathname, window.location.search),
+    []
+  );
+  const [view, setView] = useState<View>(initialStyle ? 'coding-style' : initialState.view);
+  const [styleState, setStyleState] = useState<StyleState>(
+    initialStyle ?? { guideId: null, rule: null, filters: NO_STYLE_FILTERS }
+  );
   const [selectedId, setSelectedId] = useState<string | null>(initialState.selectedId);
   // A permalink to an app starts with its details open, even on small screens.
   const [panelCollapsed, setPanelCollapsed] = useCollapsed(
@@ -148,15 +165,25 @@ export default function App() {
   // a permalink (handled by the Share button). Admin is local-only and excluded.
   useEffect(() => {
     if (view === 'admin') return;
+    if (view === 'coding-style' && !embedMode) {
+      // Debounced: browsers limit how often the URL can change, and this one
+      // follows the search box.
+      const t = window.setTimeout(
+        () => window.history.replaceState(null, '', buildStyleUrl(styleState)),
+        200
+      );
+      return () => window.clearTimeout(t);
+    }
+    const shareView = view === 'coding-style' ? 'map' : view;
     const params = new URLSearchParams(
-      buildShareQuery({ view, selectedId, filters }, categories.map((c) => c.id))
+      buildShareQuery({ view: shareView, selectedId, filters }, categories.map((c) => c.id))
     );
     // Keep the iframe pointed at its embed view across state changes.
     if (embedMode) params.set('embed', embedMode);
     const qs = params.toString();
-    const url = `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash}`;
+    const url = `/${qs ? `?${qs}` : ''}${window.location.hash}`;
     window.history.replaceState(null, '', url);
-  }, [view, selectedId, filters, categories, embedMode]);
+  }, [view, selectedId, filters, styleState, categories, embedMode]);
 
   const appById = useMemo(() => new Map(apps.map((a) => [a.id, a])), [apps]);
 
@@ -184,7 +211,7 @@ export default function App() {
       { view: 'map', selectedId, filters },
       categories.map((c) => c.id)
     );
-    return `${window.location.origin}${window.location.pathname}${qs ? `?${qs}` : ''}`;
+    return `${window.location.origin}/${qs ? `?${qs}` : ''}`;
   }, [selectedId, filters, categories]);
 
   const requireToken = () => {
@@ -291,6 +318,16 @@ export default function App() {
     if (window.matchMedia(NARROW_QUERY).matches) setPanelCollapsed(true);
   };
 
+  const openStyle = (state: StyleState) => {
+    setStyleState(state);
+    setView('coding-style');
+  };
+
+  const openApp = (id: string) => {
+    setSelectedId(id);
+    setView('map');
+  };
+
   const openSuggest = (app: Application | null) => {
     setSuggestApp(app);
     setSuggestOpen(true);
@@ -356,6 +393,7 @@ export default function App() {
                 { value: 'map', label: 'Map', icon: 'graph' },
                 { value: 'table', label: 'Table', icon: 'th' },
                 { value: 'projects', label: 'Projects', icon: 'learning' },
+                { value: 'coding-style', label: 'Coding Style', icon: 'manual' },
                 ...(canEdit ? [{ value: 'admin', label: 'Admin', icon: 'cog' as const }] : []),
               ]}
               value={activeView}
@@ -405,6 +443,15 @@ export default function App() {
             <TableView apps={apps} selectedId={selectedId} onSelect={setSelectedId} />
           )}
           {activeView === 'projects' && <ProjectsView />}
+          {activeView === 'coding-style' && (
+            <Suspense fallback={<Spinner className="view-loading" />}>
+              <CodingStyleView
+                state={styleState}
+                onChange={setStyleState}
+                onOpenApp={openApp}
+              />
+            </Suspense>
+          )}
           {activeView === 'admin' && (
             <AdminView
               apps={apps}
@@ -447,6 +494,7 @@ export default function App() {
               onSelect={setSelectedId}
               onClose={closeApp}
               onSuggest={() => openSuggest(selectedApp)}
+              onOpenStyle={openStyle}
             />
           )}
         </main>
