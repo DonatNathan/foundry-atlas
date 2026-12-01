@@ -1,0 +1,7092 @@
+{
+ "repo": "https://github.com/DonatNathan/foundry-coding-style",
+ "commit": "48319c87da6834197cc0e1d6d5a2cbc6f9d203ad",
+ "guides": [
+  {
+   "id": "workshop",
+   "title": "Workshop Coding Style",
+   "prefix": "W",
+   "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/workshop.md",
+   "intro": [
+    {
+     "t": "quote",
+     "children": [
+      {
+       "t": "p",
+       "children": [
+        {
+         "t": "text",
+         "text": "Keep your modules nice and clean."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "children": [
+      {
+       "t": "em",
+       "children": [
+        {
+         "t": "text",
+         "text": "Last checked against Workshop and its documentation on 2026-11-24."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "children": [
+      {
+       "t": "text",
+       "text": "This document gathers the rules, guidelines and conventions that Foundry builders and Forward Deployed Engineers follow when building "
+      },
+      {
+       "t": "strong",
+       "children": [
+        {
+         "t": "text",
+         "text": "Workshop"
+        }
+       ]
+      },
+      {
+       "t": "text",
+       "text": " applications. It merges two sources:"
+      }
+     ]
+    },
+    {
+     "t": "list",
+     "ordered": false,
+     "start": 1,
+     "items": [
+      [
+       {
+        "t": "p",
+        "children": [
+         {
+          "t": "strong",
+          "children": [
+           {
+            "t": "text",
+            "text": "Official"
+           }
+          ]
+         },
+         {
+          "t": "text",
+          "text": ": best practices published in the "
+         },
+         {
+          "t": "link",
+          "href": "https://www.palantir.com/docs/foundry/workshop/application-design-best-practices",
+          "children": [
+           {
+            "t": "text",
+            "text": "Palantir Foundry documentation"
+           }
+          ]
+         },
+         {
+          "t": "text",
+          "text": ". Each official rule links to its source."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "t": "p",
+        "children": [
+         {
+          "t": "strong",
+          "children": [
+           {
+            "t": "text",
+            "text": "House"
+           }
+          ]
+         },
+         {
+          "t": "text",
+          "text": ": rules that are not in the documentation but that we enforce. Each house rule gives its reason."
+         }
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "children": [
+      {
+       "t": "text",
+       "text": "It applies to:"
+      }
+     ]
+    },
+    {
+     "t": "list",
+     "ordered": false,
+     "start": 1,
+     "items": [
+      [
+       {
+        "t": "p",
+        "children": [
+         {
+          "t": "text",
+          "text": "naming (variables, widgets, sections, pages, folders),"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "t": "p",
+        "children": [
+         {
+          "t": "text",
+          "text": "variable organization,"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "t": "p",
+        "children": [
+         {
+          "t": "text",
+          "text": "module structure and embedded modules,"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "t": "p",
+        "children": [
+         {
+          "t": "text",
+          "text": "layout,"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "t": "p",
+        "children": [
+         {
+          "t": "text",
+          "text": "components (tables, buttons, filters),"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "t": "p",
+        "children": [
+         {
+          "t": "text",
+          "text": "events,"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "t": "p",
+        "children": [
+         {
+          "t": "text",
+          "text": "performance."
+         }
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "important",
+     "children": [
+      {
+       "t": "p",
+       "children": [
+        {
+         "t": "text",
+         "text": "The coding style is a convention, not a substitute for a working application. A module that follows every rule and does not do what its users need is still a bad module."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "children": [
+      {
+       "t": "text",
+       "text": "It is easier and quicker to follow this style from the start of a module than to clean up an existing module at the end."
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "children": [
+      {
+       "t": "text",
+       "text": "When you face a choice that this document does not cover, pick the option that makes the module "
+      },
+      {
+       "t": "strong",
+       "children": [
+        {
+         "t": "text",
+         "text": "clearer for the next builder"
+        }
+       ]
+      },
+      {
+       "t": "text",
+       "text": " and "
+      },
+      {
+       "t": "strong",
+       "children": [
+        {
+         "t": "text",
+         "text": "simpler for the end user"
+        }
+       ]
+      },
+      {
+       "t": "text",
+       "text": "."
+      }
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "id": "W-N",
+     "title": "Naming",
+     "blocks": [
+      {
+       "t": "callout",
+       "kind": "note",
+       "children": [
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "text",
+             "text": "Why plain language instead of "
+            },
+            {
+             "t": "code",
+             "text": "camelCase"
+            },
+            {
+             "t": "text",
+             "text": " or "
+            },
+            {
+             "t": "code",
+             "text": "snake_case"
+            },
+            {
+             "t": "text",
+             "text": "?"
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": "\nWorkshop is not a code editor. Its variable search matches individual words, names are compared case-insensitively ("
+          },
+          {
+           "t": "code",
+           "text": "MyVar"
+          },
+          {
+           "t": "text",
+           "text": " and "
+          },
+          {
+           "t": "code",
+           "text": "myvar"
+          },
+          {
+           "t": "text",
+           "text": " are duplicates), and non-developers read these names."
+          }
+         ]
+        },
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "The "
+          },
+          {
+           "t": "link",
+           "href": "https://www.palantir.com/docs/foundry/workshop/concepts-variables",
+           "children": [
+            {
+             "t": "text",
+             "text": "variables documentation"
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": " shows examples such as "
+          },
+          {
+           "t": "code",
+           "text": "$page_Dashboard_filterState"
+          },
+          {
+           "t": "text",
+           "text": ". "
+          },
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "text",
+             "text": "We deliberately do not follow that example."
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "rules": [
+      {
+       "code": "W-N1",
+       "title": "Language and Casing",
+       "severity": "major",
+       "source": "House",
+       "sourceUrl": null,
+       "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/workshop.md#w-n1--language-and-casing",
+       "blocks": [
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "All names (variables, widgets, sections, pages, folders, modules) are written "
+          },
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "text",
+             "text": "in English"
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": ", in "
+          },
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "text",
+             "text": "Title Case"
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": ", with words separated by "
+          },
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "text",
+             "text": "spaces"
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": "."
+          }
+         ]
+        },
+        {
+         "t": "list",
+         "ordered": false,
+         "start": 1,
+         "items": [
+          [
+           {
+            "t": "p",
+            "children": [
+             {
+              "t": "text",
+              "text": "Capitalize every word except articles, short conjunctions and short prepositions ("
+             },
+             {
+              "t": "code",
+              "text": "a"
+             },
+             {
+              "t": "text",
+              "text": ", "
+             },
+             {
+              "t": "code",
+              "text": "an"
+             },
+             {
+              "t": "text",
+              "text": ", "
+             },
+             {
+              "t": "code",
+              "text": "the"
+             },
+             {
+              "t": "text",
+              "text": ", "
+             },
+             {
+              "t": "code",
+              "text": "and"
+             },
+             {
+              "t": "text",
+              "text": ", "
+             },
+             {
+              "t": "code",
+              "text": "or"
+             },
+             {
+              "t": "text",
+              "text": ", "
+             },
+             {
+              "t": "code",
+              "text": "of"
+             },
+             {
+              "t": "text",
+              "text": ", "
+             },
+             {
+              "t": "code",
+              "text": "by"
+             },
+             {
+              "t": "text",
+              "text": ", "
+             },
+             {
+              "t": "code",
+              "text": "in"
+             },
+             {
+              "t": "text",
+              "text": ", "
+             },
+             {
+              "t": "code",
+              "text": "on"
+             },
+             {
+              "t": "text",
+              "text": ", "
+             },
+             {
+              "t": "code",
+              "text": "for"
+             },
+             {
+              "t": "text",
+              "text": ", "
+             },
+             {
+              "t": "code",
+              "text": "to"
+             },
+             {
+              "t": "text",
+              "text": ", "
+             },
+             {
+              "t": "code",
+              "text": "per"
+             },
+             {
+              "t": "text",
+              "text": "), unless they are the first word."
+             }
+            ]
+           }
+          ],
+          [
+           {
+            "t": "p",
+            "children": [
+             {
+              "t": "text",
+              "text": "Acronyms stay uppercase ("
+             },
+             {
+              "t": "code",
+              "text": "KPI"
+             },
+             {
+              "t": "text",
+              "text": ", "
+             },
+             {
+              "t": "code",
+              "text": "ID"
+             },
+             {
+              "t": "text",
+              "text": ", "
+             },
+             {
+              "t": "code",
+              "text": "SLA"
+             },
+             {
+              "t": "text",
+              "text": ")."
+             }
+            ]
+           }
+          ]
+         ]
+        },
+        {
+         "t": "pre",
+         "text": "✅ Selected Order\n✅ Count of Open Orders\n✅ Orders Filtered by Status\n✅ KPI Revenue per Region\n\n❌ selectedOrder            (camelCase)\n❌ selected_order           (snake_case)\n❌ $page_Orders_selected    (code-style prefix)\n❌ selected order           (not Title Case)\n❌ Commande Sélectionnée    (not English)"
+        }
+       ]
+      },
+      {
+       "code": "W-N2",
+       "title": "Descriptive Names",
+       "severity": "major",
+       "source": "Official",
+       "sourceUrl": "https://www.palantir.com/docs/foundry/workshop/concepts-variables",
+       "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/workshop.md#w-n2--descriptive-names",
+       "blocks": [
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "A name must describe "
+          },
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "text",
+             "text": "what the element holds or shows"
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": ", clearly and unambiguously. Default names generated by Workshop are forbidden in a shared module."
+          }
+         ]
+        },
+        {
+         "t": "pre",
+         "text": "✅ Late Shipments\n✅ Shipment Details Panel\n\n❌ Object Set 3\n❌ String Variable 1\n❌ Data\n❌ Temp"
+        },
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "Abbreviations are tolerated only when they are widely known to the readers ("
+          },
+          {
+           "t": "code",
+           "text": "KPI"
+          },
+          {
+           "t": "text",
+           "text": ", "
+          },
+          {
+           "t": "code",
+           "text": "ID"
+          },
+          {
+           "t": "text",
+           "text": ", "
+          },
+          {
+           "t": "code",
+           "text": "SLA"
+          },
+          {
+           "t": "text",
+           "text": "). Do not invent abbreviations ("
+          },
+          {
+           "t": "code",
+           "text": "Shpmt Cnt"
+          },
+          {
+           "t": "text",
+           "text": ")."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "code": "W-N3",
+       "title": "Prefixes",
+       "severity": "minor",
+       "source": "House",
+       "sourceUrl": null,
+       "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/workshop.md#w-n3--prefixes",
+       "blocks": [
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "A prefix gives the "
+          },
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "text",
+             "text": "scope"
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": " of a variable, never its type."
+          }
+         ]
+        },
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "text",
+             "text": "Scope prefix."
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": " When a variable serves "
+          },
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "text",
+             "text": "only one part"
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": " of the module, prefix it with that part's name in brackets. A scope can be a page, a section, a form, an Action or an overlay."
+          }
+         ]
+        },
+        {
+         "t": "list",
+         "ordered": false,
+         "start": 1,
+         "items": [
+          [
+           {
+            "t": "p",
+            "children": [
+             {
+              "t": "text",
+              "text": "The scope follows "
+             },
+             {
+              "t": "rule",
+              "children": [
+               {
+                "t": "text",
+                "text": "W-N1"
+               }
+              ],
+              "code": "W-N1"
+             },
+             {
+              "t": "text",
+              "text": " and matches the name of the element it refers to, without the element kind (section "
+             },
+             {
+              "t": "code",
+              "text": "Order Details Panel"
+             },
+             {
+              "t": "text",
+              "text": " → "
+             },
+             {
+              "t": "code",
+              "text": "[Order Details]"
+             },
+             {
+              "t": "text",
+              "text": ")."
+             }
+            ]
+           }
+          ],
+          [
+           {
+            "t": "p",
+            "children": [
+             {
+              "t": "text",
+              "text": "Use "
+             },
+             {
+              "t": "strong",
+              "children": [
+               {
+                "t": "text",
+                "text": "one"
+               }
+              ]
+             },
+             {
+              "t": "text",
+              "text": " prefix only. Do not chain scopes ("
+             },
+             {
+              "t": "code",
+              "text": "[Orders Page] [Filters]"
+             },
+             {
+              "t": "text",
+              "text": ")."
+             }
+            ]
+           }
+          ],
+          [
+           {
+            "t": "p",
+            "children": [
+             {
+              "t": "text",
+              "text": "A variable used by "
+             },
+             {
+              "t": "strong",
+              "children": [
+               {
+                "t": "text",
+                "text": "several"
+               }
+              ]
+             },
+             {
+              "t": "text",
+              "text": " scopes has "
+             },
+             {
+              "t": "strong",
+              "children": [
+               {
+                "t": "text",
+                "text": "no"
+               }
+              ]
+             },
+             {
+              "t": "text",
+              "text": " prefix."
+             }
+            ]
+           }
+          ]
+         ]
+        },
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "text",
+             "text": "Forbidden prefixes."
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "t": "list",
+         "ordered": false,
+         "start": 1,
+         "items": [
+          [
+           {
+            "t": "p",
+            "children": [
+             {
+              "t": "text",
+              "text": "No "
+             },
+             {
+              "t": "strong",
+              "children": [
+               {
+                "t": "text",
+                "text": "type"
+               }
+              ]
+             },
+             {
+              "t": "text",
+              "text": " prefixes ("
+             },
+             {
+              "t": "code",
+              "text": "[s]"
+             },
+             {
+              "t": "text",
+              "text": ", "
+             },
+             {
+              "t": "code",
+              "text": "[bool]"
+             },
+             {
+              "t": "text",
+              "text": ", "
+             },
+             {
+              "t": "code",
+              "text": "[os]"
+             },
+             {
+              "t": "text",
+              "text": ") or type suffixes. The Variables panel can filter by type, and the icon already shows it."
+             }
+            ]
+           }
+          ],
+          [
+           {
+            "t": "p",
+            "children": [
+             {
+              "t": "text",
+              "text": "No "
+             },
+             {
+              "t": "strong",
+              "children": [
+               {
+                "t": "text",
+                "text": "module interface"
+               }
+              ]
+             },
+             {
+              "t": "text",
+              "text": " prefixes ("
+             },
+             {
+              "t": "code",
+              "text": "[Input]"
+             },
+             {
+              "t": "text",
+              "text": ", "
+             },
+             {
+              "t": "code",
+              "text": "[Output]"
+             },
+             {
+              "t": "text",
+              "text": "). The Variables panel can filter on the module interface."
+             }
+            ]
+           }
+          ],
+          [
+           {
+            "t": "p",
+            "children": [
+             {
+              "t": "text",
+              "text": "No "
+             },
+             {
+              "t": "code",
+              "text": "[Global]"
+             },
+             {
+              "t": "text",
+              "text": " prefix. Shared variables have no prefix."
+             }
+            ]
+           }
+          ]
+         ]
+        },
+        {
+         "t": "pre",
+         "text": "✅ [Order Form] Comment Input\n✅ [Approve Order] Rejection Reason\n✅ [Filters] Selected Statuses\n✅ [Order Details] Is Edit Mode On\n✅ Selected Order                      (used by several sections: no prefix)\n\n❌ [s] Order Comment Input             (type prefix)\n❌ Order Comment Input String          (type suffix)\n❌ [Input] Selected Site               (use the module interface filter)\n❌ [Global] Current User Region        (shared variables have no prefix)\n❌ [Orders Page] [Filters] Statuses    (one prefix only)\n❌ [Order Details Panel] Due Date      (drop the element kind)"
+        },
+        {
+         "t": "callout",
+         "kind": "tip",
+         "children": [
+          {
+           "t": "p",
+           "children": [
+            {
+             "t": "text",
+             "text": "Folders do not appear when you pick a variable from a widget's input dropdown. Only the name does. That is why the scope lives in the name."
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "code": "W-N4",
+       "title": "Naming by Role",
+       "severity": "minor",
+       "source": "House",
+       "sourceUrl": null,
+       "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/workshop.md#w-n4--naming-by-role",
+       "blocks": [
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "Most variables play one of a few recurring roles. Name them with the matching pattern so any builder can guess a variable's purpose from its name."
+          }
+         ]
+        },
+        {
+         "t": "table",
+         "header": [
+          [
+           {
+            "t": "text",
+            "text": "Role"
+           }
+          ],
+          [
+           {
+            "t": "text",
+            "text": "Pattern"
+           }
+          ],
+          [
+           {
+            "t": "text",
+            "text": "Example"
+           }
+          ]
+         ],
+         "rows": [
+          [
+           [
+            {
+             "t": "text",
+             "text": "Base object set"
+            }
+           ],
+           [
+            {
+             "t": "code",
+             "text": "All <Objects>"
+            }
+           ],
+           [
+            {
+             "t": "code",
+             "text": "All Orders"
+            }
+           ]
+          ],
+          [
+           [
+            {
+             "t": "text",
+             "text": "Filtered object set"
+            }
+           ],
+           [
+            {
+             "t": "code",
+             "text": "<Objects> Filtered by <Criteria>"
+            },
+            {
+             "t": "text",
+             "text": " or "
+            },
+            {
+             "t": "code",
+             "text": "<Adjective> <Objects>"
+            }
+           ],
+           [
+            {
+             "t": "code",
+             "text": "Orders Filtered by Status"
+            },
+            {
+             "t": "text",
+             "text": ", "
+            },
+            {
+             "t": "code",
+             "text": "Late Orders"
+            }
+           ]
+          ],
+          [
+           [
+            {
+             "t": "text",
+             "text": "Filter output"
+            }
+           ],
+           [
+            {
+             "t": "code",
+             "text": "<Objects> Filter"
+            }
+           ],
+           [
+            {
+             "t": "code",
+             "text": "Orders Filter"
+            }
+           ]
+          ],
+          [
+           [
+            {
+             "t": "text",
+             "text": "Selection (single)"
+            }
+           ],
+           [
+            {
+             "t": "code",
+             "text": "Selected <Object>"
+            }
+           ],
+           [
+            {
+             "t": "code",
+             "text": "Selected Order"
+            }
+           ]
+          ],
+          [
+           [
+            {
+             "t": "text",
+             "text": "Selection (multiple)"
+            }
+           ],
+           [
+            {
+             "t": "code",
+             "text": "Selected <Objects>"
+            }
+           ],
+           [
+            {
+             "t": "code",
+             "text": "Selected Orders"
+            }
+           ]
+          ],
+          [
+           [
+            {
+             "t": "text",
+             "text": "Aggregation"
+            }
+           ],
+           [
+            {
+             "t": "code",
+             "text": "<Metric> of <Objects>"
+            }
+           ],
+           [
+            {
+             "t": "code",
+             "text": "Count of Late Orders"
+            },
+            {
+             "t": "text",
+             "text": ", "
+            },
+            {
+             "t": "code",
+             "text": "Sum of Order Value"
+            }
+           ]
+          ],
+          [
+           [
+            {
+             "t": "text",
+             "text": "Object property"
+            }
+           ],
+           [
+            {
+             "t": "code",
+             "text": "<Object> <Property>"
+            }
+           ],
+           [
+            {
+             "t": "code",
+             "text": "Selected Order Due Date"
+            }
+           ]
+          ],
+          [
+           [
+            {
+             "t": "text",
+             "text": "User input"
+            }
+           ],
+           [
+            {
+             "t": "code",
+             "text": "<Subject> Input"
+            }
+           ],
+           [
+            {
+             "t": "code",
+             "text": "Order Comment Input"
+            }
+           ]
+          ],
+          [
+           [
+            {
+             "t": "text",
+             "text": "Constant"
+            }
+           ],
+           [
+            {
+             "t": "code",
+             "text": "<Subject> <Unit>"
+            }
+           ],
+           [
+            {
+             "t": "code",
+             "text": "Late Threshold Days"
+            }
+           ]
+          ],
+          [
+           [
+            {
+             "t": "text",
+             "text": "Function output"
+            }
+           ],
+           [
+            {
+             "t": "code",
+             "text": "<Result>"
+            },
+            {
+             "t": "text",
+             "text": " (what it returns, not the function name)"
+            }
+           ],
+           [
+            {
+             "t": "code",
+             "text": "Forecast Revenue"
+            }
+           ]
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "code": "W-N5",
+       "title": "Boolean Names",
+       "severity": "minor",
+       "source": "House",
+       "sourceUrl": null,
+       "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/workshop.md#w-n5--boolean-names",
+       "blocks": [
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "A Boolean variable is named as a "
+          },
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "text",
+             "text": "yes/no question"
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": ", starting with "
+          },
+          {
+           "t": "code",
+           "text": "Is"
+          },
+          {
+           "t": "text",
+           "text": ", "
+          },
+          {
+           "t": "code",
+           "text": "Has"
+          },
+          {
+           "t": "text",
+           "text": ", "
+          },
+          {
+           "t": "code",
+           "text": "Can"
+          },
+          {
+           "t": "text",
+           "text": " or "
+          },
+          {
+           "t": "code",
+           "text": "Show"
+          },
+          {
+           "t": "text",
+           "text": "."
+          }
+         ]
+        },
+        {
+         "t": "pre",
+         "text": "✅ Is Details Panel Open\n✅ Has Edit Rights\n✅ Show Archived Orders\n\n❌ Details Panel\n❌ Edit\n❌ Toggle 2"
+        }
+       ]
+      },
+      {
+       "code": "W-N6",
+       "title": "Ontology Vocabulary",
+       "severity": "minor",
+       "source": "House",
+       "sourceUrl": null,
+       "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/workshop.md#w-n6--ontology-vocabulary",
+       "blocks": [
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "When a name refers to an object type or property, use "
+          },
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "text",
+             "text": "its display name in the Ontology"
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": ", singular or plural as needed. Do not use synonyms."
+          }
+         ]
+        },
+        {
+         "t": "pre",
+         "text": "Ontology object type: \"Purchase Order\"\n\n✅ Selected Purchase Order\n\n❌ Selected PO\n❌ Selected Order"
+        }
+       ]
+      },
+      {
+       "code": "W-N7",
+       "title": "Widget and Section Names",
+       "severity": "minor",
+       "source": "House",
+       "sourceUrl": null,
+       "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/workshop.md#w-n7--widget-and-section-names",
+       "blocks": [
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "Name widgets and sections after their "
+          },
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "text",
+             "text": "content"
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": ", followed by the "
+          },
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "text",
+             "text": "kind of element"
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": ". The icon already shows the widget type, so the name must add the content."
+          }
+         ]
+        },
+        {
+         "t": "pre",
+         "text": "✅ Late Orders Table\n✅ Order Details Panel\n✅ Revenue KPI Card\n✅ Filters Section\n\n❌ Object Table 3\n❌ Table\n❌ Section 12"
+        }
+       ]
+      },
+      {
+       "code": "W-N8",
+       "title": "Pages, Overlays and Folders",
+       "severity": "info",
+       "source": "House",
+       "sourceUrl": null,
+       "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/workshop.md#w-n8--pages-overlays-and-folders",
+       "blocks": [
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "Page, overlay and folder names follow "
+          },
+          {
+           "t": "rule",
+           "children": [
+            {
+             "t": "text",
+             "text": "W-N1"
+            }
+           ],
+           "code": "W-N1"
+          },
+          {
+           "t": "text",
+           "text": " and describe a "
+          },
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "text",
+             "text": "user goal or feature"
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": ", not a technical grouping ("
+          },
+          {
+           "t": "code",
+           "text": "Misc"
+          },
+          {
+           "t": "text",
+           "text": ", "
+          },
+          {
+           "t": "code",
+           "text": "Stuff"
+          },
+          {
+           "t": "text",
+           "text": ", "
+          },
+          {
+           "t": "code",
+           "text": "New"
+          },
+          {
+           "t": "text",
+           "text": ")."
+          }
+         ]
+        },
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "Like widgets and sections ("
+          },
+          {
+           "t": "rule",
+           "children": [
+            {
+             "t": "text",
+             "text": "W-N7"
+            }
+           ],
+           "code": "W-N7"
+          },
+          {
+           "t": "text",
+           "text": "), pages and overlays end with their "
+          },
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "text",
+             "text": "element kind"
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": ":"
+          }
+         ]
+        },
+        {
+         "t": "list",
+         "ordered": false,
+         "start": 1,
+         "items": [
+          [
+           {
+            "t": "p",
+            "children": [
+             {
+              "t": "text",
+              "text": "Pages: "
+             },
+             {
+              "t": "code",
+              "text": "<Goal> Page"
+             }
+            ]
+           }
+          ],
+          [
+           {
+            "t": "p",
+            "children": [
+             {
+              "t": "text",
+              "text": "Overlays: "
+             },
+             {
+              "t": "code",
+              "text": "<Purpose> Overlay"
+             }
+            ]
+           }
+          ],
+          [
+           {
+            "t": "p",
+            "children": [
+             {
+              "t": "text",
+              "text": "Folders: no suffix, since they only contain variables."
+             }
+            ]
+           }
+          ]
+         ]
+        },
+        {
+         "t": "pre",
+         "text": "✅ Dashboard Page\n✅ Order Review Page\n✅ Creation Form Overlay\n✅ Delete Confirmation Overlay\n\n❌ Dashboard                 (missing element kind)\n❌ Page 2\n❌ Overlay 1\n❌ Misc Page"
+        },
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "When used as a scope prefix ("
+          },
+          {
+           "t": "rule",
+           "children": [
+            {
+             "t": "text",
+             "text": "W-N3"
+            }
+           ],
+           "code": "W-N3"
+          },
+          {
+           "t": "text",
+           "text": "), drop the element kind: "
+          },
+          {
+           "t": "code",
+           "text": "Creation Form Overlay"
+          },
+          {
+           "t": "text",
+           "text": " → "
+          },
+          {
+           "t": "code",
+           "text": "[Creation Form]"
+          },
+          {
+           "t": "text",
+           "text": "."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "W-V",
+     "title": "Variables",
+     "blocks": [],
+     "rules": [
+      {
+       "code": "W-V1",
+       "title": "Variable Folders",
+       "severity": "info",
+       "source": "Official",
+       "sourceUrl": "https://www.palantir.com/docs/foundry/workshop/concepts-variables",
+       "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/workshop.md#w-v1--variable-folders",
+       "blocks": [
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "Group related variables in "
+          },
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "text",
+             "text": "variable folders"
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": " that mirror the scope prefixes of "
+          },
+          {
+           "t": "rule",
+           "children": [
+            {
+             "t": "text",
+             "text": "W-N3"
+            }
+           ],
+           "code": "W-N3"
+          },
+          {
+           "t": "text",
+           "text": "."
+          }
+         ]
+        },
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "Folders are a complement to prefixes, not a replacement. They do not appear in widget input dropdowns, and the feature is still limited today. This rule may become 🟡 Minor once folders improve."
+          }
+         ]
+        },
+        {
+         "t": "pre",
+         "text": "✅ Order Form/\n     [Order Form] Comment Input\n     [Order Form] Delivery Date Input\n   Approve Order/\n     [Approve Order] Rejection Reason"
+        }
+       ]
+      },
+      {
+       "code": "W-V2",
+       "title": "No Orphan Variables",
+       "severity": "minor",
+       "source": "Official",
+       "sourceUrl": "https://www.palantir.com/docs/foundry/workshop/concepts-variables",
+       "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/workshop.md#w-v2--no-orphan-variables",
+       "blocks": [
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "A variable used by no widget, event or downstream variable must be deleted. Orphan variables are dead code."
+          }
+         ]
+        },
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "Workshop shows a "
+          },
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "text",
+             "text": "warning"
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": " on unused variables. To understand why a variable is unused before deleting it, check the variable lineage graph."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "code": "W-V3",
+       "title": "One Job per Function-Backed Variable",
+       "severity": "minor",
+       "source": "House, supported by Official",
+       "sourceUrl": "https://www.palantir.com/docs/foundry/workshop/concepts-variables",
+       "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/workshop.md#w-v3--one-job-per-function-backed-variable",
+       "blocks": [
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "A function-backed variable computes "
+          },
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "text",
+             "text": "one thing"
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": ". Do not write one large Function that returns every KPI of a page."
+          }
+         ]
+        },
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "Why:"
+          }
+         ]
+        },
+        {
+         "t": "list",
+         "ordered": false,
+         "start": 1,
+         "items": [
+          [
+           {
+            "t": "p",
+            "children": [
+             {
+              "t": "text",
+              "text": "Workshop loads variables lazily. One large Function computes everything even when the user only sees one value."
+             }
+            ]
+           }
+          ],
+          [
+           {
+            "t": "p",
+            "children": [
+             {
+              "t": "text",
+              "text": "The computation-time view and the lineage graph cannot tell you which part is slow."
+             }
+            ]
+           }
+          ],
+          [
+           {
+            "t": "p",
+            "children": [
+             {
+              "t": "text",
+              "text": "The official documentation recommends splitting slow function-backed variables into smaller pieces."
+             }
+            ]
+           }
+          ]
+         ]
+        },
+        {
+         "t": "pre",
+         "text": "✅ Count of Late Orders        (aggregation variable)\n✅ Average Delay Days          (function: getAverageDelayDays)\n\n❌ All Page KPIs               (function returning a struct with 12 values)"
+        }
+       ]
+      },
+      {
+       "code": "W-V4",
+       "title": "Prefer Native Definitions",
+       "severity": "info",
+       "source": "House",
+       "sourceUrl": null,
+       "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/workshop.md#w-v4--prefer-native-definitions",
+       "blocks": [
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "When a native variable definition does the job (object set filter, object set aggregation, object property), use it instead of a Function. Native definitions are visible in the lineage graph, need no code review, and do not need a repository to be maintained."
+          }
+         ]
+        },
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "Use a Function when the logic cannot be expressed natively or would require a long chain of variables."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "code": "W-V5",
+       "title": "Limit Shared Variables",
+       "severity": "info",
+       "source": "House",
+       "sourceUrl": null,
+       "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/workshop.md#w-v5--limit-shared-variables",
+       "blocks": [
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "Keep variables shared by several scopes (variables without a prefix, see "
+          },
+          {
+           "t": "rule",
+           "children": [
+            {
+             "t": "text",
+             "text": "W-N3"
+            }
+           ],
+           "code": "W-N3"
+          },
+          {
+           "t": "text",
+           "text": ") to the minimum. Every shared variable is a hidden dependency between parts of the module. When a variable is only used in one place, scope it."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "code": "W-V6",
+       "title": "Named Constants",
+       "severity": "info",
+       "source": "House",
+       "sourceUrl": null,
+       "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/workshop.md#w-v6--named-constants",
+       "blocks": [
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "A non-trivial value used in several places (a threshold, a default date range, a status list) is stored in a "
+          },
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "text",
+             "text": "static variable with a name"
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": ", not typed again in each widget or filter."
+          }
+         ]
+        },
+        {
+         "t": "pre",
+         "text": "✅ Late Threshold Days = 7        (used by 3 filters)\n\n❌ \"7\" typed directly in 3 filters"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "W-M",
+     "title": "Modules and Structure",
+     "blocks": [],
+     "rules": [
+      {
+       "code": "W-M1",
+       "title": "Maximum 50 Variables per Module",
+       "severity": "major",
+       "source": "House",
+       "sourceUrl": null,
+       "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/workshop.md#w-m1--maximum-50-variables-per-module",
+       "blocks": [
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "A module, or an embedded module, must not contain "
+          },
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "text",
+             "text": "more than 50 variables"
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": ". Beyond that, split the module into embedded modules, each representing a logical entity (see "
+          },
+          {
+           "t": "rule",
+           "children": [
+            {
+             "t": "text",
+             "text": "W-M2"
+            }
+           ],
+           "code": "W-M2"
+          },
+          {
+           "t": "text",
+           "text": ")."
+          }
+         ]
+        },
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "Why: The documentation recommends embedded modules to \"reduce the number of variables\" ("
+          },
+          {
+           "t": "link",
+           "href": "https://www.palantir.com/docs/foundry/workshop/application-design-faqs",
+           "children": [
+            {
+             "t": "text",
+             "text": "FAQ"
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": ")."
+          }
+         ]
+        },
+        {
+         "t": "callout",
+         "kind": "tip",
+         "children": [
+          {
+           "t": "p",
+           "children": [
+            {
+             "t": "text",
+             "text": "Past 30 variables, start planning the split. Splitting at 50 is easier than at 150."
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "code": "W-M2",
+       "title": "Module Coherence",
+       "severity": "major",
+       "source": "House",
+       "sourceUrl": null,
+       "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/workshop.md#w-m2--module-coherence",
+       "blocks": [
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "A module (or embedded module) represents "
+          },
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "text",
+             "text": "one logical entity"
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": ": one user flow, one object view, or one feature. If you cannot describe what the module does in one sentence without \"and\", split it."
+          }
+         ]
+        },
+        {
+         "t": "pre",
+         "text": "✅ Order Review            (review and validate one order)\n✅ Supplier Overview       (KPIs and list of one supplier's orders)\n\n❌ Orders and Suppliers and Admin"
+        }
+       ]
+      },
+      {
+       "code": "W-M3",
+       "title": "Embedded Modules for Reuse",
+       "severity": "minor",
+       "source": "Official",
+       "sourceUrl": "https://www.palantir.com/docs/foundry/workshop/application-design-faqs",
+       "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/workshop.md#w-m3--embedded-modules-for-reuse",
+       "blocks": [
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "When the same interface appears on several pages or in several applications, build it "
+          },
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "text",
+             "text": "once"
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": " as an embedded module. Do not copy and paste sections between modules."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "code": "W-M4",
+       "title": "Module Interface",
+       "severity": "minor",
+       "source": "House",
+       "sourceUrl": null,
+       "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/workshop.md#w-m4--module-interface",
+       "blocks": [
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "The interface variables of an embedded module are its public API, like a function's arguments."
+          }
+         ]
+        },
+        {
+         "t": "list",
+         "ordered": false,
+         "start": 1,
+         "items": [
+          [
+           {
+            "t": "p",
+            "children": [
+             {
+              "t": "text",
+              "text": "Name them like any other variable ("
+             },
+             {
+              "t": "rule",
+              "children": [
+               {
+                "t": "text",
+                "text": "W-N1"
+               }
+              ],
+              "code": "W-N1"
+             },
+             {
+              "t": "text",
+              "text": ", "
+             },
+             {
+              "t": "rule",
+              "children": [
+               {
+                "t": "text",
+                "text": "W-N4"
+               }
+              ],
+              "code": "W-N4"
+             },
+             {
+              "t": "text",
+              "text": "), without an "
+             },
+             {
+              "t": "code",
+              "text": "[Input]"
+             },
+             {
+              "t": "text",
+              "text": " or "
+             },
+             {
+              "t": "code",
+              "text": "[Output]"
+             },
+             {
+              "t": "text",
+              "text": " prefix. Use the module interface filter of the Variables panel to find them."
+             }
+            ]
+           }
+          ],
+          [
+           {
+            "t": "p",
+            "children": [
+             {
+              "t": "text",
+              "text": "An embedded module should not need "
+             },
+             {
+              "t": "strong",
+              "children": [
+               {
+                "t": "text",
+                "text": "more than 6 interface variables"
+               }
+              ]
+             },
+             {
+              "t": "text",
+              "text": ". If it needs more, it probably does more than one thing ("
+             },
+             {
+              "t": "rule",
+              "children": [
+               {
+                "t": "text",
+                "text": "W-M2"
+               }
+              ],
+              "code": "W-M2"
+             },
+             {
+              "t": "text",
+              "text": ")."
+             }
+            ]
+           }
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "code": "W-M5",
+       "title": "Embedding Depth",
+       "severity": "minor",
+       "source": "House",
+       "sourceUrl": null,
+       "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/workshop.md#w-m5--embedding-depth",
+       "blocks": [
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "Do not nest embedded modules "
+          },
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "text",
+             "text": "more than 3 levels deep"
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": " (parent → child → grandchild). Deeper nesting makes the data flow hard to follow and to debug."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "code": "W-M6",
+       "title": "Design Before Building",
+       "severity": "info",
+       "source": "House",
+       "sourceUrl": null,
+       "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/workshop.md#w-m6--design-before-building",
+       "blocks": [
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "Sketch the pages, the embedded modules and their interfaces "
+          },
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "text",
+             "text": "before"
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": " building. Splitting a large module afterwards is much more expensive than planning it."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "W-L",
+     "title": "Layout",
+     "blocks": [],
+     "rules": [
+      {
+       "code": "W-L1",
+       "title": "Maximum 10 Components per View",
+       "severity": "major",
+       "source": "Official",
+       "sourceUrl": "https://www.palantir.com/docs/foundry/workshop/application-design-best-practices",
+       "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/workshop.md#w-l1--maximum-10-components-per-view",
+       "blocks": [
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "A single view must not display "
+          },
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "text",
+             "text": "more than 10 visible components"
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": " (buttons, panels, widgets). Limit the number of actionable items (tasks, notifications, choices) per screen."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "code": "W-L2",
+       "title": "Maximum 5 Primary Navigation Actions",
+       "severity": "minor",
+       "source": "Official",
+       "sourceUrl": "https://www.palantir.com/docs/foundry/workshop/application-design-best-practices",
+       "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/workshop.md#w-l2--maximum-5-primary-navigation-actions",
+       "blocks": [
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "Top-level navigation must not have "
+          },
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "text",
+             "text": "more than 5 primary actions"
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": "."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "code": "W-L3",
+       "title": "Whitespace",
+       "severity": "info",
+       "source": "Official",
+       "sourceUrl": "https://www.palantir.com/docs/foundry/workshop/application-design-best-practices",
+       "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/workshop.md#w-l3--whitespace",
+       "blocks": [
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "Aim for "
+          },
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "text",
+             "text": "30 to 40% whitespace"
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": " on each screen. If the screen looks crowded when you squint at it, it is."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "code": "W-L4",
+       "title": "Header Hierarchy",
+       "severity": "minor",
+       "source": "Official",
+       "sourceUrl": "https://www.palantir.com/docs/foundry/workshop/application-design-best-practices",
+       "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/workshop.md#w-l4--header-hierarchy",
+       "blocks": [
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "Use exactly three levels of headings:"
+          }
+         ]
+        },
+        {
+         "t": "list",
+         "ordered": true,
+         "start": 1,
+         "items": [
+          [
+           {
+            "t": "p",
+            "children": [
+             {
+              "t": "strong",
+              "children": [
+               {
+                "t": "text",
+                "text": "Page header"
+               }
+              ]
+             },
+             {
+              "t": "text",
+              "text": ": largest text, sets the page's purpose."
+             }
+            ]
+           }
+          ],
+          [
+           {
+            "t": "p",
+            "children": [
+             {
+              "t": "strong",
+              "children": [
+               {
+                "t": "text",
+                "text": "Section header"
+               }
+              ]
+             },
+             {
+              "t": "text",
+              "text": ": groups related content."
+             }
+            ]
+           }
+          ],
+          [
+           {
+            "t": "p",
+            "children": [
+             {
+              "t": "strong",
+              "children": [
+               {
+                "t": "text",
+                "text": "Description"
+               }
+              ]
+             },
+             {
+              "t": "text",
+              "text": " (subheading of a section header): short, only when needed."
+             }
+            ]
+           }
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "code": "W-L5",
+       "title": "Spacing and Elevation",
+       "severity": "minor",
+       "source": "Official",
+       "sourceUrl": "https://www.palantir.com/docs/foundry/workshop/application-design-best-practices",
+       "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/workshop.md#w-l5--spacing-and-elevation",
+       "blocks": [
+        {
+         "t": "list",
+         "ordered": false,
+         "start": 1,
+         "items": [
+          [
+           {
+            "t": "p",
+            "children": [
+             {
+              "t": "text",
+              "text": "Use "
+             },
+             {
+              "t": "strong",
+              "children": [
+               {
+                "t": "text",
+                "text": "Compact"
+               }
+              ]
+             },
+             {
+              "t": "text",
+              "text": " padding by default. For custom padding, use 80% height or width and 16px spacing."
+             }
+            ]
+           }
+          ],
+          [
+           {
+            "t": "p",
+            "children": [
+             {
+              "t": "text",
+              "text": "Use containers to separate different content groups, and dividers to separate related content within a section."
+             }
+            ]
+           }
+          ],
+          [
+           {
+            "t": "p",
+            "children": [
+             {
+              "t": "text",
+              "text": "Apply "
+             },
+             {
+              "t": "strong",
+              "children": [
+               {
+                "t": "text",
+                "text": "shaded padding at most once per page"
+               }
+              ]
+             },
+             {
+              "t": "text",
+              "text": "."
+             }
+            ]
+           }
+          ],
+          [
+           {
+            "t": "p",
+            "children": [
+             {
+              "t": "text",
+              "text": "Reserve the "
+             },
+             {
+              "t": "strong",
+              "children": [
+               {
+                "t": "text",
+                "text": "outer drop shadow"
+               }
+              ]
+             },
+             {
+              "t": "text",
+              "text": " for the main content or the primary modal."
+             }
+            ]
+           }
+          ],
+          [
+           {
+            "t": "p",
+            "children": [
+             {
+              "t": "text",
+              "text": "Lighter backgrounds mark important content. Darker backgrounds mark secondary content (filters, collapsible panels)."
+             }
+            ]
+           }
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "code": "W-L6",
+       "title": "Filters on the Left",
+       "severity": "minor",
+       "source": "Official",
+       "sourceUrl": "https://www.palantir.com/docs/foundry/workshop/application-design-best-practices",
+       "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/workshop.md#w-l6--filters-on-the-left",
+       "blocks": [
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "Anchor filter widgets in the "
+          },
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "text",
+             "text": "left-most"
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": " section of the page. Content flows left to right and top to bottom (F-shaped reading)."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "code": "W-L7",
+       "title": "No Horizontal Scrolling",
+       "severity": "minor",
+       "source": "Official",
+       "sourceUrl": "https://www.palantir.com/docs/foundry/workshop/application-design-best-practices",
+       "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/workshop.md#w-l7--no-horizontal-scrolling",
+       "blocks": [
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "Avoid horizontal scrolling. On Object Tables, enable "
+          },
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "text",
+             "text": "Fit columns horizontally"
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": ". Keep navigation bars and tabs in the primary header so only content sections scroll."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "code": "W-L8",
+       "title": "Touch Targets",
+       "severity": "info",
+       "source": "Official",
+       "sourceUrl": "https://www.palantir.com/docs/foundry/workshop/application-design-best-practices",
+       "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/workshop.md#w-l8--touch-targets",
+       "blocks": [
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "When scrolling is enabled, every touch target (buttons, etc.) is "
+          },
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "text",
+             "text": "at least 30px"
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": "."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "code": "W-L9",
+       "title": "No Stacked Collapsible Sections",
+       "severity": "minor",
+       "source": "Official",
+       "sourceUrl": "https://www.palantir.com/docs/foundry/workshop/application-design-faqs",
+       "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/workshop.md#w-l9--no-stacked-collapsible-sections",
+       "blocks": [
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "Do not stack collapsible sections. Use a hidden section opened by a button when a collapsible section is already in place."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "code": "W-L10",
+       "title": "Overlays",
+       "severity": "minor",
+       "source": "Official",
+       "sourceUrl": "https://www.palantir.com/docs/foundry/workshop/application-design-best-practices",
+       "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/workshop.md#w-l10--overlays",
+       "blocks": [
+        {
+         "t": "list",
+         "ordered": false,
+         "start": 1,
+         "items": [
+          [
+           {
+            "t": "p",
+            "children": [
+             {
+              "t": "text",
+              "text": "Use overlays only for "
+             },
+             {
+              "t": "strong",
+              "children": [
+               {
+                "t": "text",
+                "text": "temporary or secondary"
+               }
+              ]
+             },
+             {
+              "t": "text",
+              "text": " interactions (forms, questionnaires)."
+             }
+            ]
+           }
+          ],
+          [
+           {
+            "t": "p",
+            "children": [
+             {
+              "t": "text",
+              "text": "Do not use overlays for "
+             },
+             {
+              "t": "strong",
+              "children": [
+               {
+                "t": "text",
+                "text": "analytical"
+               }
+              ]
+             },
+             {
+              "t": "text",
+              "text": " content that users need to compare with the page."
+             }
+            ]
+           }
+          ],
+          [
+           {
+            "t": "p",
+            "children": [
+             {
+              "t": "text",
+              "text": "Use a "
+             },
+             {
+              "t": "strong",
+              "children": [
+               {
+                "t": "text",
+                "text": "centered pop-up"
+               }
+              ]
+             },
+             {
+              "t": "text",
+              "text": " for critical tasks that need full attention (confirmations, alerts, action forms)."
+             }
+            ]
+           }
+          ],
+          [
+           {
+            "t": "p",
+            "children": [
+             {
+              "t": "text",
+              "text": "Use a "
+             },
+             {
+              "t": "strong",
+              "children": [
+               {
+                "t": "text",
+                "text": "drawer"
+               }
+              ]
+             },
+             {
+              "t": "text",
+              "text": " for secondary tasks that should keep the main content visible."
+             }
+            ]
+           }
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "code": "W-L11",
+       "title": "Typography",
+       "severity": "info",
+       "source": "Official",
+       "sourceUrl": "https://www.palantir.com/docs/foundry/workshop/application-design-best-practices",
+       "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/workshop.md#w-l11--typography",
+       "blocks": [
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "Keep the default font or use a "
+          },
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "text",
+             "text": "system font"
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": ". A custom font only renders if it is installed on the viewer's device."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "code": "W-L12",
+       "title": "Consistent Look Across Modules",
+       "severity": "minor",
+       "source": "Official",
+       "sourceUrl": "https://www.palantir.com/docs/foundry/workshop/application-design-best-practices",
+       "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/workshop.md#w-l12--consistent-look-across-modules",
+       "blocks": [
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "Modules of the same application share the same header layout (logo top-left, global settings top-right) and the same styles for tabs, Metric Cards, headers and buttons."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "W-C",
+     "title": "Components",
+     "blocks": [],
+     "rules": [
+      {
+       "code": "W-C1",
+       "title": "Tables Show Counts",
+       "severity": "minor",
+       "source": "Official",
+       "sourceUrl": "https://www.palantir.com/docs/foundry/workshop/application-design-components",
+       "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/workshop.md#w-c1--tables-show-counts",
+       "blocks": [
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "Every Object Table, Object List and Pivot Table shows its row count, using a Metric Card with the "
+          },
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "text",
+             "text": "Tag"
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": " layout in the section header."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "code": "W-C2",
+       "title": "Button Intents",
+       "severity": "minor",
+       "source": "Official",
+       "sourceUrl": "https://www.palantir.com/docs/foundry/workshop/application-design-components",
+       "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/workshop.md#w-c2--button-intents",
+       "blocks": [
+        {
+         "t": "table",
+         "header": [
+          [
+           {
+            "t": "text",
+            "text": "Intent"
+           }
+          ],
+          [
+           {
+            "t": "text",
+            "text": "Color"
+           }
+          ],
+          [
+           {
+            "t": "text",
+            "text": "Use for"
+           }
+          ],
+          [
+           {
+            "t": "text",
+            "text": "Examples"
+           }
+          ]
+         ],
+         "rows": [
+          [
+           [
+            {
+             "t": "text",
+             "text": "None"
+            }
+           ],
+           [
+            {
+             "t": "text",
+             "text": "Gray"
+            }
+           ],
+           [
+            {
+             "t": "text",
+             "text": "Secondary actions"
+            }
+           ],
+           [
+            {
+             "t": "text",
+             "text": "Back, Skip, Cancel"
+            }
+           ]
+          ],
+          [
+           [
+            {
+             "t": "text",
+             "text": "Primary"
+            }
+           ],
+           [
+            {
+             "t": "text",
+             "text": "Blue"
+            }
+           ],
+           [
+            {
+             "t": "text",
+             "text": "Main call to action"
+            }
+           ],
+           [
+            {
+             "t": "text",
+             "text": "Create, Add New, Next"
+            }
+           ]
+          ],
+          [
+           [
+            {
+             "t": "text",
+             "text": "Success"
+            }
+           ],
+           [
+            {
+             "t": "text",
+             "text": "Green"
+            }
+           ],
+           [
+            {
+             "t": "text",
+             "text": "Completion or positive outcome"
+            }
+           ],
+           [
+            {
+             "t": "text",
+             "text": "Submit, Save, Approve"
+            }
+           ]
+          ],
+          [
+           [
+            {
+             "t": "text",
+             "text": "Warning"
+            }
+           ],
+           [
+            {
+             "t": "text",
+             "text": "Amber"
+            }
+           ],
+           [
+            {
+             "t": "text",
+             "text": "Needs attention, not destructive"
+            }
+           ],
+           [
+            {
+             "t": "text",
+             "text": "Archive, Suspend"
+            }
+           ]
+          ],
+          [
+           [
+            {
+             "t": "text",
+             "text": "Danger"
+            }
+           ],
+           [
+            {
+             "t": "text",
+             "text": "Red"
+            }
+           ],
+           [
+            {
+             "t": "text",
+             "text": "Destructive or hard to undo"
+            }
+           ],
+           [
+            {
+             "t": "text",
+             "text": "Delete, Remove"
+            }
+           ]
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "code": "W-C3",
+       "title": "Destructive Actions Use Danger",
+       "severity": "major",
+       "source": "Official",
+       "sourceUrl": "https://www.palantir.com/docs/foundry/workshop/application-design-components",
+       "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/workshop.md#w-c3--destructive-actions-use-danger",
+       "blocks": [
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "A button that deletes data or triggers an action that cannot easily be undone "
+          },
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "text",
+             "text": "must"
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": " use the "
+          },
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "text",
+             "text": "Danger"
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": " intent, and no other button may use it."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "code": "W-C4",
+       "title": "One Primary Action per Group",
+       "severity": "minor",
+       "source": "Official",
+       "sourceUrl": "https://www.palantir.com/docs/foundry/workshop/application-design-components",
+       "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/workshop.md#w-c4--one-primary-action-per-group",
+       "blocks": [
+        {
+         "t": "list",
+         "ordered": false,
+         "start": 1,
+         "items": [
+          [
+           {
+            "t": "p",
+            "children": [
+             {
+              "t": "text",
+              "text": "Each button group has "
+             },
+             {
+              "t": "strong",
+              "children": [
+               {
+                "t": "text",
+                "text": "one"
+               }
+              ]
+             },
+             {
+              "t": "text",
+              "text": " primary action, placed "
+             },
+             {
+              "t": "strong",
+              "children": [
+               {
+                "t": "text",
+                "text": "first"
+               }
+              ]
+             },
+             {
+              "t": "text",
+              "text": " (left)."
+             }
+            ]
+           }
+          ],
+          [
+           {
+            "t": "p",
+            "children": [
+             {
+              "t": "text",
+              "text": "Order the remaining buttons left to right by importance. Move rarely used actions into a menu."
+             }
+            ]
+           }
+          ],
+          [
+           {
+            "t": "p",
+            "children": [
+             {
+              "t": "text",
+              "text": "Do not give every button its own color."
+             }
+            ]
+           }
+          ],
+          [
+           {
+            "t": "p",
+            "children": [
+             {
+              "t": "text",
+              "text": "Place buttons next to the section or widget they act on."
+             }
+            ]
+           }
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "code": "W-C5",
+       "title": "Button Labels",
+       "severity": "minor",
+       "source": "Official",
+       "sourceUrl": "https://www.palantir.com/docs/foundry/workshop/application-design-components",
+       "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/workshop.md#w-c5--button-labels",
+       "blocks": [
+        {
+         "t": "list",
+         "ordered": false,
+         "start": 1,
+         "items": [
+          [
+           {
+            "t": "p",
+            "children": [
+             {
+              "t": "text",
+              "text": "Button labels are "
+             },
+             {
+              "t": "strong",
+              "children": [
+               {
+                "t": "text",
+                "text": "user-facing text"
+               }
+              ]
+             },
+             {
+              "t": "text",
+              "text": ", not names. They follow the official guidance: "
+             },
+             {
+              "t": "strong",
+              "children": [
+               {
+                "t": "text",
+                "text": "sentence case"
+               }
+              ]
+             },
+             {
+              "t": "text",
+              "text": ", natural language, starting with a verb ("
+             },
+             {
+              "t": "code",
+              "text": "Approve order"
+             },
+             {
+              "t": "text",
+              "text": ", "
+             },
+             {
+              "t": "code",
+              "text": "Add comment"
+             },
+             {
+              "t": "text",
+              "text": ")."
+             }
+            ]
+           }
+          ],
+          [
+           {
+            "t": "p",
+            "children": [
+             {
+              "t": "text",
+              "text": "Add an icon that shows the action. Horizontal arrow: navigation inside the module. Angled arrow: opens a new tab. "
+             },
+             {
+              "t": "code",
+              "text": "+"
+             },
+             {
+              "t": "text",
+              "text": ": related actions. Ellipsis: menu of independent actions."
+             }
+            ]
+           }
+          ],
+          [
+           {
+            "t": "p",
+            "children": [
+             {
+              "t": "text",
+              "text": "Do not repeat what the section header already says."
+             }
+            ]
+           }
+          ]
+         ]
+        },
+        {
+         "t": "callout",
+         "kind": "note",
+         "children": [
+          {
+           "t": "p",
+           "children": [
+            {
+             "t": "text",
+             "text": "Title Case ("
+            },
+            {
+             "t": "rule",
+             "children": [
+              {
+               "t": "text",
+               "text": "W-N1"
+              }
+             ],
+             "code": "W-N1"
+            },
+            {
+             "t": "text",
+             "text": ") applies to "
+            },
+            {
+             "t": "strong",
+             "children": [
+              {
+               "t": "text",
+               "text": "names"
+              }
+             ]
+            },
+            {
+             "t": "text",
+             "text": " that builders see. Sentence case applies to "
+            },
+            {
+             "t": "strong",
+             "children": [
+              {
+               "t": "text",
+               "text": "labels"
+              }
+             ]
+            },
+            {
+             "t": "text",
+             "text": " that end users read on buttons."
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "code": "W-C6",
+       "title": "Choosing a Filter Widget",
+       "severity": "info",
+       "source": "Official",
+       "sourceUrl": "https://www.palantir.com/docs/foundry/workshop/application-design-components",
+       "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/workshop.md#w-c6--choosing-a-filter-widget",
+       "blocks": [
+        {
+         "t": "table",
+         "header": [
+          [
+           {
+            "t": "text",
+            "text": "Need"
+           }
+          ],
+          [
+           {
+            "t": "text",
+            "text": "Widget"
+           }
+          ]
+         ],
+         "rows": [
+          [
+           [
+            {
+             "t": "text",
+             "text": "Several filters at once, complex cases"
+            }
+           ],
+           [
+            {
+             "t": "text",
+             "text": "Filter List, "
+            },
+            {
+             "t": "strong",
+             "children": [
+              {
+               "t": "text",
+               "text": "Vertical"
+              }
+             ]
+            },
+            {
+             "t": "text",
+             "text": " layout"
+            }
+           ]
+          ],
+          [
+           [
+            {
+             "t": "text",
+             "text": "Few filters, limited space, beginner users"
+            }
+           ],
+           [
+            {
+             "t": "text",
+             "text": "Filter List, "
+            },
+            {
+             "t": "strong",
+             "children": [
+              {
+               "t": "text",
+               "text": "Pills"
+              }
+             ]
+            },
+            {
+             "t": "text",
+             "text": " layout, or Exploration Filter Pills"
+            }
+           ]
+          ],
+          [
+           [
+            {
+             "t": "text",
+             "text": "Keyword, property or complex queries for experienced users"
+            }
+           ],
+           [
+            {
+             "t": "text",
+             "text": "Exploration Search Bar"
+            }
+           ]
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "code": "W-C7",
+       "title": "Object Table or Object List",
+       "severity": "info",
+       "source": "Official",
+       "sourceUrl": "https://www.palantir.com/docs/foundry/workshop/application-design-faqs",
+       "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/workshop.md#w-c7--object-table-or-object-list",
+       "blocks": [
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "Use an "
+          },
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "text",
+             "text": "Object Table"
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": " to compare several properties, sort, or run bulk actions. Use an "
+          },
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "text",
+             "text": "Object List"
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": " for simple content with few properties and single-item actions. Show extra details in a "
+          },
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "text",
+             "text": "collapsible detail panel"
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": " rather than an overlay."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "W-E",
+     "title": "Events",
+     "blocks": [],
+     "rules": [
+      {
+       "code": "W-E1",
+       "title": "Events Do Not Wait for Recomputation",
+       "severity": "major",
+       "source": "Official",
+       "sourceUrl": "https://www.palantir.com/docs/foundry/workshop/concepts-events",
+       "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/workshop.md#w-e1--events-do-not-wait-for-recomputation",
+       "blocks": [
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "Events run in their configured order, but they "
+          },
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "text",
+             "text": "do not wait"
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": " for downstream variables to recompute. If an event depends on a value that a previous event changes, split the flow into separate user-triggered steps."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "code": "W-E2",
+       "title": "Short Event Chains",
+       "severity": "minor",
+       "source": "House",
+       "sourceUrl": null,
+       "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/workshop.md#w-e2--short-event-chains",
+       "blocks": [
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "A single trigger should not chain "
+          },
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "text",
+             "text": "more than 5 events"
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": ". A longer chain is hard to debug and usually hides logic that belongs in an Action or a Function."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "W-P",
+     "title": "Performance",
+     "blocks": [],
+     "rules": [
+      {
+       "code": "W-P1",
+       "title": "Use Lazy Loading",
+       "severity": "minor",
+       "source": "Official",
+       "sourceUrl": "https://www.palantir.com/docs/foundry/workshop/concepts-variables",
+       "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/workshop.md#w-p1--use-lazy-loading",
+       "blocks": [
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "Workshop only computes a variable when it is needed. Put heavy content in tabs or hidden sections so it does not compute on page load."
+          }
+         ]
+        },
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "Be aware that variables used by "
+          },
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "text",
+             "text": "layout visibility"
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": " settings are still computed while hidden."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "code": "W-P2",
+       "title": "Check Computation Time Before Release",
+       "severity": "info",
+       "source": "Official",
+       "sourceUrl": "https://www.palantir.com/docs/foundry/workshop/concepts-variables",
+       "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/workshop.md#w-p2--check-computation-time-before-release",
+       "blocks": [
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "Before sharing a module, open the "
+          },
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "text",
+             "text": "variable lineage graph"
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": " with "
+          },
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "text",
+             "text": "computation time"
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": " enabled. Slow variables are candidates for splitting ("
+          },
+          {
+           "t": "rule",
+           "children": [
+            {
+             "t": "text",
+             "text": "W-V3"
+            }
+           ],
+           "code": "W-V3"
+          },
+          {
+           "t": "text",
+           "text": ") or for a different recompute setting."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "references": [
+    {
+     "t": "list",
+     "ordered": false,
+     "start": 1,
+     "items": [
+      [
+       {
+        "t": "p",
+        "children": [
+         {
+          "t": "link",
+          "href": "https://www.palantir.com/docs/foundry/workshop/application-design-best-practices",
+          "children": [
+           {
+            "t": "text",
+            "text": "Workshop: Application design best practices"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "t": "p",
+        "children": [
+         {
+          "t": "link",
+          "href": "https://www.palantir.com/docs/foundry/workshop/application-design-components",
+          "children": [
+           {
+            "t": "text",
+            "text": "Workshop: Component-specific best practices"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "t": "p",
+        "children": [
+         {
+          "t": "link",
+          "href": "https://www.palantir.com/docs/foundry/workshop/application-design-faqs",
+          "children": [
+           {
+            "t": "text",
+            "text": "Workshop: Application design FAQs"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "t": "p",
+        "children": [
+         {
+          "t": "link",
+          "href": "https://www.palantir.com/docs/foundry/workshop/concepts-variables",
+          "children": [
+           {
+            "t": "text",
+            "text": "Workshop: Variables"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "t": "p",
+        "children": [
+         {
+          "t": "link",
+          "href": "https://www.palantir.com/docs/foundry/workshop/concepts-events",
+          "children": [
+           {
+            "t": "text",
+            "text": "Workshop: Events"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "t": "p",
+        "children": [
+         {
+          "t": "link",
+          "href": "https://community.palantir.com/t/workshop-variables/6743",
+          "children": [
+           {
+            "t": "text",
+            "text": "Palantir Community: Workshop variables"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "t": "p",
+        "children": [
+         {
+          "t": "text",
+          "text": "Structure inspired by the Epitech C Coding Style."
+         }
+        ]
+       }
+      ]
+     ]
+    }
+   ],
+   "name": "Workshop"
+  },
+  {
+   "id": "projects",
+   "title": "Projects Coding Style",
+   "prefix": "P",
+   "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/projects.md",
+   "intro": [
+    {
+     "t": "quote",
+     "children": [
+      {
+       "t": "p",
+       "children": [
+        {
+         "t": "text",
+         "text": "A place for everything, and everything in its place."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "children": [
+      {
+       "t": "em",
+       "children": [
+        {
+         "t": "text",
+         "text": "Last checked against Foundry and its documentation on 2026-11-30."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "children": [
+      {
+       "t": "text",
+       "text": "This document gathers the rules, guidelines and conventions that Foundry builders and Forward Deployed Engineers follow when organizing "
+      },
+      {
+       "t": "strong",
+       "children": [
+        {
+         "t": "text",
+         "text": "projects, folders and resources"
+        }
+       ]
+      },
+      {
+       "t": "text",
+       "text": " in Foundry (the Compass file system). It merges two sources:"
+      }
+     ]
+    },
+    {
+     "t": "list",
+     "ordered": false,
+     "start": 1,
+     "items": [
+      [
+       {
+        "t": "p",
+        "children": [
+         {
+          "t": "strong",
+          "children": [
+           {
+            "t": "text",
+            "text": "Official"
+           }
+          ]
+         },
+         {
+          "t": "text",
+          "text": ": best practices published in the "
+         },
+         {
+          "t": "link",
+          "href": "https://www.palantir.com/docs/foundry/building-pipelines/recommended-project-structure",
+          "children": [
+           {
+            "t": "text",
+            "text": "Palantir Foundry documentation"
+           }
+          ]
+         },
+         {
+          "t": "text",
+          "text": ". Each official rule links to its source."
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "t": "p",
+        "children": [
+         {
+          "t": "strong",
+          "children": [
+           {
+            "t": "text",
+            "text": "House"
+           }
+          ]
+         },
+         {
+          "t": "text",
+          "text": ": rules that are not in the documentation but that we enforce. Each house rule gives its reason."
+         }
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "children": [
+      {
+       "t": "text",
+       "text": "It applies to:"
+      }
+     ]
+    },
+    {
+     "t": "list",
+     "ordered": false,
+     "start": 1,
+     "items": [
+      [
+       {
+        "t": "p",
+        "children": [
+         {
+          "t": "text",
+          "text": "project boundaries and pipeline stages,"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "t": "p",
+        "children": [
+         {
+          "t": "text",
+          "text": "folder structure inside a project,"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "t": "p",
+        "children": [
+         {
+          "t": "text",
+          "text": "naming (projects, folders, datasets, repositories, other resources),"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "t": "p",
+        "children": [
+         {
+          "t": "text",
+          "text": "references between projects,"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "t": "p",
+        "children": [
+         {
+          "t": "text",
+          "text": "access and roles,"
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "t": "p",
+        "children": [
+         {
+          "t": "text",
+          "text": "documentation and metadata."
+         }
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "t": "callout",
+     "kind": "important",
+     "children": [
+      {
+       "t": "p",
+       "children": [
+        {
+         "t": "text",
+         "text": "The coding style is a convention, not a substitute for a working pipeline. A project that follows every rule and delivers wrong data is still a bad project."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "children": [
+      {
+       "t": "text",
+       "text": "It is easier and quicker to follow this style when a project is created than to reorganize it once other projects depend on it. Moving resources later breaks paths and may require cross-project permissions."
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "children": [
+      {
+       "t": "text",
+       "text": "When you face a choice that this document does not cover, pick the option that makes the project "
+      },
+      {
+       "t": "strong",
+       "children": [
+        {
+         "t": "text",
+         "text": "easier to find, understand and secure for the next builder"
+        }
+       ]
+      },
+      {
+       "t": "text",
+       "text": "."
+      }
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "id": "P-S",
+     "title": "Structure and Stages",
+     "blocks": [
+      {
+       "t": "callout",
+       "kind": "note",
+       "children": [
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "text",
+             "text": "Vocabulary."
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": " Foundry resources live at "
+          },
+          {
+           "t": "code",
+           "text": "space/project/folder/resource"
+          },
+          {
+           "t": "text",
+           "text": ". A "
+          },
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "text",
+             "text": "space"
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": " holds projects. A "
+          },
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "text",
+             "text": "Portfolio"
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": " groups projects of one space. A "
+          },
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "text",
+             "text": "project"
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": " is the security boundary and the unit of work. A "
+          },
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "text",
+             "text": "resource"
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": " is anything inside a project: dataset, repository, Workshop module, Notepad, lineage graph, and so on."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "rules": [
+      {
+       "code": "P-S1",
+       "title": "One Purpose per Project",
+       "severity": "major",
+       "source": "Official",
+       "sourceUrl": "https://www.palantir.com/docs/foundry/building-pipelines/recommended-project-structure",
+       "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/projects.md#p-s1--one-purpose-per-project",
+       "blocks": [
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "A project has "
+          },
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "text",
+             "text": "one well-defined purpose"
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": " and a "
+          },
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "text",
+             "text": "clear set of outputs"
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": " used by downstream projects. The documentation compares a good project to a good microservice: \"well defined purpose, clear output datasets/API used by downstream dependencies\"."
+          }
+         ]
+        },
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "If you cannot describe what the project produces in one sentence without \"and\", split it."
+          }
+         ]
+        },
+        {
+         "t": "pre",
+         "text": "✅ SAP Datasource              (lands and cleans SAP tables)\n✅ Order Review Workflow       (the order review application and its data)\n\n❌ Supply Chain                (raw data, models, three apps and someone's tests)"
+        }
+       ]
+      },
+      {
+       "code": "P-S2",
+       "title": "Separate Pipeline Stages",
+       "severity": "major",
+       "source": "Official",
+       "sourceUrl": "https://www.palantir.com/docs/foundry/building-pipelines/recommended-project-structure",
+       "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/projects.md#p-s2--separate-pipeline-stages",
+       "blocks": [
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "A pipeline is split into projects that follow the official stages. Each stage lives in its "
+          },
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "text",
+             "text": "own"
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": " project."
+          }
+         ]
+        },
+        {
+         "t": "table",
+         "header": [
+          [
+           {
+            "t": "text",
+            "text": "Stage"
+           }
+          ],
+          [
+           {
+            "t": "text",
+            "text": "Purpose"
+           }
+          ]
+         ],
+         "rows": [
+          [
+           [
+            {
+             "t": "text",
+             "text": "Data Connection"
+            }
+           ],
+           [
+            {
+             "t": "text",
+             "text": "Sources, syncs and agents."
+            }
+           ]
+          ],
+          [
+           [
+            {
+             "t": "text",
+             "text": "Datasource project"
+            }
+           ],
+           [
+            {
+             "t": "text",
+             "text": "Lands data \"in as 'raw' a format as possible\" and cleans it. One per source system."
+            }
+           ]
+          ],
+          [
+           [
+            {
+             "t": "text",
+             "text": "Transform project"
+            }
+           ],
+           [
+            {
+             "t": "text",
+             "text": "Joins and transforms clean data into reusable outputs."
+            }
+           ]
+          ],
+          [
+           [
+            {
+             "t": "text",
+             "text": "Ontology project"
+            }
+           ],
+           [
+            {
+             "t": "text",
+             "text": "Produces the datasets that back object types. \"The Ontology layer serves as an API for operational objects.\""
+            }
+           ]
+          ],
+          [
+           [
+            {
+             "t": "text",
+             "text": "Workflow project"
+            }
+           ],
+           [
+            {
+             "t": "text",
+             "text": "Also called a use case project. Holds the applications, analyses and models for one use case."
+            }
+           ]
+          ]
+         ]
+        },
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "Why: each stage has different users and permissions, and a clear boundary between stages tells downstream builders which data they can rely on (see "
+          },
+          {
+           "t": "rule",
+           "children": [
+            {
+             "t": "text",
+             "text": "P-R2"
+            }
+           ],
+           "code": "P-R2"
+          },
+          {
+           "t": "text",
+           "text": ")."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "code": "P-S3",
+       "title": "One Datasource Project per Source System",
+       "severity": "minor",
+       "source": "Official",
+       "sourceUrl": "https://www.palantir.com/docs/foundry/building-pipelines/recommended-project-structure",
+       "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/projects.md#p-s3--one-datasource-project-per-source-system",
+       "blocks": [
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "\"Each source system should land data into a matching project inside the platform.\" The clean outputs of a Datasource project map "
+          },
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "text",
+             "text": "1:1"
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": " with the source tables: \"each row in the dataset should have a direct matching row in the source system.\""
+          }
+         ]
+        },
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "Why: it \"provides a single location to specify Access Controls to a data source.\""
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "code": "P-S4",
+       "title": "One Repository per Project",
+       "severity": "minor",
+       "source": "Official",
+       "sourceUrl": "https://www.palantir.com/docs/foundry/building-pipelines/recommended-project-structure",
+       "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/projects.md#p-s4--one-repository-per-project",
+       "blocks": [
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "\"Projects should be 1:1 with Code Repositories.\" A transform repository writes its outputs into the project that contains it."
+          }
+         ]
+        },
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "When a project needs several repositories, it probably does more than one thing ("
+          },
+          {
+           "t": "rule",
+           "children": [
+            {
+             "t": "text",
+             "text": "P-S1"
+            }
+           ],
+           "code": "P-S1"
+          },
+          {
+           "t": "text",
+           "text": ")."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "code": "P-S5",
+       "title": "One Space",
+       "severity": "info",
+       "source": "Official",
+       "sourceUrl": "https://www.palantir.com/docs/foundry/security/orgs-and-spaces",
+       "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/projects.md#p-s5--one-space",
+       "blocks": [
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "\"Most organizations will only need a single space, inside which all projects will be created.\" Separate projects with roles and markings, not with spaces."
+          }
+         ]
+        },
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "Create a dedicated space only for collaboration with "
+          },
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "text",
+             "text": "another organization"
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": "."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "code": "P-S6",
+       "title": "Portfolios by Domain",
+       "severity": "minor",
+       "source": "House, supported by Official",
+       "sourceUrl": "https://www.palantir.com/docs/foundry/security/portfolios",
+       "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/projects.md#p-s6--portfolios-by-domain",
+       "blocks": [
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "Every shared project belongs to a "
+          },
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "text",
+             "text": "Portfolio"
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": ", and Portfolios group projects by "
+          },
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "text",
+             "text": "business domain"
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": ", not by stage or by team."
+          }
+         ]
+        },
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "A project can only belong to one Portfolio, and a Datasource project often serves several domains. As the only exception, Datasource projects shared by several domains go in a "
+          },
+          {
+           "t": "code",
+           "text": "Data Sources"
+          },
+          {
+           "t": "text",
+           "text": " Portfolio."
+          }
+         ]
+        },
+        {
+         "t": "pre",
+         "text": "✅ Supply Chain/\n     Supply Chain Transform\n     Supply Chain Ontology\n     Order Review Workflow\n   Data Sources/\n     SAP Datasource              (used by several domains)\n\n❌ Ontology Projects/            (grouped by stage)\n❌ Data Engineering Team/        (grouped by team)"
+        },
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "Why: the project name already gives the stage ("
+          },
+          {
+           "t": "rule",
+           "children": [
+            {
+             "t": "text",
+             "text": "P-N1"
+            }
+           ],
+           "code": "P-N1"
+          },
+          {
+           "t": "text",
+           "text": "), and domains change less often than teams."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "P-F",
+     "title": "Folders",
+     "blocks": [],
+     "rules": [
+      {
+       "code": "P-F1",
+       "title": "Standard Folder Layout",
+       "severity": "minor",
+       "source": "Official",
+       "sourceUrl": "https://www.palantir.com/docs/foundry/building-pipelines/recommended-project-structure",
+       "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/projects.md#p-f1--standard-folder-layout",
+       "blocks": [
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "Every project uses the folder layout of its stage. Do not invent other top-level folders. Optional folders are created only when they are needed."
+          }
+         ]
+        },
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "text",
+             "text": "Datasource project"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "t": "pre",
+         "text": "/raw                 datasets from a Data Connection sync\n/processed           (optional) tabular data extracted from non-tabular files\n/clean               1:1 with /raw, with cleaning steps applied\n/analysis            resources that test or document the cleanup and show the shape of the data\n/scratchpad          temporary resources (see P-F2)\n/documentation       lineage graphs and documentation beyond the README"
+        },
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "text",
+             "text": "Transform project"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "t": "pre",
+         "text": "/data/transformed    (optional) intermediate steps\n/data/output         the outputs, the only datasets downstream Ontology projects rely on\n/analysis\n/scratchpad\n/documentation"
+        },
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "text",
+             "text": "Ontology project"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "t": "pre",
+         "text": "/data/transformed    (optional) intermediate steps\n/data/ontology       the outputs, the only datasets downstream workflow projects rely on\n/analysis\n/scratchpad\n/documentation"
+        },
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "text",
+             "text": "Workflow project"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "t": "pre",
+         "text": "<Primary Application>     the main application, at the project root (see P-F3)\n/data/transformed         (optional) intermediate steps\n/data/analysis            (optional) outputs of analysis workflows\n/data/model_output        (optional) outputs of models\n/data/user_data           (optional) user-specific \"slices\" of data, one folder per user\n/analysis                 resources and reports that drive decisions\n/models                   models\n/models/templates         shared Code Workbook templates\n/applications             secondary applications\n/applications/develop     applications and features in development\n/scratchpad\n/documentation"
+        },
+        {
+         "t": "callout",
+         "kind": "tip",
+         "children": [
+          {
+           "t": "p",
+           "children": [
+            {
+             "t": "text",
+             "text": "Project templates cannot create folders yet ("
+            },
+            {
+             "t": "link",
+             "href": "https://www.palantir.com/docs/foundry/platform-security-management/manage-project-templates",
+             "children": [
+              {
+               "t": "text",
+               "text": "Project templates"
+              }
+             ]
+            },
+            {
+             "t": "text",
+             "text": "). Create the folders by hand right after creating the project, before anything else."
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "code": "P-F2",
+       "title": "Scratchpad Is Temporary",
+       "severity": "minor",
+       "source": "House, supported by Official",
+       "sourceUrl": "https://www.palantir.com/docs/foundry/building-pipelines/recommended-project-structure",
+       "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/projects.md#p-f2--scratchpad-is-temporary",
+       "blocks": [
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "code",
+           "text": "/scratchpad"
+          },
+          {
+           "t": "text",
+           "text": " is for \"any temporary resources created in the process of building or testing\". Nothing outside the project depends on it, and nothing inside the project's outputs is built from it."
+          }
+         ]
+        },
+        {
+         "t": "list",
+         "ordered": false,
+         "start": 1,
+         "items": [
+          [
+           {
+            "t": "p",
+            "children": [
+             {
+              "t": "text",
+              "text": "A resource that becomes useful moves to the right folder and is renamed ("
+             },
+             {
+              "t": "rule",
+              "children": [
+               {
+                "t": "text",
+                "text": "P-N2"
+               }
+              ],
+              "code": "P-N2"
+             },
+             {
+              "t": "text",
+              "text": ")."
+             }
+            ]
+           }
+          ],
+          [
+           {
+            "t": "p",
+            "children": [
+             {
+              "t": "text",
+              "text": "Empty "
+             },
+             {
+              "t": "code",
+              "text": "/scratchpad"
+             },
+             {
+              "t": "text",
+              "text": " before a release. Anything still there is deleted."
+             }
+            ]
+           }
+          ]
+         ]
+        },
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "Why: a scratchpad that is never cleaned becomes a second, undocumented project."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "code": "P-F3",
+       "title": "Primary Application at the Root",
+       "severity": "info",
+       "source": "Official",
+       "sourceUrl": "https://www.palantir.com/docs/foundry/building-pipelines/recommended-project-structure",
+       "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/projects.md#p-f3--primary-application-at-the-root",
+       "blocks": [
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "In a Workflow project, \"a primary application should be stored at the project root for prominent access.\" The root contains only the primary application, the project's lineage graphs ("
+          },
+          {
+           "t": "rule",
+           "children": [
+            {
+             "t": "text",
+             "text": "P-D3"
+            }
+           ],
+           "code": "P-D3"
+          },
+          {
+           "t": "text",
+           "text": ") and the standard folders."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "code": "P-F4",
+       "title": "No Work in Your Files",
+       "severity": "major",
+       "source": "Official",
+       "sourceUrl": "https://www.palantir.com/docs/foundry/security/projects-and-roles",
+       "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/projects.md#p-f4--no-work-in-your-files",
+       "blocks": [
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "Resources that other people use live in a "
+          },
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "text",
+             "text": "project"
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": ", never in "
+          },
+          {
+           "t": "em",
+           "children": [
+            {
+             "t": "text",
+             "text": "Your files"
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": ". \"To enforce projects as a security boundary, we recommend moving resources into projects that have been permissioned for your use case rather than sharing directly from Your files.\""
+          }
+         ]
+        },
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "Also, \"you cannot add references to files that live in Your files\", so nothing can be built on top of them."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "code": "P-F5",
+       "title": "Maximum 3 Folder Levels",
+       "severity": "info",
+       "source": "House",
+       "sourceUrl": null,
+       "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/projects.md#p-f5--maximum-3-folder-levels",
+       "blocks": [
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "Below the standard folders, do not nest more than "
+          },
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "text",
+             "text": "3 levels"
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": " of sub-folders. Deep trees hide resources and make paths in code long and fragile. If you need more levels, the project probably does more than one thing ("
+          },
+          {
+           "t": "rule",
+           "children": [
+            {
+             "t": "text",
+             "text": "P-S1"
+            }
+           ],
+           "code": "P-S1"
+          },
+          {
+           "t": "text",
+           "text": ")."
+          }
+         ]
+        },
+        {
+         "t": "pre",
+         "text": "✅ /clean/orders/order_lines\n❌ /clean/sap/orders/2026/europe/france/order_lines"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "P-N",
+     "title": "Naming",
+     "blocks": [
+      {
+       "t": "callout",
+       "kind": "note",
+       "children": [
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "text",
+             "text": "Why two casing styles?"
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": "\nDatasets and columns are referenced "
+          },
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "text",
+             "text": "from code"
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": " (transform paths, SQL, Python), so they use "
+          },
+          {
+           "t": "code",
+           "text": "snake_case"
+          },
+          {
+           "t": "text",
+           "text": ". Projects, Code Repositories and user-facing resources (applications, Notepads, lineage graphs) are read by people, so they follow the Workshop names rule ("
+          },
+          {
+           "t": "rule",
+           "children": [
+            {
+             "t": "text",
+             "text": "W-N1"
+            }
+           ],
+           "code": "W-N1"
+          },
+          {
+           "t": "text",
+           "text": "): English, Title Case, spaces."
+          }
+         ]
+        },
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "The documentation says to \"follow convention\" and to \"choose descriptive names\", and gives "
+          },
+          {
+           "t": "code",
+           "text": "snake_case"
+          },
+          {
+           "t": "text",
+           "text": " as the convention for datasets and columns ("
+          },
+          {
+           "t": "link",
+           "href": "https://www.palantir.com/docs/foundry/building-pipelines/development-best-practices",
+           "children": [
+            {
+             "t": "text",
+             "text": "Development best practices"
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": "). It leaves most other choices to each organization: the rules below make them."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "rules": [
+      {
+       "code": "P-N1",
+       "title": "Project Names",
+       "severity": "major",
+       "source": "House",
+       "sourceUrl": null,
+       "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/projects.md#p-n1--project-names",
+       "blocks": [
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "A project is named "
+          },
+          {
+           "t": "code",
+           "text": "<Subject> <Stage>"
+          },
+          {
+           "t": "text",
+           "text": ", in Title Case ("
+          },
+          {
+           "t": "rule",
+           "children": [
+            {
+             "t": "text",
+             "text": "W-N1"
+            }
+           ],
+           "code": "W-N1"
+          },
+          {
+           "t": "text",
+           "text": ")."
+          }
+         ]
+        },
+        {
+         "t": "list",
+         "ordered": false,
+         "start": 1,
+         "items": [
+          [
+           {
+            "t": "p",
+            "children": [
+             {
+              "t": "code",
+              "text": "<Subject>"
+             },
+             {
+              "t": "text",
+              "text": " is the "
+             },
+             {
+              "t": "strong",
+              "children": [
+               {
+                "t": "text",
+                "text": "source system"
+               }
+              ]
+             },
+             {
+              "t": "text",
+              "text": " for a Datasource project, the "
+             },
+             {
+              "t": "strong",
+              "children": [
+               {
+                "t": "text",
+                "text": "domain"
+               }
+              ]
+             },
+             {
+              "t": "text",
+              "text": " for a Transform or Ontology project, and the "
+             },
+             {
+              "t": "strong",
+              "children": [
+               {
+                "t": "text",
+                "text": "use case"
+               }
+              ]
+             },
+             {
+              "t": "text",
+              "text": " for a Workflow project."
+             }
+            ]
+           }
+          ],
+          [
+           {
+            "t": "p",
+            "children": [
+             {
+              "t": "code",
+              "text": "<Stage>"
+             },
+             {
+              "t": "text",
+              "text": " is one of "
+             },
+             {
+              "t": "code",
+              "text": "Datasource"
+             },
+             {
+              "t": "text",
+              "text": ", "
+             },
+             {
+              "t": "code",
+              "text": "Transform"
+             },
+             {
+              "t": "text",
+              "text": ", "
+             },
+             {
+              "t": "code",
+              "text": "Ontology"
+             },
+             {
+              "t": "text",
+              "text": " or "
+             },
+             {
+              "t": "code",
+              "text": "Workflow"
+             },
+             {
+              "t": "text",
+              "text": " ("
+             },
+             {
+              "t": "rule",
+              "children": [
+               {
+                "t": "text",
+                "text": "P-S2"
+               }
+              ],
+              "code": "P-S2"
+             },
+             {
+              "t": "text",
+              "text": ")."
+             }
+            ]
+           }
+          ]
+         ]
+        },
+        {
+         "t": "pre",
+         "text": "✅ SAP Datasource\n✅ Salesforce Datasource\n✅ Supply Chain Transform\n✅ Supply Chain Ontology\n✅ Order Review Workflow\n\n❌ SAP                         (missing stage)\n❌ supply_chain_ontology       (not Title Case)\n❌ My Project                  (not a subject)\n❌ Supply Chain V2             (version in the name, see P-N4)"
+        },
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "Why: like widget names in Workshop ("
+          },
+          {
+           "t": "rule",
+           "children": [
+            {
+             "t": "text",
+             "text": "W-N7"
+            }
+           ],
+           "code": "W-N7"
+          },
+          {
+           "t": "text",
+           "text": "), the stage at the end tells the reader what kind of project it is before opening it, and sorting by name groups the stages of one domain."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "code": "P-N2",
+       "title": "Dataset and Repository Names",
+       "severity": "minor",
+       "source": "House, supported by Official",
+       "sourceUrl": "https://www.palantir.com/docs/foundry/building-pipelines/development-best-practices",
+       "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/projects.md#p-n2--dataset-and-repository-names",
+       "blocks": [
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "text",
+             "text": "Datasets"
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": " are named in "
+          },
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "text",
+             "text": "English"
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": ", in lowercase "
+          },
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "code",
+             "text": "snake_case"
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": ", after what they contain, in the "
+          },
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "text",
+             "text": "plural"
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": ". "
+          },
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "text",
+             "text": "Code Repositories"
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": " are named in "
+          },
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "text",
+             "text": "English"
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": ", in "
+          },
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "text",
+             "text": "Title Case"
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": " with spaces ("
+          },
+          {
+           "t": "rule",
+           "children": [
+            {
+             "t": "text",
+             "text": "W-N1"
+            }
+           ],
+           "code": "W-N1"
+          },
+          {
+           "t": "text",
+           "text": ")."
+          }
+         ]
+        },
+        {
+         "t": "list",
+         "ordered": false,
+         "start": 1,
+         "items": [
+          [
+           {
+            "t": "p",
+            "children": [
+             {
+              "t": "text",
+              "text": "A dataset in "
+             },
+             {
+              "t": "code",
+              "text": "/raw"
+             },
+             {
+              "t": "text",
+              "text": " keeps the "
+             },
+             {
+              "t": "strong",
+              "children": [
+               {
+                "t": "text",
+                "text": "source table name"
+               }
+              ]
+             },
+             {
+              "t": "text",
+              "text": ", converted to "
+             },
+             {
+              "t": "code",
+              "text": "snake_case"
+             },
+             {
+              "t": "text",
+              "text": "."
+             }
+            ]
+           }
+          ],
+          [
+           {
+            "t": "p",
+            "children": [
+             {
+              "t": "text",
+              "text": "A dataset in "
+             },
+             {
+              "t": "code",
+              "text": "/clean"
+             },
+             {
+              "t": "text",
+              "text": " has the "
+             },
+             {
+              "t": "strong",
+              "children": [
+               {
+                "t": "text",
+                "text": "same name"
+               }
+              ]
+             },
+             {
+              "t": "text",
+              "text": " as its "
+             },
+             {
+              "t": "code",
+              "text": "/raw"
+             },
+             {
+              "t": "text",
+              "text": " dataset. The folder shows the stage, not the name."
+             }
+            ]
+           }
+          ],
+          [
+           {
+            "t": "p",
+            "children": [
+             {
+              "t": "text",
+              "text": "A Code Repository has the "
+             },
+             {
+              "t": "strong",
+              "children": [
+               {
+                "t": "text",
+                "text": "same name"
+               }
+              ]
+             },
+             {
+              "t": "text",
+              "text": " as its project."
+             }
+            ]
+           }
+          ],
+          [
+           {
+            "t": "p",
+            "children": [
+             {
+              "t": "text",
+              "text": "The folder already gives the stage, so do not repeat it ("
+             },
+             {
+              "t": "code",
+              "text": "clean_orders"
+             },
+             {
+              "t": "text",
+              "text": ", "
+             },
+             {
+              "t": "code",
+              "text": "orders_raw"
+             },
+             {
+              "t": "text",
+              "text": ")."
+             }
+            ]
+           }
+          ]
+         ]
+        },
+        {
+         "t": "pre",
+         "text": "✅ /raw/order_lines\n✅ /clean/order_lines\n✅ /data/output/late_shipments\n✅ Supply Chain Transform            (repository)\n\n❌ /clean/clean_order_lines          (stage repeated)\n❌ /data/output/Dataset (1)          (default name)\n❌ /data/output/LateShipments        (dataset not in snake_case)\n❌ supply_chain_transform            (repository not in Title Case)\n❌ SupplyChainTransform              (repository without spaces)\n❌ /data/output/test_final_v3        (not descriptive)"
+        }
+       ]
+      },
+      {
+       "code": "P-N3",
+       "title": "Column Names",
+       "severity": "minor",
+       "source": "Official, convention is House",
+       "sourceUrl": "https://www.palantir.com/docs/foundry/building-pipelines/recommended-project-structure",
+       "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/projects.md#p-n3--column-names",
+       "blocks": [
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "The cleaning step of a Datasource project includes \"imposing a consistent column naming scheme.\" Our scheme: English, lowercase "
+          },
+          {
+           "t": "code",
+           "text": "snake_case"
+          },
+          {
+           "t": "text",
+           "text": ", with no abbreviation that the readers would not know ("
+          },
+          {
+           "t": "rule",
+           "children": [
+            {
+             "t": "text",
+             "text": "W-N2"
+            }
+           ],
+           "code": "W-N2"
+          },
+          {
+           "t": "text",
+           "text": ")."
+          }
+         ]
+        },
+        {
+         "t": "list",
+         "ordered": false,
+         "start": 1,
+         "items": [
+          [
+           {
+            "t": "p",
+            "children": [
+             {
+              "t": "text",
+              "text": "Booleans start with "
+             },
+             {
+              "t": "code",
+              "text": "is_"
+             },
+             {
+              "t": "text",
+              "text": ", "
+             },
+             {
+              "t": "code",
+              "text": "has_"
+             },
+             {
+              "t": "text",
+              "text": " or "
+             },
+             {
+              "t": "code",
+              "text": "can_"
+             },
+             {
+              "t": "text",
+              "text": " ("
+             },
+             {
+              "t": "rule",
+              "children": [
+               {
+                "t": "text",
+                "text": "W-N5"
+               }
+              ],
+              "code": "W-N5"
+             },
+             {
+              "t": "text",
+              "text": ")."
+             }
+            ]
+           }
+          ],
+          [
+           {
+            "t": "p",
+            "children": [
+             {
+              "t": "text",
+              "text": "Dates end with "
+             },
+             {
+              "t": "code",
+              "text": "_date"
+             },
+             {
+              "t": "text",
+              "text": ", timestamps with "
+             },
+             {
+              "t": "code",
+              "text": "_timestamp"
+             },
+             {
+              "t": "text",
+              "text": "."
+             }
+            ]
+           }
+          ],
+          [
+           {
+            "t": "p",
+            "children": [
+             {
+              "t": "text",
+              "text": "Identifiers end with "
+             },
+             {
+              "t": "code",
+              "text": "_id"
+             },
+             {
+              "t": "text",
+              "text": "."
+             }
+            ]
+           }
+          ]
+         ]
+        },
+        {
+         "t": "pre",
+         "text": "✅ order_id, due_date, created_timestamp, is_late\n\n❌ OrderID, DT_CREA, late, Flag1"
+        }
+       ]
+      },
+      {
+       "code": "P-N4",
+       "title": "No Versions or Status in Names",
+       "severity": "minor",
+       "source": "House",
+       "sourceUrl": null,
+       "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/projects.md#p-n4--no-versions-or-status-in-names",
+       "blocks": [
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "Names do not contain versions, dates, owners or status ("
+          },
+          {
+           "t": "code",
+           "text": "v2"
+          },
+          {
+           "t": "text",
+           "text": ", "
+          },
+          {
+           "t": "code",
+           "text": "final"
+          },
+          {
+           "t": "text",
+           "text": ", "
+          },
+          {
+           "t": "code",
+           "text": "old"
+          },
+          {
+           "t": "text",
+           "text": ", "
+          },
+          {
+           "t": "code",
+           "text": "new"
+          },
+          {
+           "t": "text",
+           "text": ", "
+          },
+          {
+           "t": "code",
+           "text": "copy"
+          },
+          {
+           "t": "text",
+           "text": ", "
+          },
+          {
+           "t": "code",
+           "text": "test"
+          },
+          {
+           "t": "text",
+           "text": ", "
+          },
+          {
+           "t": "code",
+           "text": "2026"
+          },
+          {
+           "t": "text",
+           "text": ", "
+          },
+          {
+           "t": "code",
+           "text": "john"
+          },
+          {
+           "t": "text",
+           "text": "). Foundry already keeps the history of resources, branches and builds. Default names created by Foundry ("
+          },
+          {
+           "t": "code",
+           "text": "Copy of ..."
+          },
+          {
+           "t": "text",
+           "text": ", "
+          },
+          {
+           "t": "code",
+           "text": "Untitled"
+          },
+          {
+           "t": "text",
+           "text": ", "
+          },
+          {
+           "t": "code",
+           "text": "Dataset (1)"
+          },
+          {
+           "t": "text",
+           "text": ") are forbidden outside "
+          },
+          {
+           "t": "code",
+           "text": "/scratchpad"
+          },
+          {
+           "t": "text",
+           "text": "."
+          }
+         ]
+        },
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "When a resource replaces another one, delete or trash the old one ("
+          },
+          {
+           "t": "rule",
+           "children": [
+            {
+             "t": "text",
+             "text": "P-D6"
+            }
+           ],
+           "code": "P-D6"
+          },
+          {
+           "t": "text",
+           "text": ") instead of keeping both."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "code": "P-N5",
+       "title": "Portfolio Names",
+       "severity": "minor",
+       "source": "House",
+       "sourceUrl": null,
+       "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/projects.md#p-n5--portfolio-names",
+       "blocks": [
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "A Portfolio is named after its "
+          },
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "text",
+             "text": "domain"
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": ", in Title Case ("
+          },
+          {
+           "t": "rule",
+           "children": [
+            {
+             "t": "text",
+             "text": "W-N1"
+            }
+           ],
+           "code": "W-N1"
+          },
+          {
+           "t": "text",
+           "text": "), without the word \"Portfolio\"."
+          }
+         ]
+        },
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "Foundry can change the display name of a project when it is added to a Portfolio. "
+          },
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "text",
+             "text": "Do not use this option"
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": ": a project keeps its name ("
+          },
+          {
+           "t": "rule",
+           "children": [
+            {
+             "t": "text",
+             "text": "P-N1"
+            }
+           ],
+           "code": "P-N1"
+          },
+          {
+           "t": "text",
+           "text": ")."
+          }
+         ]
+        },
+        {
+         "t": "pre",
+         "text": "✅ Supply Chain\n✅ Data Sources\n\n❌ Supply Chain Portfolio      (redundant word)\n❌ supply_chain                (not Title Case)\n❌ Misc                        (not a domain)"
+        },
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "Why: a project with two names is harder to find and to cite."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "P-R",
+     "title": "References",
+     "blocks": [],
+     "rules": [
+      {
+       "code": "P-R1",
+       "title": "Use References, Not Copies",
+       "severity": "major",
+       "source": "Official",
+       "sourceUrl": "https://www.palantir.com/docs/foundry/security/projects-and-roles",
+       "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/projects.md#p-r1--use-references-not-copies",
+       "blocks": [
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "\"To reuse or build off of work in other projects you must use References.\" Never copy or export a dataset from another project to rebuild it in yours."
+          }
+         ]
+        },
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "Why: a reference keeps one source of truth, and \"once imported, your colleagues will not need access to the upstream project to see datasets derived in your project, as long as they satisfy any organizations and markings on the dataset.\""
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "code": "P-R2",
+       "title": "Reference Only Outputs",
+       "severity": "major",
+       "source": "Official",
+       "sourceUrl": "https://www.palantir.com/docs/foundry/building-pipelines/recommended-project-structure",
+       "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/projects.md#p-r2--reference-only-outputs",
+       "blocks": [
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "A project only references the "
+          },
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "text",
+             "text": "outputs"
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": " of the stage just before it:"
+          }
+         ]
+        },
+        {
+         "t": "table",
+         "header": [
+          [
+           {
+            "t": "text",
+            "text": "Downstream project"
+           }
+          ],
+          [
+           {
+            "t": "text",
+            "text": "References"
+           }
+          ]
+         ],
+         "rows": [
+          [
+           [
+            {
+             "t": "text",
+             "text": "Transform project"
+            }
+           ],
+           [
+            {
+             "t": "code",
+             "text": "/clean"
+            },
+            {
+             "t": "text",
+             "text": " of Datasource projects"
+            }
+           ]
+          ],
+          [
+           [
+            {
+             "t": "text",
+             "text": "Ontology project"
+            }
+           ],
+           [
+            {
+             "t": "code",
+             "text": "/data/output"
+            },
+            {
+             "t": "text",
+             "text": " of Transform projects"
+            }
+           ]
+          ],
+          [
+           [
+            {
+             "t": "text",
+             "text": "Workflow project"
+            }
+           ],
+           [
+            {
+             "t": "code",
+             "text": "/data/ontology"
+            },
+            {
+             "t": "text",
+             "text": " of Ontology projects"
+            }
+           ]
+          ]
+         ]
+        },
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "Never reference "
+          },
+          {
+           "t": "code",
+           "text": "/raw"
+          },
+          {
+           "t": "text",
+           "text": ", "
+          },
+          {
+           "t": "code",
+           "text": "/processed"
+          },
+          {
+           "t": "text",
+           "text": ", "
+          },
+          {
+           "t": "code",
+           "text": "/data/transformed"
+          },
+          {
+           "t": "text",
+           "text": ", "
+          },
+          {
+           "t": "code",
+           "text": "/analysis"
+          },
+          {
+           "t": "text",
+           "text": " or "
+          },
+          {
+           "t": "code",
+           "text": "/scratchpad"
+          },
+          {
+           "t": "text",
+           "text": " of another project. \"Avoid referencing data from earlier (or later) in the pipeline as this can fragment the source of truth.\""
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "code": "P-R3",
+       "title": "Workflows Use the Ontology",
+       "severity": "minor",
+       "source": "Official",
+       "sourceUrl": "https://www.palantir.com/docs/foundry/building-pipelines/recommended-project-structure",
+       "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/projects.md#p-r3--workflows-use-the-ontology",
+       "blocks": [
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "\"In general, workflow projects should reference data from the Ontology projects.\" When the Ontology does not have the data a workflow needs, \"the Ontology should be enriched and expanded\" instead of referencing a Transform or Datasource project directly."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "P-A",
+     "title": "Access",
+     "blocks": [],
+     "rules": [
+      {
+       "code": "P-A1",
+       "title": "Roles at Project Level, to Groups",
+       "severity": "major",
+       "source": "Official",
+       "sourceUrl": "https://www.palantir.com/docs/foundry/security/projects-and-roles",
+       "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/projects.md#p-a1--roles-at-project-level-to-groups",
+       "blocks": [
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "Grant roles "
+          },
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "text",
+             "text": "on the project"
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": ", "
+          },
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "text",
+             "text": "to groups"
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": ", never to individual users."
+          }
+         ]
+        },
+        {
+         "t": "list",
+         "ordered": false,
+         "start": 1,
+         "items": [
+          [
+           {
+            "t": "p",
+            "children": [
+             {
+              "t": "text",
+              "text": "\"We recommend that roles be granted only at the project level to provide uniform capabilities on all resources within the project's scope.\""
+             }
+            ]
+           }
+          ],
+          [
+           {
+            "t": "p",
+            "children": [
+             {
+              "t": "text",
+              "text": "Managing roles through groups avoids \"the clutter of individual role grants.\""
+             }
+            ]
+           }
+          ],
+          [
+           {
+            "t": "p",
+            "children": [
+             {
+              "t": "text",
+              "text": "Each project has its own groups, named "
+             },
+             {
+              "t": "code",
+              "text": "<Project Name> <Role>"
+             },
+             {
+              "t": "text",
+              "text": " ("
+             },
+             {
+              "t": "code",
+              "text": "SAP Datasource Editor"
+             },
+             {
+              "t": "text",
+              "text": "). Our convention follows the \"project name + role\" example of the "
+             },
+             {
+              "t": "link",
+              "href": "https://www.palantir.com/docs/foundry/platform-security-management/manage-project-templates",
+              "children": [
+               {
+                "t": "text",
+                "text": "Project templates"
+               }
+              ]
+             },
+             {
+              "t": "text",
+              "text": " documentation."
+             }
+            ]
+           }
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "code": "P-A2",
+       "title": "No Role Grants on Folders and Files",
+       "severity": "minor",
+       "source": "Official",
+       "sourceUrl": "https://www.palantir.com/docs/foundry/security/projects-and-roles",
+       "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/projects.md#p-a2--no-role-grants-on-folders-and-files",
+       "blocks": [
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "\"We recommend keeping role grants on folders and files disabled.\" A project Owner can turn them off in the project settings."
+          }
+         ]
+        },
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "When part of a project needs different access, it is a separate project ("
+          },
+          {
+           "t": "rule",
+           "children": [
+            {
+             "t": "text",
+             "text": "P-S1"
+            }
+           ],
+           "code": "P-S1"
+          },
+          {
+           "t": "text",
+           "text": "). As the documentation puts it, \"projects should be designed such that users collaborating within each project have approximately uniform access to the content.\""
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "code": "P-A3",
+       "title": "Markings for Sensitive Data",
+       "severity": "major",
+       "source": "Official",
+       "sourceUrl": "https://www.palantir.com/docs/foundry/security/projects-and-roles",
+       "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/projects.md#p-a3--markings-for-sensitive-data",
+       "blocks": [
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "Roles do not follow data into downstream projects. Markings do: \"Mandatory controls (markings, Classification-based Access Controls, and organizations) remain in force across projects and through derivation.\""
+          }
+         ]
+        },
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "Apply a marking to sensitive data "
+          },
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "text",
+             "text": "in its Datasource project"
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": ", as early as possible. The "
+          },
+          {
+           "t": "link",
+           "href": "https://www.palantir.com/docs/foundry/building-pipelines/recommended-project-structure",
+           "children": [
+            {
+             "t": "text",
+             "text": "pipeline documentation"
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": " notes that keeping unnecessary data out of shared outputs is safer than correcting access later."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "code": "P-A4",
+       "title": "Only Developers Build Their Stage",
+       "severity": "minor",
+       "source": "Official",
+       "sourceUrl": "https://www.palantir.com/docs/foundry/building-pipelines/recommended-project-structure",
+       "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/projects.md#p-a4--only-developers-build-their-stage",
+       "blocks": [
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "\"Only members of the datasource developers group for the specific datasource should have permissions to build datasets within the project.\" The same applies to every stage: the Editor group of a project is its developers. Everyone else is a Viewer."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "code": "P-A5",
+       "title": "Create Projects from Templates",
+       "severity": "info",
+       "source": "Official",
+       "sourceUrl": "https://www.palantir.com/docs/foundry/platform-security-management/manage-project-templates",
+       "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/projects.md#p-a5--create-projects-from-templates",
+       "blocks": [
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "\"Project templates standardize the creation and configuration of Projects within a space.\" Use one template per stage, with viewer, editor and owner groups, where \"the owner group having manage permissions on the viewer and editor groups.\""
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "code": "P-A6",
+       "title": "Portfolios Are Not Access Control",
+       "severity": "major",
+       "source": "Official",
+       "sourceUrl": "https://www.palantir.com/docs/foundry/security/portfolios",
+       "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/projects.md#p-a6--portfolios-are-not-access-control",
+       "blocks": [
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "Never rely on a Portfolio to grant or restrict access. \"Any user with access to a Space can view its Portfolios, but users still separately need permissions to view the Projects inside a Portfolio.\""
+          }
+         ]
+        },
+        {
+         "t": "list",
+         "ordered": false,
+         "start": 1,
+         "items": [
+          [
+           {
+            "t": "p",
+            "children": [
+             {
+              "t": "text",
+              "text": "Grant roles on the projects ("
+             },
+             {
+              "t": "rule",
+              "children": [
+               {
+                "t": "text",
+                "text": "P-A1"
+               }
+              ],
+              "code": "P-A1"
+             },
+             {
+              "t": "text",
+              "text": ")."
+             }
+            ]
+           }
+          ],
+          [
+           {
+            "t": "p",
+            "children": [
+             {
+              "t": "text",
+              "text": "Do not put sensitive information in a Portfolio's name, description or documentation, since it is visible beyond the members of its projects."
+             }
+            ]
+           }
+          ]
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "P-D",
+     "title": "Documentation and Metadata",
+     "blocks": [],
+     "rules": [
+      {
+       "code": "P-D1",
+       "title": "Project Description",
+       "severity": "minor",
+       "source": "Official",
+       "sourceUrl": "https://www.palantir.com/docs/foundry/building-pipelines/recommended-project-structure",
+       "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/projects.md#p-d1--project-description",
+       "blocks": [
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "\"Add a short description to the project - available directly below the project title.\" It is shown in the list of all projects. The description says, in one sentence, what the project produces ("
+          },
+          {
+           "t": "rule",
+           "children": [
+            {
+             "t": "text",
+             "text": "P-S1"
+            }
+           ],
+           "code": "P-S1"
+          },
+          {
+           "t": "text",
+           "text": ")."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "code": "P-D2",
+       "title": "Project Documentation",
+       "severity": "minor",
+       "source": "Official",
+       "sourceUrl": "https://www.palantir.com/docs/foundry/building-pipelines/recommended-project-structure",
+       "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/projects.md#p-d2--project-documentation",
+       "blocks": [
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "\"Each project should be documented thoroughly throughout the development process.\""
+          }
+         ]
+        },
+        {
+         "t": "list",
+         "ordered": false,
+         "start": 1,
+         "items": [
+          [
+           {
+            "t": "p",
+            "children": [
+             {
+              "t": "text",
+              "text": "Write the top-level documentation with the "
+             },
+             {
+              "t": "strong",
+              "children": [
+               {
+                "t": "text",
+                "text": "Add Documentation"
+               }
+              ]
+             },
+             {
+              "t": "text",
+              "text": " button of the project's root folder."
+             }
+            ]
+           }
+          ],
+          [
+           {
+            "t": "p",
+            "children": [
+             {
+              "t": "text",
+              "text": "Put further documentation in Markdown files or Notepads in "
+             },
+             {
+              "t": "code",
+              "text": "/documentation"
+             },
+             {
+              "t": "text",
+              "text": ", and link to them from the top-level documentation."
+             }
+            ]
+           }
+          ]
+         ]
+        },
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "The top-level documentation answers at least: what the project produces, who owns it, which projects it references, and which outputs downstream projects may use ("
+          },
+          {
+           "t": "rule",
+           "children": [
+            {
+             "t": "text",
+             "text": "P-R2"
+            }
+           ],
+           "code": "P-R2"
+          },
+          {
+           "t": "text",
+           "text": ")."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "code": "P-D3",
+       "title": "Lineage Graph at the Root",
+       "severity": "info",
+       "source": "House, supported by Official",
+       "sourceUrl": "https://www.palantir.com/docs/foundry/workflow-lineage/overview",
+       "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/projects.md#p-d3--lineage-graph-at-the-root",
+       "blocks": [
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "Save a lineage graph at the root of each project. Use the tool that can show what the project produces:"
+          }
+         ]
+        },
+        {
+         "t": "table",
+         "header": [
+          [
+           {
+            "t": "text",
+            "text": "Project"
+           }
+          ],
+          [
+           {
+            "t": "text",
+            "text": "Graph"
+           }
+          ],
+          [
+           {
+            "t": "text",
+            "text": "Shows"
+           }
+          ]
+         ],
+         "rows": [
+          [
+           [
+            {
+             "t": "text",
+             "text": "Ontology, Workflow"
+            }
+           ],
+           [
+            {
+             "t": "strong",
+             "children": [
+              {
+               "t": "text",
+               "text": "Workflow Lineage"
+              }
+             ]
+            }
+           ],
+           [
+            {
+             "t": "text",
+             "text": "Object types, actions, functions, models, applications"
+            }
+           ]
+          ],
+          [
+           [
+            {
+             "t": "text",
+             "text": "Datasource, Transform"
+            }
+           ],
+           [
+            {
+             "t": "strong",
+             "children": [
+              {
+               "t": "text",
+               "text": "Data Lineage"
+              }
+             ]
+            }
+           ],
+           [
+            {
+             "t": "text",
+             "text": "Datasets and transforms"
+            }
+           ]
+          ]
+         ]
+        },
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "Why: the "
+          },
+          {
+           "t": "link",
+           "href": "https://www.palantir.com/docs/foundry/building-pipelines/recommended-project-structure",
+           "children": [
+            {
+             "t": "text",
+             "text": "project structure documentation"
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": " asks for Data Lineage graphs in every project. We replace them with Workflow Lineage where the project is built on the Ontology. Workflow Lineage is for the \"management of workflows built on top of the Ontology\", and its documentation does not list datasets or transforms among the resources it shows."
+          }
+         ]
+        },
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "Name graphs after what they show, in Title Case ("
+          },
+          {
+           "t": "code",
+           "text": "Order Review Process"
+          },
+          {
+           "t": "text",
+           "text": ", "
+          },
+          {
+           "t": "code",
+           "text": "Order Lines Pipeline"
+          },
+          {
+           "t": "text",
+           "text": ")."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "code": "P-D4",
+       "title": "Document the Code",
+       "severity": "minor",
+       "source": "Official",
+       "sourceUrl": "https://www.palantir.com/docs/foundry/building-pipelines/recommended-project-structure",
+       "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/projects.md#p-d4--document-the-code",
+       "blocks": [
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "\"Add a README.md file to the Code Repository for your project and ensure that each transform file has a description and additional inline code comments.\" Code style itself follows the standard guides listed in the "
+          },
+          {
+           "t": "link",
+           "href": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/README.md#code",
+           "children": [
+            {
+             "t": "text",
+             "text": "README"
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": "."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "code": "P-D5",
+       "title": "Tags for Discovery",
+       "severity": "info",
+       "source": "Official",
+       "sourceUrl": "https://www.palantir.com/docs/foundry/compass/tags",
+       "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/projects.md#p-d5--tags-for-discovery",
+       "blocks": [
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "Tag the outputs of Datasource and Ontology projects so they can be found in the Data Catalog (for example by source system, refresh schedule or department)."
+          }
+         ]
+        },
+        {
+         "t": "callout",
+         "kind": "warning",
+         "children": [
+          {
+           "t": "p",
+           "children": [
+            {
+             "t": "text",
+             "text": "\"Tags are a helpful construct, but they do not add or imply security.\" Never use a tag to mark data as sensitive. Use a marking ("
+            },
+            {
+             "t": "rule",
+             "children": [
+              {
+               "t": "text",
+               "text": "P-A3"
+              }
+             ],
+             "code": "P-A3"
+            },
+            {
+             "t": "text",
+             "text": ")."
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "code": "P-D6",
+       "title": "Remove Dead Resources",
+       "severity": "minor",
+       "source": "House",
+       "sourceUrl": null,
+       "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/projects.md#p-d6--remove-dead-resources",
+       "blocks": [
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "A resource that nothing uses and that nobody needs is deleted. Do not keep "
+          },
+          {
+           "t": "code",
+           "text": "old"
+          },
+          {
+           "t": "text",
+           "text": ", "
+          },
+          {
+           "t": "code",
+           "text": "backup"
+          },
+          {
+           "t": "text",
+           "text": " or "
+          },
+          {
+           "t": "code",
+           "text": "deprecated"
+          },
+          {
+           "t": "text",
+           "text": " folders. Deleted resources stay in the project's "
+          },
+          {
+           "t": "strong",
+           "children": [
+            {
+             "t": "text",
+             "text": "Trash"
+            }
+           ]
+          },
+          {
+           "t": "text",
+           "text": ", where they can still be recovered."
+          }
+         ]
+        },
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "Before deleting a dataset, check its downstream dependencies in Data Lineage."
+          }
+         ]
+        },
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "Why: dead resources make a project harder to read and keep being built, which costs compute."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "code": "P-D7",
+       "title": "Document and Curate Portfolios",
+       "severity": "info",
+       "source": "House, supported by Official",
+       "sourceUrl": "https://www.palantir.com/docs/foundry/security/portfolios",
+       "githubUrl": "https://github.com/DonatNathan/foundry-coding-style/blob/48319c87da6834197cc0e1d6d5a2cbc6f9d203ad/projects.md#p-d7--document-and-curate-portfolios",
+       "blocks": [
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "Each Portfolio has:"
+          }
+         ]
+        },
+        {
+         "t": "list",
+         "ordered": false,
+         "start": 1,
+         "items": [
+          [
+           {
+            "t": "p",
+            "children": [
+             {
+              "t": "text",
+              "text": "a "
+             },
+             {
+              "t": "strong",
+              "children": [
+               {
+                "t": "text",
+                "text": "description"
+               }
+              ]
+             },
+             {
+              "t": "text",
+              "text": " that states its domain in one sentence,"
+             }
+            ]
+           }
+          ],
+          [
+           {
+            "t": "p",
+            "children": [
+             {
+              "t": "strong",
+              "children": [
+               {
+                "t": "text",
+                "text": "Markdown documentation"
+               }
+              ]
+             },
+             {
+              "t": "text",
+              "text": " that lists its projects, what each one is for and who to contact,"
+             }
+            ]
+           }
+          ],
+          [
+           {
+            "t": "p",
+            "children": [
+             {
+              "t": "text",
+              "text": "at least one named "
+             },
+             {
+              "t": "strong",
+              "children": [
+               {
+                "t": "text",
+                "text": "Curator"
+               }
+              ]
+             },
+             {
+              "t": "text",
+              "text": ", who keeps its projects and documentation up to date."
+             }
+            ]
+           }
+          ]
+         ]
+        },
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "In each project, pin the main outputs and applications: \"Resources that have been pinned in a project appear in the catalog for a portfolio.\""
+          }
+         ]
+        },
+        {
+         "t": "p",
+         "children": [
+          {
+           "t": "text",
+           "text": "Why: a Portfolio is the entry point to a domain. Without an owner, it goes out of date."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "references": [
+    {
+     "t": "list",
+     "ordered": false,
+     "start": 1,
+     "items": [
+      [
+       {
+        "t": "p",
+        "children": [
+         {
+          "t": "link",
+          "href": "https://www.palantir.com/docs/foundry/building-pipelines/recommended-project-structure",
+          "children": [
+           {
+            "t": "text",
+            "text": "Building pipelines: Recommended project and team structure"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "t": "p",
+        "children": [
+         {
+          "t": "link",
+          "href": "https://www.palantir.com/docs/foundry/building-pipelines/development-best-practices",
+          "children": [
+           {
+            "t": "text",
+            "text": "Building pipelines: Development best practices"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "t": "p",
+        "children": [
+         {
+          "t": "link",
+          "href": "https://www.palantir.com/docs/foundry/workflow-lineage/overview",
+          "children": [
+           {
+            "t": "text",
+            "text": "Workflow Lineage: Overview"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "t": "p",
+        "children": [
+         {
+          "t": "link",
+          "href": "https://www.palantir.com/docs/foundry/security/projects-and-roles",
+          "children": [
+           {
+            "t": "text",
+            "text": "Security: Projects and roles"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "t": "p",
+        "children": [
+         {
+          "t": "link",
+          "href": "https://www.palantir.com/docs/foundry/security/portfolios",
+          "children": [
+           {
+            "t": "text",
+            "text": "Security: Portfolios"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "t": "p",
+        "children": [
+         {
+          "t": "link",
+          "href": "https://www.palantir.com/docs/foundry/security/orgs-and-spaces",
+          "children": [
+           {
+            "t": "text",
+            "text": "Security: Organizations and spaces"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "t": "p",
+        "children": [
+         {
+          "t": "link",
+          "href": "https://www.palantir.com/docs/foundry/platform-security-management/manage-project-templates",
+          "children": [
+           {
+            "t": "text",
+            "text": "Platform security: Manage project templates"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "t": "p",
+        "children": [
+         {
+          "t": "link",
+          "href": "https://www.palantir.com/docs/foundry/getting-started/projects-and-resources",
+          "children": [
+           {
+            "t": "text",
+            "text": "Getting started: Projects and resources"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "t": "p",
+        "children": [
+         {
+          "t": "link",
+          "href": "https://www.palantir.com/docs/foundry/compass/overview",
+          "children": [
+           {
+            "t": "text",
+            "text": "Compass: Overview"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "t": "p",
+        "children": [
+         {
+          "t": "link",
+          "href": "https://www.palantir.com/docs/foundry/compass/move-and-share-resources",
+          "children": [
+           {
+            "t": "text",
+            "text": "Compass: Move and share resources"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "t": "p",
+        "children": [
+         {
+          "t": "link",
+          "href": "https://www.palantir.com/docs/foundry/compass/tags",
+          "children": [
+           {
+            "t": "text",
+            "text": "Compass: Tags"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      [
+       {
+        "t": "p",
+        "children": [
+         {
+          "t": "text",
+          "text": "Structure inspired by the Epitech C Coding Style."
+         }
+        ]
+       }
+      ]
+     ]
+    }
+   ],
+   "name": "Projects, folders and resources"
+  }
+ ]
+}

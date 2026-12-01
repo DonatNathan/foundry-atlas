@@ -5,12 +5,16 @@
 // Example: ?view=map&app=ontology-manager&path=true
 import type { Filters, Status, Tier } from './types';
 
-export type ShareView = 'map' | 'table' | 'projects';
+export type ShareView = 'map' | 'table' | 'projects' | 'coding-style';
+
+const SHARE_VIEWS: readonly string[] = ['map', 'table', 'projects', 'coding-style'];
 
 export interface ShareState {
   view: ShareView;
   selectedId: string | null;
   filters: Filters;
+  /** Open coding style guide (only meaningful in that view). */
+  guideId?: string | null;
 }
 
 const ALL_TIERS: Tier[] = ['beginner', 'intermediate', 'advanced'];
@@ -38,9 +42,10 @@ function appendSet<T extends string>(
 /** Read shareable state from a query string (e.g. `window.location.search`). */
 export function parseShareState(search: string, allCategoryIds: readonly string[]): ShareState {
   const p = new URLSearchParams(search);
+  const view = p.get('view') ?? '';
   return {
-    view:
-      p.get('view') === 'table' ? 'table' : p.get('view') === 'projects' ? 'projects' : 'map',
+    view: SHARE_VIEWS.includes(view) ? (view as ShareView) : 'map',
+    guideId: p.get('guide') || null,
     selectedId: p.get('app') || null,
     filters: {
       categories: parseSet(p.get('cat'), allCategoryIds),
@@ -92,6 +97,7 @@ export function buildEmbedSnippet(src: string, width: string, height: string): s
 export function buildShareQuery(state: ShareState, allCategoryIds: readonly string[]): string {
   const p = new URLSearchParams();
   p.set('view', state.view);
+  if (state.view === 'coding-style' && state.guideId) p.set('guide', state.guideId);
   if (state.selectedId) p.set('app', state.selectedId);
   if (state.filters.learningPath) p.set('path', 'true');
   if (state.filters.coreOnly) p.set('core', 'true');

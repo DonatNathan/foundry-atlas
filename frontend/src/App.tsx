@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Alignment,
   Button,
@@ -6,6 +6,7 @@ import {
   NavbarGroup,
   NavbarHeading,
   SegmentedControl,
+  Spinner,
   Tooltip,
 } from '@blueprintjs/core';
 import GraphView from './components/GraphView';
@@ -62,7 +63,10 @@ import type {
   Suggestion,
 } from './types';
 
-type View = 'map' | 'table' | 'projects' | 'admin';
+// Loaded on demand: the guides' content is only needed in that tab.
+const CodingStyleView = lazy(() => import('./components/CodingStyleView'));
+
+type View = 'map' | 'table' | 'projects' | 'coding-style' | 'admin';
 
 const TOKEN_KEY = 'foundry-admin-token';
 
@@ -76,6 +80,7 @@ export default function App() {
   // Embed mode is fixed for the life of the iframe (read once from the URL).
   const embedMode = useMemo(() => parseEmbedMode(window.location.search), []);
   const [view, setView] = useState<View>(initialState.view);
+  const [guideId, setGuideId] = useState<string | null>(initialState.guideId ?? null);
   const [selectedId, setSelectedId] = useState<string | null>(initialState.selectedId);
   // A permalink to an app starts with its details open, even on small screens.
   const [panelCollapsed, setPanelCollapsed] = useCollapsed(
@@ -149,14 +154,14 @@ export default function App() {
   useEffect(() => {
     if (view === 'admin') return;
     const params = new URLSearchParams(
-      buildShareQuery({ view, selectedId, filters }, categories.map((c) => c.id))
+      buildShareQuery({ view, selectedId, filters, guideId }, categories.map((c) => c.id))
     );
     // Keep the iframe pointed at its embed view across state changes.
     if (embedMode) params.set('embed', embedMode);
     const qs = params.toString();
     const url = `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash}`;
     window.history.replaceState(null, '', url);
-  }, [view, selectedId, filters, categories, embedMode]);
+  }, [view, selectedId, filters, guideId, categories, embedMode]);
 
   const appById = useMemo(() => new Map(apps.map((a) => [a.id, a])), [apps]);
 
@@ -356,6 +361,7 @@ export default function App() {
                 { value: 'map', label: 'Map', icon: 'graph' },
                 { value: 'table', label: 'Table', icon: 'th' },
                 { value: 'projects', label: 'Projects', icon: 'learning' },
+                { value: 'coding-style', label: 'Coding Style', icon: 'manual' },
                 ...(canEdit ? [{ value: 'admin', label: 'Admin', icon: 'cog' as const }] : []),
               ]}
               value={activeView}
@@ -405,6 +411,11 @@ export default function App() {
             <TableView apps={apps} selectedId={selectedId} onSelect={setSelectedId} />
           )}
           {activeView === 'projects' && <ProjectsView />}
+          {activeView === 'coding-style' && (
+            <Suspense fallback={<Spinner className="view-loading" />}>
+              <CodingStyleView guideId={guideId} onGuideChange={setGuideId} />
+            </Suspense>
+          )}
           {activeView === 'admin' && (
             <AdminView
               apps={apps}
