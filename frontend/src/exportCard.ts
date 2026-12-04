@@ -154,6 +154,56 @@ function filterNote(ctx: CanvasRenderingContext2D, chips: string[]): void {
   ctx.fillText(truncate(ctx, text, W - 112 - labelW), x + labelW, y);
 }
 
+// Draws the Foundry Atlas globe logo centred on (cx, cy) with orb radius r.
+// Coordinates follow public/logo.svg (64-unit box, orb radius 26).
+function drawLogo(ctx: CanvasRenderingContext2D, cx: number, cy: number, r: number): void {
+  const k = r / 26;
+  const P = (x: number, y: number): [number, number] => [cx + (x - 32) * k, cy + (y - 32) * k];
+
+  ctx.save();
+  const fill = ctx.createRadialGradient(...P(22, 20), 0, ...P(22, 20), r * 1.5);
+  fill.addColorStop(0, 'rgba(45, 114, 210, 0.55)');
+  fill.addColorStop(0.55, '#1C2127');
+  fill.addColorStop(1, BG);
+  ctx.beginPath();
+  ctx.arc(cx, cy, r, 0, 2 * Math.PI);
+  ctx.fillStyle = fill;
+  ctx.fill();
+  ctx.strokeStyle = BLUE;
+  ctx.lineWidth = Math.max(1, 2 * k);
+  ctx.stroke();
+
+  ctx.strokeStyle = 'rgba(76, 144, 240, 0.35)';
+  ctx.lineWidth = Math.max(0.75, k);
+  ctx.beginPath();
+  ctx.ellipse(cx, cy, 11 * k, r, 0, 0, 2 * Math.PI);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.ellipse(cx, cy, r, 9 * k, 0, 0, 2 * Math.PI);
+  ctx.stroke();
+
+  const nodes: [number, number][] = [[21, 25], [38, 20], [43, 37], [27, 42]];
+  const edges: [number, number][] = [[0, 1], [1, 2], [0, 3], [3, 2], [0, 2]];
+  ctx.strokeStyle = MUTED;
+  ctx.lineWidth = Math.max(1, 1.5 * k);
+  ctx.lineCap = 'round';
+  for (const [a, b] of edges) {
+    ctx.beginPath();
+    ctx.moveTo(...P(...nodes[a]));
+    ctx.lineTo(...P(...nodes[b]));
+    ctx.stroke();
+  }
+  const dots: [number, string][] = [[3.2, TEXT], [2.6, BLUE], [2.6, BLUE], [2.2, '#8ABBFF']];
+  const order = [1, 0, 2, 3];
+  order.forEach((n, i) => {
+    ctx.beginPath();
+    ctx.arc(...P(...nodes[n]), dots[i][0] * k * 1.25, 0, 2 * Math.PI);
+    ctx.fillStyle = dots[i][1];
+    ctx.fill();
+  });
+  ctx.restore();
+}
+
 function footer(ctx: CanvasRenderingContext2D): void {
   const y = H - 42;
   ctx.strokeStyle = PANEL_BORDER;
@@ -163,28 +213,16 @@ function footer(ctx: CanvasRenderingContext2D): void {
   ctx.lineTo(W - 48, y - 16);
   ctx.stroke();
 
-  // Hexagon wordmark.
-  const hx = 56;
+  // Globe logo mark (mirrors public/logo.svg).
+  const hx = 58;
   const hy = y + 2;
-  const r = 9;
-  ctx.beginPath();
-  for (let i = 0; i < 6; i++) {
-    const a = (Math.PI / 3) * i - Math.PI / 6;
-    const px = hx + r * Math.cos(a);
-    const py = hy + r * Math.sin(a);
-    if (i === 0) ctx.moveTo(px, py);
-    else ctx.lineTo(px, py);
-  }
-  ctx.closePath();
-  ctx.strokeStyle = BLUE;
-  ctx.lineWidth = 2;
-  ctx.stroke();
+  drawLogo(ctx, hx, hy, 11);
 
   ctx.font = `700 16px ${FONT}`;
   ctx.fillStyle = TEXT;
   ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
-  ctx.fillText('Foundry Atlas', hx + 18, hy + 1);
+  ctx.fillText('Foundry Atlas', hx + 20, hy + 1);
 
   ctx.font = `400 14px ${FONT}`;
   ctx.fillStyle = FAINT;
