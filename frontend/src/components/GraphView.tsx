@@ -406,12 +406,8 @@ export default function GraphView({
         onBackgroundClick={handleBackgroundClick}
         onLinkClick={(_l, event) => handleBackgroundClick(event)}
         onNodeDragEnd={(n) => {
-          // Pin where dropped so the simulation doesn't yank the node back.
-          n.fx = n.x;
-          n.fy = n.y;
-        }}
-        onNodeRightClick={(n) => {
-          // Right-click releases a pinned node back into the simulation.
+          // Like Obsidian, a dropped node isn't pinned: it's released back
+          // into the simulation and springs back to its cluster.
           n.fx = undefined;
           n.fy = undefined;
           fgRef.current?.d3ReheatSimulation();
