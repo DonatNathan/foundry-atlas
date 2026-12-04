@@ -22,10 +22,10 @@ const MAX_OFFSET = 90;
 const WHEEL_FACTOR = 0.35;
 const TOUCH_FACTOR = 0.5;
 /** How long without wheel events counts as "the user stopped scrolling". */
-const RELEASE_DELAY = 110;
+const RELEASE_DELAY = 140;
 /** Spring constants (per second²): slightly under-damped for a soft bounce. */
-const STIFFNESS = 260;
-const DAMPING = 24;
+const STIFFNESS = 120;
+const DAMPING = 16;
 
 interface State {
   offset: number;
