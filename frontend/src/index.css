@@ -469,6 +469,12 @@ h4 {
   gap: 4px;
 }
 
+.app-logo {
+  display: block;
+  flex: none;
+  margin-right: 10px;
+}
+
 .app-title.bp6-navbar-heading {
   margin: 0;
   font-weight: 700;
@@ -1348,13 +1354,12 @@ h4 {
 
 /* ---------- embed views ---------- */
 
-/* Shared hexagon wordmark used in the badge and card footer. */
+/* Shared globe logo mark used in the badge and card footer. */
 .embed-badge-mark {
-  width: 14px;
-  height: 14px;
+  width: 16px;
+  height: 16px;
   flex: none;
-  background: var(--accent);
-  clip-path: polygon(25% 6%, 75% 6%, 100% 50%, 75% 94%, 25% 94%, 0% 50%);
+  background: url('/favicon.svg') center / contain no-repeat;
 }
 
 /* embed=map: full-bleed live graph with a link-back badge. */
