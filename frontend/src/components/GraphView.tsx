@@ -4,7 +4,7 @@ import ForceGraph2D, {
   type LinkObject,
   type NodeObject,
 } from 'react-force-graph-2d';
-import { forceCollide } from 'd3-force';
+import { forceCollide, forceRadial, forceX, forceY } from 'd3-force';
 import type { Application, Relationship } from '../types';
 import { RELATIONSHIP_VERBS } from '../data';
 import { useData } from '../DataContext';
@@ -123,18 +123,38 @@ export default function GraphView({
     return { nodes, links: visibleLinks };
   }, [apps, links, colorOf, degreeOf]);
 
-  // Tune forces for an airy, Obsidian-like layout. The collision force keeps
-  // nodes far enough apart that their enlarged hit areas (and labels) don't
-  // overlap and steal each other's hover/drag detection.
+  // Obsidian-like physics: a gentle per-node pull toward the origin keeps the
+  // map round (d3's default center force only shifts the centroid, so loose
+  // nodes drift off), while a range-limited repulsion lets hubs gather their
+  // neighbors into clusters. Leaf nodes feel the cluster's push outward and
+  // the gravity inward, so the whole map settles into a disc instead of
+  // flying away. Collision keeps hit areas and labels apart so they don't
+  // steal each other's hover/drag detection.
   useEffect(() => {
     const fg = fgRef.current;
     if (!fg) return;
-    fg.d3Force('charge')?.strength(-260);
-    fg.d3Force('link')?.distance(72);
+    // Nodes with no visible links (e.g. after filtering) orbit on a ring just
+    // outside the connected core, like Obsidian's unlinked notes.
+    const linked = new Set<string>();
+    for (const l of graphData.links) {
+      linked.add(linkEnd(l.source));
+      linked.add(linkEnd(l.target));
+    }
+    const isLoose = (n: GNode) => !linked.has(String(n.id));
+    const ringRadius = 50 + 34 * Math.sqrt(graphData.nodes.length);
+    const gravity = (n: GNode) => (isLoose(n) ? 0 : 0.08);
+    fg.d3Force('x', forceX<GNode>(0).strength(gravity));
+    fg.d3Force('y', forceY<GNode>(0).strength(gravity));
+    fg.d3Force(
+      'ring',
+      forceRadial<GNode>(ringRadius, 0, 0).strength((n) => (isLoose(n) ? 0.12 : 0))
+    );
+    fg.d3Force('charge')?.strength(-260).distanceMax(500);
+    fg.d3Force('link')?.distance(50);
     fg.d3Force(
       'collide',
       forceCollide<GNode>()
-        .radius((n) => n.radius + 16)
+        .radius((n) => n.radius + 12)
         .strength(0.9)
     );
     fg.d3ReheatSimulation();
@@ -415,7 +435,7 @@ export default function GraphView({
             l.desc ? `<br/><span>${l.desc}</span>` : ''
           }</div>`;
         }}
-        cooldownTicks={120}
+        cooldownTicks={400}
         warmupTicks={40}
       />
       <button className="fit-button bp6-button bp6-small" onClick={zoomToFit} title="Zoom to fit">
