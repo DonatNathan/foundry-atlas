@@ -4,7 +4,7 @@ import ForceGraph2D, {
   type LinkObject,
   type NodeObject,
 } from 'react-force-graph-2d';
-import { forceCollide } from 'd3-force';
+import { forceCollide, forceManyBody, forceX, forceY } from 'd3-force';
 import type { Application, Relationship } from '../types';
 import { RELATIONSHIP_VERBS } from '../data';
 import { useData } from '../DataContext';
@@ -20,6 +20,13 @@ interface LinkExtra {
 }
 type GNode = NodeObject<NodeExtra>;
 type GLink = LinkObject<NodeExtra, LinkExtra>;
+interface D3Force {
+  (alpha: number): void;
+  initialize?(nodes: GNode[], random: () => number): void;
+}
+interface ForceFn extends D3Force {
+  [key: string]: unknown;
+}
 
 interface GraphViewProps {
   apps: Application[];
@@ -31,6 +38,32 @@ interface GraphViewProps {
 const BG = '#10141A';
 const DIM_ALPHA = 0.12;
 const LINK_BASE = 'rgba(95, 107, 124, 0.25)';
+
+// Obsidian-style physics. Two forces shape the map: a pull toward the center
+// on every node (not d3's centroid-only center force, which lets loose nodes
+// drift off) and repulsion between every pair of nodes. Their balance gives a
+// round map: linked nodes cluster around their hubs, while unlinked ones get
+// pushed out until the pull holds them, forming an outer ring. Links act as
+// springs, and a high velocity decay damps motion so moves glide instead of
+// wobbling.
+//
+// Motion is driven by a "heat" level we control instead of d3's alpha alone:
+// heat jumps up the moment a drag starts (so neighbors react at once, where
+// d3's alpha would ramp up slowly) and cools slowly afterwards (so the map
+// glides all the way back into shape instead of freezing halfway).
+const PHYSICS = {
+  gravity: 0.3,
+  repel: -600,
+  linkDistance: 40,
+  // null keeps d3's default: weaker springs on links that touch big hubs.
+  linkStrength: null as number | null,
+  collidePadding: 6,
+  collideStrength: 0.7,
+  velocityDecay: 0.5,
+  dragHeat: 0.3,
+  cooling: 0.012,
+};
+type Physics = typeof PHYSICS;
 
 const linkEnd = (end: GLink['source']): string =>
   typeof end === 'object' && end !== null ? String(end.id) : String(end);
@@ -123,22 +156,65 @@ export default function GraphView({
     return { nodes, links: visibleLinks };
   }, [apps, links, colorOf, degreeOf]);
 
-  // Tune forces for an airy, Obsidian-like layout. The collision force keeps
-  // nodes far enough apart that their enlarged hit areas (and labels) don't
-  // overlap and steal each other's hover/drag detection.
+  // Apply the physics whenever the node set changes. In dev, window.__physics
+  // can override any value, which the tuning scripts use.
+  const physics = useMemo<Physics>(
+    () => ({
+      ...PHYSICS,
+      ...(import.meta.env.DEV
+        ? ((window as unknown as { __physics?: Partial<Physics> }).__physics ?? {})
+        : {}),
+    }),
+    []
+  );
+  const heat = useRef(0);
   useEffect(() => {
     const fg = fgRef.current;
     if (!fg) return;
-    fg.d3Force('charge')?.strength(-260);
-    fg.d3Force('link')?.distance(72);
+    // Each force runs with whichever is higher: d3's alpha or our heat.
+    const heated = (force: D3Force): ForceFn =>
+      Object.assign((alpha: number) => force(Math.max(alpha, heat.current)), {
+        initialize: (nodes: GNode[], random: () => number) => force.initialize?.(nodes, random),
+      }) as ForceFn;
+    // Keep force-graph's own link force (it feeds it the links whenever the
+    // data changes) and run it through the heat too. Every method call is
+    // passed through to it.
+    const current = fg.d3Force('link');
+    const link = ((current?.__base as ForceFn | undefined) ?? current) as ForceFn;
+    (link.distance as (d: number) => void)(physics.linkDistance);
+    if (physics.linkStrength != null) (link.strength as (s: number) => void)(physics.linkStrength);
+    const heatedLink = new Proxy(heated(link), {
+      get: (target, key, receiver) => {
+        if (key === '__base') return link;
+        if (key in target) return Reflect.get(target, key, receiver);
+        const value = link[key as string];
+        if (typeof value !== 'function') return value;
+        return (...args: unknown[]) => {
+          const result = (value as (...a: unknown[]) => unknown).apply(link, args);
+          return result === link ? heatedLink : result;
+        };
+      },
+    });
+
+    fg.d3Force('center', null);
+    fg.d3Force('cool', () => {
+      heat.current *= 1 - physics.cooling;
+    });
+    fg.d3Force('x', heated(forceX<GNode>(0).strength(physics.gravity)));
+    fg.d3Force('y', heated(forceY<GNode>(0).strength(physics.gravity)));
+    fg.d3Force('charge', heated(forceManyBody<GNode>().strength(physics.repel)));
+    fg.d3Force('link', heatedLink);
     fg.d3Force(
       'collide',
-      forceCollide<GNode>()
-        .radius((n) => n.radius + 16)
-        .strength(0.9)
+      heated(
+        forceCollide<GNode>()
+          .radius((n) => n.radius + physics.collidePadding)
+          .strength(physics.collideStrength)
+      )
     );
+    heat.current = 1;
     fg.d3ReheatSimulation();
-  }, [graphData]);
+  }, [graphData, physics]);
 
   // Pan to the selected node (e.g. picked from search or the learning path).
   useEffect(() => {
@@ -385,16 +461,14 @@ export default function GraphView({
         onNodeClick={(n) => onSelect(String(n.id))}
         onBackgroundClick={handleBackgroundClick}
         onLinkClick={(_l, event) => handleBackgroundClick(event)}
-        onNodeDragEnd={(n) => {
-          // Pin where dropped so the simulation doesn't yank the node back.
-          n.fx = n.x;
-          n.fy = n.y;
+        onNodeDrag={() => {
+          heat.current = Math.max(heat.current, physics.dragHeat);
         }}
-        onNodeRightClick={(n) => {
-          // Right-click releases a pinned node back into the simulation.
+        onNodeDragEnd={(n) => {
+          // Like Obsidian, a dropped node isn't pinned: it rejoins the
+          // simulation and glides back to its cluster as things cool down.
           n.fx = undefined;
           n.fy = undefined;
-          fgRef.current?.d3ReheatSimulation();
         }}
         linkColor={(l) => {
           if (linkTouchesFocus(l)) return 'rgba(173, 196, 255, 0.85)';
@@ -415,7 +489,8 @@ export default function GraphView({
             l.desc ? `<br/><span>${l.desc}</span>` : ''
           }</div>`;
         }}
-        cooldownTicks={120}
+        d3VelocityDecay={physics.velocityDecay}
+        cooldownTicks={Infinity}
         warmupTicks={40}
       />
       <button className="fit-button bp6-button bp6-small" onClick={zoomToFit} title="Zoom to fit">
