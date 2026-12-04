@@ -381,6 +381,7 @@ export default function App() {
       <div className="app bp6-dark">
         <Navbar className="app-header">
           <NavbarGroup className="app-header-brand">
+            <img className="app-logo" src="/logo.svg" alt="" width={28} height={28} />
             <NavbarHeading className="app-title">Foundry Atlas</NavbarHeading>
           </NavbarGroup>
           <NavbarGroup className="app-header-nav">
